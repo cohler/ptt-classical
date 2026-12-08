@@ -205,6 +205,34 @@ theorem not_valid_image_of_aggregator_choice (symA : Setoid R)
     ¬ Valid symA (build '' F) := fun hV =>
   not_bridgman_of_aggregator_choice symA build F h ((valid_iff_bridgman symA _).mp hV)
 
+/-- Definition 3(ii) adds no postulate to classical science. A construct
+built by aggregation satisfies PTT Definition 8 under Definition 3(ii)
+exactly when the operations the laws leave open satisfy Bridgman's (1927)
+operational criterion. -/
+theorem useful_def3_iff_bridgman (symA : Setoid R) (build : Agg → S → R)
+    (F : Set Agg) :
+    Useful symA (admissibleMaps symA build F) ↔ BridgmanCriterion symA (build '' F) :=
+  (useful_iff_fixed_by_laws symA build F).trans
+    (bridgman_on_all_aggregators symA build F).symm
+
+/-- Classical realism, single-valuedness (PTT Definition 3(ii), Remark 4).
+If the construct requires a choice between aggregators that are not
+equivalent, then some physical state is assigned two values that differ in
+empirical content, one for each choice: the construct is not single-valued
+on the physical states. -/
+theorem not_single_valued_of_aggregator_choice (symA : Setoid R)
+    (build : Agg → S → R) (F : Set Agg)
+    (h : RequiresAggregatorChoice symA build F) :
+    ∃ a ∈ F, ∃ b ∈ F, ∃ s : S, ind symA (build a) s ≠ ind symA (build b) s := by
+  obtain ⟨a, ha, b, hb, hab⟩ := h
+  refine ⟨a, ha, b, hb, ?_⟩
+  by_contra hall
+  push Not at hall
+  apply hab
+  unfold AggEquiv equivMap
+  funext s
+  exact hall s
+
 end PttClassical
 
 #print axioms PttClassical.admissibleMaps_eq_empty
@@ -215,3 +243,5 @@ end PttClassical
 #print axioms PttClassical.not_bridgman_of_aggregator_choice
 #print axioms PttClassical.meaningless_of_aggregator_choice
 #print axioms PttClassical.not_valid_image_of_aggregator_choice
+#print axioms PttClassical.useful_def3_iff_bridgman
+#print axioms PttClassical.not_single_valued_of_aggregator_choice

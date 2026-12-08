@@ -109,14 +109,38 @@ Theorem: `PttClassical.requiresGlobalScalar_iff_reports_temperature`
 proves it holds exactly when every admissible mapping reports the
 temperature of S in the sense of D6.
 
-**D9. Definition 3(ii) and Assumption 2.** (Used by M8, the paper's own
-route. Route B below does NOT depend on D9.)
-Source: PTT paper, Definition 3(ii): an admissible mapping has any
-aggregation operator uniquely fixed by the governing laws, up to
-empirical-content equivalence (Definition 5). Assumption 2: the construct
-requires choosing an aggregation operator from a family of possible
-aggregators. Classical ground: D1 (one concept is one specified
-operation, Bridgman), via M9.
+**D9. Definition 3(ii) is classical realism: single-valuedness.**
+PTT paper, Definition 3(ii) [Classical realism / single-valuedness,
+Remark 4]: every aggregation operator (if any) required by the
+construction of the construct is uniquely determined by the governing
+physical laws, up to empirical-content equivalence in the sense of
+representational measurement theory (Krantz, Luce, Suppes and Tversky,
+1971-1990). The paper: human conventions or arbitrary choices of aggregator
+not dictated by the governing physical laws do not satisfy the
+single-valuedness required by classical realism, and therefore cannot
+yield a real physical quantity.
+PTT paper, Section 2, Foundational Principle (Classical Realism): "every
+objective physical quantity is single-valued at every physical state,
+independent of human description or choice." Remark 4: this
+single-valuedness is the direct mathematical transcription of Bridgman's
+(1927) demand that every physical concept be synonymous with a unique set
+of operations fixing one objective value.
+PTT paper, Remark 1: "Clause (ii) of Definition 3 is not an additional
+postulate. It is the direct consequence of the classical realism
+requirement (Remark 4)." "An objection to (ii) is an objection to
+classical realism itself."
+PTT paper, Remark 6: on one non-constant field (a rod with
+T(x) = 300 + 100x), the arithmetic mean is 350, the root-mean-square is
+about 351.19, and the geometric mean is about 348.8: different aggregators
+give different values for the same physical state.
+Lean:
+* `PttClassical.not_single_valued_of_aggregator_choice`: under an
+  aggregator choice, some physical state receives two values that differ in
+  empirical content, one per choice. The construct is not single-valued.
+* `PTT.physical_tether` (M2): Definition 10, tethered, is exactly one
+  induced map from physical states to values, which is single-valuedness.
+* `PttClassical.useful_def3_iff_bridgman`: the same condition is Bridgman's
+  operational criterion (D1) on the operations the laws leave open.
 Lean premises: `PttClassical.AdmissibleDef3`,
 `PttClassical.RequiresAggregatorChoice`, with equivalence
 `PttClassical.AggEquiv` defined by `ptt-lean`'s own `PTT.equivMap`
@@ -162,7 +186,8 @@ for ONE concept holds exactly when those operations agree up to
 empirical-content equivalence; under aggregator choice it fails. The
 statement uses no PTT definition.
 `PttClassical.bridgman_on_all_aggregators`,
-`PttClassical.not_bridgman_of_aggregator_choice`.
+`PttClassical.not_bridgman_of_aggregator_choice`,
+`PttClassical.useful_def3_iff_bridgman`.
 
 **M10. Suppes-Zinnes applied to aggregation (conditional).** IF the
 procedures in `F` are taken as admissible representations of one quantity,
@@ -242,19 +267,23 @@ O1, D4, D6, D7, O4, M11 (no PTT definition used):
 
 ### The paper's conclusion: GMST is untethered and physically meaningless
 
-The paper does not argue by listing kinds of quantity. Being computable from
-the state is not enough: a construct is tethered to physical reality only
-if the rule that maps the physical state to the reported value is fixed by
-physical law, up to empirical-content equivalence (Definition 3(ii)). This
-tether criterion is the paper's own principle. Its ground is Bridgman's
-operational criterion (D1): M9 proves that when the rule is not fixed by
-law, the procedures that compute the construct do not define one concept.
+The paper adds no postulate to classical science. Its definitions are
+proved equivalent to classical principles: Definitions 8 and 9 to
+Bridgman's operational criterion and Suppes-Zinnes meaningfulness (D1, D2);
+Definition 10 to Definition 8 (M2); `NonEquilibrium` and
+`RequiresGlobalScalar` to Maxwell's definition of temperature and the
+Zeroth Law (D7, D8); Definition 3(ii) to classical single-valuedness and Bridgman's criterion
+(D9, M9).
+Being computable from the state is not enough: the rule that maps the
+physical state to the reported value must be fixed by physical law, which
+is classical realism's single-valuedness (D9) and Bridgman's requirement that
+the operations define one concept (D1).
 
 **Route A (thermodynamic).** O1, O2, D4 to D8, M4 to M7: a construct whose
 mapping must report the temperature of the surface has no admissible
 mapping; it is untethered and not valid.
 
-**Route B (aggregator choice).** O3, D9, M8, with ground M9:
+**Route B (aggregator choice).** O3, D1, D9, M8, M9:
 GMST's rule (grid, area weights, baseline, infilling, station selection) is
 chosen, not fixed by law, and the published choices are not equivalent.
 GMST has no admissible mapping; it is untethered, not a scientifically
@@ -270,7 +299,7 @@ valid probe of physical reality (Definition 9), and physically meaningless.
 | Thermal equilibrium; Zeroth Law | `ThermalEquilibriumAt`, `ThermalContact.zeroth` | Classical | Maxwell 1871; Planck 1897 (D4) |
 | Second Law, Clausius form | `ThermalContact.clausius_out`, `clausius_in` | Classical | Clausius 1854 (D5) |
 | Temperature of S | `IsTemperatureOf` | Classical definition applied to S | Maxwell 1871 (D6) |
-| Tether criterion: rule fixed by law | `AdmissibleDef3`, `RequiresAggregatorChoice` | PTT Definition 3(ii), Assumption 2 | Paper; grounded by M9 (Bridgman) (D9) |
+| Rule fixed by law (Definition 3(ii)) | `AdmissibleDef3`, `RequiresAggregatorChoice` | Classical: single-valuedness of a physical quantity; Bridgman's criterion | Classical realism; KLST 1971-1990; Bridgman 1927 via `not_single_valued_of_aggregator_choice`, `useful_def3_iff_bridgman` (D9) |
 | Non-constant surface temperature field | `NonEquilibrium` | Observation | O1 |
 | GMST presented as a temperature | `IsTemperatureOf` applied to GMST | Observation (Route A) | O2 |
 | Non-equivalent procedures presented as computing GMST | `RequiresAggregatorChoice` | Observation (Route B) | O3 |
@@ -285,4 +314,4 @@ PTT definitions and their classical equivalents:
 | Definition 10, Tethered | Definition 8 | `PTT.physical_tether` |
 | `NonEquilibrium` | No value is the temperature of S (Maxwell, Zeroth Law) | `nonEquilibrium_iff_no_temperature` |
 | `RequiresGlobalScalar` | Every mapping reports the temperature of S (Maxwell) | `requiresGlobalScalar_iff_reports_temperature` |
-| Definition 3(ii) with Assumption 2 | Failure of Bridgman's criterion | `bridgman_on_all_aggregators` |
+| Definition 3(ii) with Definition 8 | Bridgman's criterion on the operations the laws leave open | `useful_def3_iff_bridgman` |

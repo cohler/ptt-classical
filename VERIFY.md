@@ -269,6 +269,19 @@ construct is neither valid nor tethered (Theorem 3).
 `PttClassical.not_valid_of_none_required`,
 `PttClassical.not_tethered_of_none_required`,
 `PttClassical.gmst_not_valid_not_tethered`.
+The hypothesis `hF` is the paper's own Theorem 2(a) statement: "the second
+law supplies no aggregation operator that maps the local temperature field
+to a temperature of S". "Temperature of S" has one classical meaning, the
+Maxwell / Zeroth Law definition (D4-D6), which is `IsTemperatureOf`. It is
+not an added restriction: an aggregator the laws supply for a temperature
+of S returns a temperature of S by the meaning of the words.
+`PttClassical.no_aggregator_returns_temperature` (no hypothesis on `F`): at
+a non-equilibrium state NO aggregator, law-required or chosen, returns the
+temperature of the system. Classical science and thermodynamics define no
+other temperature of a system: there is no definition of a "temperature
+statistic" or "temperature-valued statistic" anywhere in them. A number
+produced by an aggregator at a non-equilibrium state is therefore not a
+temperature of the system (Q1).
 
 ## Part 4. Application to the Earth's surface (OBSERVATION)
 

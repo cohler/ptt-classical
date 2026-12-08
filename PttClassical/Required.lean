@@ -71,7 +71,11 @@ the laws require no aggregator for a temperature-valued construct. An
 aggregator the laws require would have to return, at every state, the
 temperature of the system (Zeroth Law and Clausius form of the Second Law,
 `IsTemperatureOf`); at a non-equilibrium state no value is the temperature
-of the system. -/
+of the system. The hypothesis `hF` is the paper's Theorem 2(a) statement,
+verbatim: "the second law supplies no aggregation operator that maps the
+local temperature field to a temperature of S". A law-supplied aggregator
+for a temperature of S is one that returns a temperature of S; "temperature
+of S" has exactly one classical meaning, Maxwell's (`IsTemperatureOf`). -/
 theorem no_law_required_aggregator {S Ω Agg : Type*}
     (fieldOf : S → PTT.Field Ω) (contact : ∀ s : S, ThermalContact Ω (fieldOf s))
     (s₀ : S) (hne : NonEquilibrium (fieldOf s₀))
@@ -82,6 +86,19 @@ theorem no_law_required_aggregator {S Ω Agg : Type*}
   simp only [Set.mem_empty_iff_false, iff_false]
   intro ha
   exact (nonEquilibrium_iff_no_temperature (contact s₀)).mp hne (build a s₀) (hF a ha s₀)
+
+/-- PTT Theorem 2(a) with NO hypothesis on `F`: at a non-equilibrium
+state, no aggregator, whether required by a law or chosen by a person,
+returns the temperature of the system in the classical sense (Maxwell's
+definition and the Zeroth Law, D4-D6; Clausius, D5). A number that is not
+the temperature of the system in that sense is not the temperature of the
+system in classical science. -/
+theorem no_aggregator_returns_temperature {S Ω Agg : Type*}
+    (fieldOf : S → PTT.Field Ω) (contact : ∀ s : S, ThermalContact Ω (fieldOf s))
+    (s₀ : S) (hne : NonEquilibrium (fieldOf s₀))
+    (build : Agg → S → ℝ) (a : Agg) :
+    ¬ IsTemperatureOf (contact s₀) (build a s₀) :=
+  (nonEquilibrium_iff_no_temperature (contact s₀)).mp hne (build a s₀)
 
 /-- PTT Theorem 3 for GMST: a construct formed by aggregating a local
 temperature field over a system with a non-constant temperature field is

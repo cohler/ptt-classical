@@ -1,8 +1,10 @@
 # Verification checklist: Physical Tether Theorem
 
 Paper: Cohler, *The Physical Tether Theorem*, version v1.1.
-PDF: https://github.com/cohler/ptt-lean/blob/235cd2e7cfb8139ab3973920d845323d438207c1/paper/physical-tether-theorem.pdf
-(also at https://papers.jcohler.com/ptt)
+PDF (direct download, pinned to commit `235cd2e`):
+https://raw.githubusercontent.com/cohler/ptt-lean/235cd2e7cfb8139ab3973920d845323d438207c1/paper/physical-tether-theorem.pdf
+Same PDF on the author's site:
+https://papers.jcohler.com/physical-tether-theorem/physical-tether-theorem.pdf
 
 Machine-checked proofs:
 * `ptt-lean` (commit `235cd2e`): https://github.com/cohler/ptt-lean

@@ -102,6 +102,19 @@ Theorem: `PttClassical.requiresGlobalScalar_iff_reports_temperature`
 proves it holds exactly when every admissible mapping reports the
 temperature of S in the sense of D6.
 
+**D9. Definition 3(ii) and Assumption 2.**
+Source: PTT paper, Definition 3(ii): an admissible mapping has any
+aggregation operator uniquely fixed by the governing laws, up to
+empirical-content equivalence (Definition 5). Assumption 2: the construct
+requires choosing an aggregation operator from a family of possible
+aggregators. Classical grounding: D1 (one concept is one specified
+operation, Bridgman) and D2 (a representation is unique up to admissible
+transformation, measurement theory).
+Lean premises: `PttClassical.AdmissibleDef3`,
+`PttClassical.RequiresAggregatorChoice`, with equivalence
+`PttClassical.AggEquiv` defined by `ptt-lean`'s own `PTT.equivMap`
+(Definition 5), in `PttClassical/Aggregation.lean`.
+
 ## Part 3. Non-aggregation (MATH)
 
 **M4. Theorem 2 (Non-Aggregation).** A non-constant field has no single
@@ -122,6 +135,19 @@ the construct is neither tethered nor valid.
 `PttClassical.not_tethered_of_classical`,
 `PttClassical.not_valid_of_heat_flow`
 
+**M8. Aggregator choice (Theorem 2(b), aggregation form).** Under
+Assumption 2 no mapping satisfies Definition 3(ii); the set of admissible
+mappings is empty; the construct is not useful, not valid, not tethered.
+A construct built by aggregation passes Definition 8 exactly when the laws
+fix its aggregator, so the criterion is not rigged.
+`PttClassical.admissibleMaps_eq_empty`,
+`PttClassical.useful_iff_fixed_by_laws`,
+`PttClassical.not_useful_of_aggregator_choice`,
+`PttClassical.not_valid_of_aggregator_choice`,
+`PttClassical.not_tethered_of_aggregator_choice`.
+This route does not depend on whether GMST is called a temperature, an
+index, or anything else.
+
 ## Part 4. Application to the Earth's surface (OBSERVATION)
 
 **O1. The Earth's surface is a non-equilibrium system.** At any single
@@ -132,14 +158,36 @@ tens of degrees). The local temperature field is non-constant, which is
 
 **O2. GMST is presented as a single intensive value for the whole
 surface.** It is reported in kelvin or degrees Celsius and described as
-the "global temperature." That is the claim D6 formalizes.
-If instead GMST is presented as something other than a temperature, D2 and
-D3 still apply: it must have admissible mappings and pass Definition 8, or
-some statement about it is physically meaningless.
+the "global temperature." That is the claim D6 formalizes. (Used only by
+Route A below.)
+
+**O3. GMST's construction requires choosing among aggregators that no
+physical law fixes, and the choices are not equivalent.** Every published
+GMST product fixes, by choice, a grid, area weights, an anomaly baseline
+period, a treatment of unsampled regions, and a station selection. JMA, for
+example, averages grid-box anomalies weighted by grid-box area. The
+products make different choices and report different results for the same
+physical states. Example: in NASA GISS's product the 2020 value is
+slightly above the 2016 value (NASA called the two effectively tied); in
+NOAA's product the 2020 value is below the 2016 value (NOAA ranked 2020
+second). NASA attributes much of the NASA-NOAA difference to NOAA not
+inferring values for polar regions without observations
+(https://www.nasa.gov/?p=51209).
+A difference in ordering cannot be removed by any change of units or of
+baseline, so the two aggregators are not equivalent. That is
+`RequiresAggregatorChoice` (D9).
 
 ## Conclusion
 
-By O1, O2, D4 to D8 and M4 to M7, the set of admissible mappings for GMST
-is empty. GMST is untethered and not a scientifically valid probe of
-physical reality (Definition 9), and by D3 it falls in the first case of
-`not_useful_iff`. That is the paper's conclusion.
+The paper's conclusion follows by either of two independent routes.
+
+**Route A (thermodynamic).** O1, O2, D4 to D8, M4 to M7: GMST has no
+admissible mapping; it is untethered and not valid.
+
+**Route B (aggregator choice).** O3, D9, M8: GMST has no admissible
+mapping; it is untethered and not valid. Route B uses neither O2 nor any
+claim that GMST is a temperature.
+
+By either route the set of admissible mappings is empty, which is the
+first case of `not_useful_iff` (D3). GMST is not a scientifically valid
+probe of physical reality (Definition 9). That is the paper's conclusion.

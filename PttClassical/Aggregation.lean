@@ -1,0 +1,151 @@
+import PttClassical.Meaningfulness
+
+set_option linter.style.header false
+
+/-!
+# Aggregator choice: PTT Definition 3(ii), Assumption 2, Theorem 2(b)
+
+`ptt-lean` encodes the thermodynamic route to non-validity through the
+hypothesis `RequiresGlobalScalar`. The PTT paper has a second route that
+does not mention temperature at all, and that route is formalized here.
+
+## The paper's text
+
+* Definition 3(ii): an admissible operational mapping has any aggregation
+  operator uniquely fixed by the governing laws, up to empirical-content
+  equivalence.
+* Definition 5: two mappings are equivalent when they have the same image
+  in the quotient space, `ind symA φ = ind symA ψ` (`PTT.equivMap`).
+* Assumption 2: the construction of the construct requires choosing an
+  aggregation operator from a family of possible aggregators.
+* Theorem 2(b): no map satisfies Definition 3, so the set of admissible
+  mappings is empty.
+
+## Vocabulary
+
+* `Agg` : aggregation operators (choices of grid, area weights, baseline,
+  infilling, station selection, and so on).
+* `build : Agg → S → R` : the mapping obtained by using aggregator `a`.
+* `F : Set Agg` : the aggregators the governing laws leave open.
+* `AggEquiv symA build a b` : aggregators `a` and `b` give equivalent
+  mappings in the sense of Definition 5.
+* `AdmissibleDef3 symA build F φ` : `φ` is built with an aggregator that is
+  equivalent to every aggregator the laws leave open, that is, the laws fix
+  the aggregator up to empirical-content equivalence (Definition 3(ii)).
+* `RequiresAggregatorChoice symA build F` : the laws leave open two
+  aggregators that are NOT equivalent (Assumption 2).
+
+## Results
+
+* `admissibleMaps_eq_empty` : under Assumption 2 no mapping satisfies
+  Definition 3(ii). The set of admissible mappings is empty (Theorem 2(b)).
+* `useful_iff_fixed_by_laws` : a construct built by aggregation is a useful
+  probe (Definition 8) EXACTLY when the laws fix its aggregator up to
+  equivalence. The criterion is not rigged: a law-fixed aggregator passes.
+* `not_useful_of_aggregator_choice`, `not_valid_of_aggregator_choice`,
+  `not_tethered_of_aggregator_choice` : under Assumption 2 the construct is
+  not useful, not valid, not tethered.
+
+This route does not depend on whether the construct is called a
+temperature, an index, or anything else, and it does not depend on whether
+two available aggregators happen to give different numbers in some state:
+a chosen aggregator is not admissible at all.
+-/
+
+namespace PttClassical
+
+open PTT
+
+variable {S R Agg : Type*}
+
+/-- Aggregators `a` and `b` give mappings that are equivalent in the sense
+of PTT Definition 5. -/
+def AggEquiv (symA : Setoid R) (build : Agg → S → R) (a b : Agg) : Prop :=
+  equivMap symA (build a) (build b)
+
+/-- PTT Definition 3(ii): `φ` is built with an aggregator that the laws fix
+up to empirical-content equivalence. -/
+def AdmissibleDef3 (symA : Setoid R) (build : Agg → S → R) (F : Set Agg)
+    (φ : S → R) : Prop :=
+  ∃ a ∈ F, φ = build a ∧ ∀ b ∈ F, AggEquiv symA build a b
+
+/-- The set of mappings admissible under Definition 3(ii). -/
+def admissibleMaps (symA : Setoid R) (build : Agg → S → R) (F : Set Agg) :
+    Set (S → R) :=
+  {φ | AdmissibleDef3 symA build F φ}
+
+/-- PTT Assumption 2: the laws leave open two aggregators that are not
+equivalent, so the construction requires a choice. -/
+def RequiresAggregatorChoice (symA : Setoid R) (build : Agg → S → R)
+    (F : Set Agg) : Prop :=
+  ∃ a ∈ F, ∃ b ∈ F, ¬ AggEquiv symA build a b
+
+/-- PTT Theorem 2(b), aggregation form: under Assumption 2 no mapping is
+admissible. -/
+theorem admissibleMaps_eq_empty (symA : Setoid R) (build : Agg → S → R)
+    (F : Set Agg) (h : RequiresAggregatorChoice symA build F) :
+    admissibleMaps symA build F = ∅ := by
+  ext φ
+  simp only [Set.mem_empty_iff_false, iff_false]
+  rintro ⟨a, -, -, hall⟩
+  obtain ⟨b, hb, c, hc, hbc⟩ := h
+  apply hbc
+  have hab : AggEquiv symA build a b := hall b hb
+  have hac : AggEquiv symA build a c := hall c hc
+  unfold AggEquiv equivMap at hab hac ⊢
+  exact hab.symm.trans hac
+
+/-- A construct built by aggregation is a useful probe (Definition 8)
+exactly when the laws fix its aggregator up to equivalence. -/
+theorem useful_iff_fixed_by_laws (symA : Setoid R) (build : Agg → S → R)
+    (F : Set Agg) :
+    Useful symA (admissibleMaps symA build F) ↔
+      F.Nonempty ∧ ¬ RequiresAggregatorChoice symA build F := by
+  constructor
+  · intro hU
+    have hne := hU.1
+    refine ⟨?_, fun h => ?_⟩
+    · obtain ⟨φ, a, ha, -, -⟩ := hne
+      exact ⟨a, ha⟩
+    · rw [admissibleMaps_eq_empty symA build F h] at hne
+      exact Set.not_nonempty_empty hne
+  · rintro ⟨⟨a, ha⟩, hfix⟩
+    have hall : ∀ b ∈ F, ∀ c ∈ F, AggEquiv symA build b c := by
+      intro b hb c hc
+      by_contra hbc
+      exact hfix ⟨b, hb, c, hc, hbc⟩
+    refine ⟨⟨build a, a, ha, rfl, fun b hb => hall a ha b hb⟩, ?_⟩
+    intro s P φ ψ hφ hψ
+    obtain ⟨b, hb, rfl, -⟩ := hφ
+    obtain ⟨c, hc, rfl, -⟩ := hψ
+    have hbc : AggEquiv symA build b c := hall b hb c hc
+    unfold AggEquiv equivMap at hbc
+    rw [hbc]
+
+/-- Under Assumption 2 the construct is not a useful probe (Definition 8). -/
+theorem not_useful_of_aggregator_choice (symA : Setoid R) (build : Agg → S → R)
+    (F : Set Agg) (h : RequiresAggregatorChoice symA build F) :
+    ¬ Useful symA (admissibleMaps symA build F) := fun hU =>
+  ((useful_iff_fixed_by_laws symA build F).mp hU).2 h
+
+/-- Under Assumption 2 the construct is not a scientifically valid probe
+(Definition 9). -/
+theorem not_valid_of_aggregator_choice (symA : Setoid R) (build : Agg → S → R)
+    (F : Set Agg) (h : RequiresAggregatorChoice symA build F) :
+    ¬ Valid symA (admissibleMaps symA build F) :=
+  not_useful_of_aggregator_choice symA build F h
+
+/-- Under Assumption 2 the construct is not tethered (Definition 10). -/
+theorem not_tethered_of_aggregator_choice (symA : Setoid R)
+    (build : Agg → S → R) (F : Set Agg)
+    (h : RequiresAggregatorChoice symA build F) :
+    ¬ Tethered symA (admissibleMaps symA build F) := fun hT =>
+  not_useful_of_aggregator_choice symA build F h
+    ((physical_tether symA _).mpr hT)
+
+end PttClassical
+
+#print axioms PttClassical.admissibleMaps_eq_empty
+#print axioms PttClassical.useful_iff_fixed_by_laws
+#print axioms PttClassical.not_valid_of_aggregator_choice
+#print axioms PttClassical.not_tethered_of_aggregator_choice

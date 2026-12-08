@@ -1,6 +1,7 @@
 import PttClassical.Bridgman
 import PttClassical.Meaningfulness
 import PttClassical.Thermo
+import PttClassical.Aggregation
 
 set_option linter.style.header false
 
@@ -41,3 +42,10 @@ workflow fails if any of them uses `sorry` or any axiom other than
 #print axioms PttClassical.not_valid_of_classical
 #print axioms PttClassical.not_tethered_of_classical
 #print axioms PttClassical.not_valid_of_heat_flow
+
+-- ptt-classical: aggregator choice (PTT Definition 3(ii), Assumption 2)
+#print axioms PttClassical.admissibleMaps_eq_empty
+#print axioms PttClassical.useful_iff_fixed_by_laws
+#print axioms PttClassical.not_useful_of_aggregator_choice
+#print axioms PttClassical.not_valid_of_aggregator_choice
+#print axioms PttClassical.not_tethered_of_aggregator_choice

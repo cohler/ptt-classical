@@ -119,21 +119,35 @@ Lean premises: `PttClassical.AdmissibleDef3`,
 `PttClassical.AggEquiv` defined by `ptt-lean`'s own `PTT.equivMap`
 (Definition 5), in `PttClassical/Aggregation.lean`.
 
-**D10. Out of equilibrium, the whole system's only defined quantities are
-its extensive variables.**
-Source: A. Neumaier, "Phenomenological thermodynamics in a nutshell"
-(2014), arXiv:1404.5273, a restatement of classical thermodynamics in
-Callen's postulate framework: "In a nonequilibrium state, only extensive
-variables have a well-defined meaning."
-The extensive variables of thermodynamics are internal energy `U`, volume
-`V`, amounts of matter `N`, and entropy `S` (Callen, *Thermodynamics and an
-Introduction to Thermostatistics*, 2nd ed., 1985, Chapter 1, Postulates I
-to III). A parcel of constant heat capacity `c` at temperature `T` has
-internal energy `c T` and entropy `c log T`, each up to a constant
-(Clausius: `dS = c dT / T`).
-Principle: a number computed from measurements is a thermodynamic quantity
-of the whole surface, which is out of equilibrium (O1), only if it is a
-function of the surface's extensive variables `U`, `V`, `N`, `S`.
+**D10. Properties versus process quantities; out of equilibrium, the whole
+system's properties are its extensive variables.**
+Sources:
+* Standard thermodynamics: properties of a system are point functions
+  (state functions); heat, work, and entropy generation are path functions
+  (process quantities). A system possesses energy at a state; it does not
+  possess heat or work. Heat and work are energy transfers across a
+  boundary during a process; they have no meaning at a state.
+  (Y. A. Cengel and M. A. Boles, *Thermodynamics: An Engineering
+  Approach*: "Properties of substances are point functions, heat and work
+  are path functions.")
+* A. Neumaier, "Phenomenological thermodynamics in a nutshell" (2014),
+  arXiv:1404.5273: "In a nonequilibrium state, only extensive variables
+  have a well-defined meaning."
+* The extensive variables are internal energy `U`, volume `V`, amounts of
+  matter `N`, entropy `S` (Callen, *Thermodynamics and an Introduction to
+  Thermostatistics*, 2nd ed., 1985, Chapter 1, Postulates I to III). A
+  parcel of constant heat capacity `c` at temperature `T` has internal
+  energy `c T` and entropy `c log T`, each up to a constant.
+Principle: a thermodynamic quantity is either a property of the system (a
+state function) or a process quantity (an amount or rate of energy
+transfer or of entropy generation during a process). For the whole surface,
+which is out of equilibrium (O1), the properties are functions of `U`, `V`,
+`N`, `S`. Process quantities (heat transfer, work, entropy generation and
+their rates) are not properties of the surface.
+GMST is not a process quantity: it is not an amount or rate of energy
+transfer or entropy generation; it is computed from temperature readings.
+So GMST can be a thermodynamic quantity of the surface only as a property,
+that is, only as a function of `U`, `V`, `N`, `S`.
 Lean: `wmean` (area-weighted mean, the form of every GMST), `additive`
 (internal energy), `entropy`, in `PttClassical/Properties.lean`.
 
@@ -259,13 +273,15 @@ temperature" then names no single concept: there are as many concepts as
 procedures (O3), and they disagree.
 
 **Route C (GMST refers to nothing in the physical world).** O1, O4, D4,
-D6, D10, M11: the surface is out of equilibrium, so its only defined
-thermodynamic quantities are functions of its extensive variables (D10).
-GMST is not a function of them (M11). GMST is not the temperature of the
-surface (D4, D6, O1). GMST is therefore no thermodynamic quantity of the
-Earth's surface: it is physically meaningless and refers to nothing in the
-physical world. Route C uses neither O2 nor O3, and neither Definition
-3(ii) nor the Clausius inequality.
+D6, D10, M11: GMST is not a process quantity (D10), so it could be a
+thermodynamic quantity of the surface only as a property. The surface is out
+of equilibrium, so its properties are functions of its extensive variables
+`U`, `V`, `N`, `S` (D10). GMST is not a function of them (M11). GMST is not
+the temperature of the surface (D4, D6, O1). GMST is therefore neither a
+property nor a process quantity of the Earth's surface: it is physically
+meaningless and refers to nothing in the physical world. Route C uses
+neither O2 nor O3, and neither Definition 3(ii) nor the Clausius
+inequality.
 
 By either route GMST is not a scientifically valid probe of physical
 reality (Definition 9). That is the paper's conclusion. The paper's own
@@ -288,7 +304,7 @@ routes use is proved, in Lean, equivalent to a classical criterion.
 | Second Law, Clausius form | `ThermalContact.clausius_out`, `clausius_in` | Classical | Clausius 1854 (D5) |
 | Temperature of S | `IsTemperatureOf` | Classical definition applied to S | Maxwell 1871 (D6) |
 | Aggregator fixed by the laws (paper's route only, not Route B) | `AdmissibleDef3` | PTT Definition 3(ii) | D9, M8 |
-| Out of equilibrium only extensive variables are defined | `additive`, `entropy` | Classical | Neumaier 2014 (quoted); Callen 1985 (D10) |
+| Properties are point functions, heat and work are path functions; out of equilibrium only extensive variables are defined | `additive`, `entropy` | Classical | Cengel & Boles (quoted); Neumaier 2014 (quoted); Callen 1985 (D10) |
 | Non-constant surface temperature field | `NonEquilibrium` | Observation | O1 |
 | Heat capacity per unit area differs across the surface | `w x * a y ≠ w y * a x` | Observation | O4 |
 | GMST presented as a temperature | `IsTemperatureOf` applied to GMST | Observation (Route A only) | O2 |

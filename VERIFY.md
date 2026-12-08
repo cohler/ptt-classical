@@ -124,9 +124,30 @@ measurement theory (Krantz, Luce, Suppes, and Tversky, 1971-1990)." And:
 dictated by the governing physical axioms do not satisfy the
 single-valuedness required by classical realism and therefore cannot yield
 a real physical quantity."
-Classical ground: PTT paper, Section 2, Foundational Principle (Classical
-Realism): "every objective physical quantity is single-valued at every
-physical state, independent of human description or choice."
+Classical ground: Definition 3(ii) follows from three classical
+principles together, as the paper states them in Section 2 (Foundational
+Principle) and Definition 3(i). It does not follow from single-valuedness
+alone.
+* Classical realism (Section 2): "every objective physical quantity is
+  single-valued at every physical state, independent of human description
+  or choice."
+* Bridgman's operationalism in the language of representational
+  measurement theory (Section 2): "This principle is Bridgman's (1927)
+  operationalist demand transposed into the language of representational
+  measurement theory (Krantz, Luce, Suppes, and Tversky, 1971-1990): every
+  physical concept must be tied to a unique set of operations fixing one
+  objective value per state, up to empirical-content equivalence."
+* Bridgman's operationalism (Definition 3(i)): the mapping "is fully
+  specified by concrete physical operations permitted by the physical laws
+  governing S."
+Together: the operations must be physical operations the laws permit
+(Definition 3(i)); the set of operations must be unique (Bridgman with
+representational measurement theory); and it must fix one objective value,
+independent of human choice (classical realism). The aggregation step is
+one of those operations, so it must be dictated by the physical laws and
+unique up to empirical-content equivalence. That is Definition 3(ii). A
+person's choice of aggregator is neither a physical operation dictated by
+law nor unique.
 Lean: `F` is the set of aggregators the governing physical laws require
 (dictate) for the construction. `PttClassical.AdmissibleDef3`: a mapping is
 admissible exactly when it is built with a member of `F` that is

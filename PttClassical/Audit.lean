@@ -2,6 +2,7 @@ import PttClassical.Bridgman
 import PttClassical.Meaningfulness
 import PttClassical.Thermo
 import PttClassical.Aggregation
+import PttClassical.Properties
 
 set_option linter.style.header false
 
@@ -53,3 +54,10 @@ workflow fails if any of them uses `sorry` or any axiom other than
 #print axioms PttClassical.not_bridgman_of_aggregator_choice
 #print axioms PttClassical.meaningless_of_aggregator_choice
 #print axioms PttClassical.not_valid_image_of_aggregator_choice
+
+-- ptt-classical: GMST is none of the kinds of thermodynamic property
+#print axioms PttClassical.mean_does_not_determine_additive
+#print axioms PttClassical.additive_does_not_determine_mean
+#print axioms PttClassical.additive_not_function_of_mean
+#print axioms PttClassical.mean_not_function_of_additive
+#print axioms PttClassical.mean_not_local_value

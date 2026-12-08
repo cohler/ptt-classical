@@ -119,6 +119,24 @@ Lean premises: `PttClassical.AdmissibleDef3`,
 `PttClassical.AggEquiv` defined by `ptt-lean`'s own `PTT.equivMap`
 (Definition 5), in `PttClassical/Aggregation.lean`.
 
+**D10. The kinds of physical property a thermodynamic system has.**
+Sources: H. B. Callen, *Thermodynamics and an Introduction to
+Thermostatistics*, 2nd ed. (1985), Chapters 1-2: extensive parameters are
+additive over subsystems; intensive parameters are defined at equilibrium.
+S. R. de Groot and P. Mazur, *Non-Equilibrium Thermodynamics* (1962): a
+system out of equilibrium is described by local fields.
+Principle: a physical property of a system out of equilibrium is (1) a
+local value of a field, (2) an extensive quantity, additive over parts with
+physical weights (internal energy: heat capacity times temperature), or
+(3) an intensive parameter of the whole system, defined only at
+equilibrium. A number computed from measurements (a functional of the
+field, a statistic) is a physical property of the system only if it is the
+value of one of these three kinds. Being computed from measurements, or
+"containing information about the field," does not make a number a
+physical property.
+Lean: `wmean` (area-weighted mean, the form of every GMST) and `additive`
+(extensive quantity) in `PttClassical/Properties.lean`.
+
 ## Part 3. Non-aggregation (MATH)
 
 **M4. Theorem 2 (Non-Aggregation).** A non-constant field has no single
@@ -170,6 +188,19 @@ not a valid probe (Definition 9), by Bridgman's criterion alone (D1).
 `PttClassical.meaningless_of_aggregator_choice`,
 `PttClassical.not_valid_image_of_aggregator_choice`.
 
+**M11. GMST is none of the three kinds (D10).**
+Kind 1: the area-weighted mean is not the value of the field at any fixed
+point. `PttClassical.mean_not_local_value`
+Kind 2: two states with the same area-weighted mean can have different
+internal energy, and two states with the same internal energy can have
+different area-weighted means; neither is a function of the other.
+`PttClassical.mean_does_not_determine_additive`,
+`PttClassical.additive_does_not_determine_mean`,
+`PttClassical.additive_not_function_of_mean`,
+`PttClassical.mean_not_function_of_additive`
+Kind 3: a surface with a non-constant temperature field has no
+temperature at all. `PttClassical.nonEquilibrium_iff_no_temperature`
+
 ## Part 4. Application to the Earth's surface (OBSERVATION)
 
 **O1. The Earth's surface is a non-equilibrium system.** At any single
@@ -200,6 +231,13 @@ procedures are not equivalent. That is `RequiresAggregatorChoice` with `F`
 the set of procedures presented as computing the global surface
 temperature. O3 makes no claim about what physical laws do or do not fix.
 
+**O4. Heat capacity per unit area is not the same everywhere on the
+surface.** An ocean grid box (mixed layer of water) and a dry-land grid box
+(thin surface layer of soil and rock) have very different heat capacity
+per unit area. So area weights and heat-capacity weights are not
+proportional: `w x * a y ≠ w y * a x` for such a pair. Grid-box areas are
+positive.
+
 ## Conclusion
 
 The paper's conclusion follows by either of two independent routes.
@@ -219,6 +257,14 @@ number and NOAA's number are different concepts. "The global surface
 temperature" then names no single concept: there are as many concepts as
 procedures (O3), and they disagree.
 
+**Route C (GMST refers to nothing in the physical world).** O1, O4, D4,
+D6, D10, M11: GMST is not a local value of the field, not an extensive
+quantity or any function of one, and not an intensive parameter of the
+surface (the surface has none). By D10 it is the value of no physical
+property of the Earth's surface. GMST is physically meaningless: it refers
+to nothing in the physical world. Route C uses neither O2 nor O3, and
+neither Definition 3(ii) nor the Clausius law.
+
 By either route GMST is not a scientifically valid probe of physical
 reality (Definition 9). That is the paper's conclusion. The paper's own
 route through Definition 3(ii) (D9, M8) reaches the same result.
@@ -227,7 +273,9 @@ route through Definition 3(ii) (D9, M8) reaches the same result.
 
 Every premise of Routes A and B is a quoted classical source, a classical
 definition applied to S, or an observation. Route B's premises are exactly
-D1, D2, D3 (Bridgman; Suppes-Zinnes-Roberts) and O3. Every PTT definition the
+D1, D2, D3 (Bridgman; Suppes-Zinnes-Roberts) and O3. Route C's premises
+are exactly D4, D6, D10 (Maxwell; Planck; Callen; de Groot & Mazur) and
+O1, O4. Every PTT definition the
 routes use is proved, in Lean, equivalent to a classical criterion.
 
 | Premise | Lean name | Kind | Source |
@@ -239,7 +287,9 @@ routes use is proved, in Lean, equivalent to a classical criterion.
 | Second Law, Clausius form | `ThermalContact.clausius_out`, `clausius_in` | Classical | Clausius 1854 (D5) |
 | Temperature of S | `IsTemperatureOf` | Classical definition applied to S | Maxwell 1871 (D6) |
 | Aggregator fixed by the laws (paper's route only, not Route B) | `AdmissibleDef3` | PTT Definition 3(ii) | D9, M8 |
+| Kinds of physical property of a system | `wmean`, `additive` | Classical | Callen 1985; de Groot & Mazur 1962 (D10) |
 | Non-constant surface temperature field | `NonEquilibrium` | Observation | O1 |
+| Heat capacity per unit area differs across the surface | `w x * a y ≠ w y * a x` | Observation | O4 |
 | GMST presented as a temperature | `IsTemperatureOf` applied to GMST | Observation (Route A only) | O2 |
 | Several non-equivalent procedures presented as computing GMST | `RequiresAggregatorChoice` with `F` = those procedures | Observation | O3 |
 

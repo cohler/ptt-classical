@@ -1,0 +1,105 @@
+import PttClassical.Aggregation
+import PttClassical.Thermo
+
+set_option linter.style.header false
+
+/-!
+# Definition 3(ii) with the aggregators the physical laws require
+
+PTT Definition 3(ii): every aggregation operator required by the
+construction of `A` is uniquely determined by the governing physical laws,
+up to empirical-content equivalence. Choices of aggregator not dictated by
+the governing physical laws are excluded.
+
+Here `F` is the set of aggregators the governing physical laws require
+(dictate) for the construction. `AdmissibleDef3` (in `Aggregation.lean`)
+says a mapping is admissible exactly when it is built with a member of `F`
+that is equivalent to every member of `F`. An aggregator chosen by a person
+and not required by any physical law is not in `F`, so it is never
+admissible.
+
+## Results
+
+* `admissibleMaps_eq_empty_of_none_required` : if the laws require no
+  aggregator, no mapping is admissible.
+* `not_valid_of_none_required`, `not_tethered_of_none_required` : the
+  construct is then neither valid (Definition 9) nor tethered
+  (Definition 10).
+* `no_law_required_aggregator` : PTT Theorem 2(a). On a system with a
+  non-constant temperature field, an aggregator the laws require for a
+  temperature-valued construct would have to return the temperature of the
+  system, in the sense of the Zeroth Law and the Clausius form of the Second
+  Law; no value is the temperature of the system, so the laws require no
+  aggregator: `F = ∅`.
+* `gmst_not_valid_not_tethered` : PTT Theorem 3 for GMST. The construct is
+  neither valid nor tethered.
+-/
+
+namespace PttClassical
+
+open PTT
+
+/-- If the physical laws require no aggregator, no mapping is admissible
+under Definition 3(ii). -/
+theorem admissibleMaps_eq_empty_of_none_required {S R Agg : Type*}
+    (symA : Setoid R) (build : Agg → S → R) (F : Set Agg) (hF : F = ∅) :
+    admissibleMaps symA build F = ∅ := by
+  subst hF
+  ext φ
+  simp only [Set.mem_empty_iff_false, iff_false]
+  rintro ⟨a, ha, -⟩
+  exact (Set.mem_empty_iff_false a).mp ha
+
+/-- If the physical laws require no aggregator, the construct is not a
+scientifically valid probe (Definition 9). -/
+theorem not_valid_of_none_required {S R Agg : Type*}
+    (symA : Setoid R) (build : Agg → S → R) (F : Set Agg) (hF : F = ∅) :
+    ¬ Valid symA (admissibleMaps symA build F) := by
+  rw [admissibleMaps_eq_empty_of_none_required symA build F hF]
+  rintro ⟨⟨φ, hφ⟩, -⟩
+  exact (Set.mem_empty_iff_false φ).mp hφ
+
+/-- If the physical laws require no aggregator, the construct is not
+tethered (Definition 10). -/
+theorem not_tethered_of_none_required {S R Agg : Type*}
+    (symA : Setoid R) (build : Agg → S → R) (F : Set Agg) (hF : F = ∅) :
+    ¬ Tethered symA (admissibleMaps symA build F) := fun hT =>
+  not_valid_of_none_required symA build F hF ((valid_iff_tethered symA _).mpr hT)
+
+/-- PTT Theorem 2(a): on a system with a non-constant temperature field,
+the laws require no aggregator for a temperature-valued construct. An
+aggregator the laws require would have to return, at every state, the
+temperature of the system (Zeroth Law and Clausius form of the Second Law,
+`IsTemperatureOf`); at a non-equilibrium state no value is the temperature
+of the system. -/
+theorem no_law_required_aggregator {S Ω Agg : Type*}
+    (fieldOf : S → PTT.Field Ω) (contact : ∀ s : S, ThermalContact Ω (fieldOf s))
+    (s₀ : S) (hne : NonEquilibrium (fieldOf s₀))
+    (build : Agg → S → ℝ) (F : Set Agg)
+    (hF : ∀ a ∈ F, ∀ s : S, IsTemperatureOf (contact s) (build a s)) :
+    F = ∅ := by
+  ext a
+  simp only [Set.mem_empty_iff_false, iff_false]
+  intro ha
+  exact (nonEquilibrium_iff_no_temperature (contact s₀)).mp hne (build a s₀) (hF a ha s₀)
+
+/-- PTT Theorem 3 for GMST: a construct formed by aggregating a local
+temperature field over a system with a non-constant temperature field is
+neither a scientifically valid probe nor tethered. -/
+theorem gmst_not_valid_not_tethered {S Ω Agg : Type*}
+    (fieldOf : S → PTT.Field Ω) (contact : ∀ s : S, ThermalContact Ω (fieldOf s))
+    (s₀ : S) (hne : NonEquilibrium (fieldOf s₀))
+    (build : Agg → S → ℝ) (F : Set Agg)
+    (hF : ∀ a ∈ F, ∀ s : S, IsTemperatureOf (contact s) (build a s)) :
+    ¬ Valid (eqSetoid ℝ) (admissibleMaps (eqSetoid ℝ) build F) ∧
+      ¬ Tethered (eqSetoid ℝ) (admissibleMaps (eqSetoid ℝ) build F) := by
+  have hF0 := no_law_required_aggregator fieldOf contact s₀ hne build F hF
+  exact ⟨not_valid_of_none_required _ build F hF0,
+    not_tethered_of_none_required _ build F hF0⟩
+
+end PttClassical
+
+#print axioms PttClassical.admissibleMaps_eq_empty_of_none_required
+#print axioms PttClassical.not_valid_of_none_required
+#print axioms PttClassical.no_law_required_aggregator
+#print axioms PttClassical.gmst_not_valid_not_tethered

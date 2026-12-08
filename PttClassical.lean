@@ -3,6 +3,7 @@ import PttClassical.Meaningfulness
 import PttClassical.Thermo
 import PttClassical.Aggregation
 import PttClassical.Properties
+import PttClassical.Required
 import PttClassical.Audit
 
 /-!

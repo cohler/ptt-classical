@@ -114,42 +114,27 @@ Theorem: `PttClassical.requiresGlobalScalar_iff_reports_temperature`
 proves it holds exactly when every admissible mapping reports the
 temperature of S in the sense of D6.
 
-**D9. Definition 3(ii) is classical realism: single-valuedness.**
-PTT paper, Definition 3(ii) [Classical realism / single-valuedness,
-Remark 4]: every aggregation operator (if any) required by the
-construction of the construct is uniquely determined by the governing
-physical laws, up to empirical-content equivalence in the sense of
-representational measurement theory (Krantz, Luce, Suppes and Tversky,
-1971-1990). The paper: human conventions or arbitrary choices of aggregator
-not dictated by the governing physical laws do not satisfy the
-single-valuedness required by classical realism, and therefore cannot
-yield a real physical quantity.
-PTT paper, Section 2, Foundational Principle (Classical Realism): "every
-objective physical quantity is single-valued at every physical state,
-independent of human description or choice." Remark 4: this
-single-valuedness is the direct mathematical transcription of Bridgman's
-(1927) demand that every physical concept be synonymous with a unique set
-of operations fixing one objective value.
-PTT paper, Remark 1: "Clause (ii) of Definition 3 is not an additional
-postulate. It is the direct consequence of the classical realism
-requirement (Remark 4)." "An objection to (ii) is an objection to
-classical realism itself."
-PTT paper, Remark 6: on one non-constant field (a rod with
-T(x) = 300 + 100x), the arithmetic mean is 350, the root-mean-square is
-about 351.19, and the geometric mean is about 348.8: different aggregators
-give different values for the same physical state.
-Lean:
-* `PttClassical.not_single_valued_of_aggregator_choice`: under an
-  aggregator choice, some physical state receives two values that differ in
-  empirical content, one per choice. The construct is not single-valued.
-* `PTT.physical_tether` (M2): Definition 10, tethered, is exactly one
-  induced map from physical states to values, which is single-valuedness.
-* `PttClassical.useful_def3_iff_bridgman`: the same condition is Bridgman's
-  operational criterion (D1) on the operations the laws leave open.
-Lean premises: `PttClassical.AdmissibleDef3`,
-`PttClassical.RequiresAggregatorChoice`, with equivalence
-`PttClassical.AggEquiv` defined by `ptt-lean`'s own `PTT.equivMap`
-(Definition 5), in `PttClassical/Aggregation.lean`.
+**D9. Definition 3(ii): the aggregator must be required by the physical
+laws.**
+PTT paper, Definition 3(ii): "every aggregation operator (if any) required
+by the construction of A is thereby uniquely determined by those physical
+laws, up to empirical-content equivalence in the sense of representational
+measurement theory (Krantz, Luce, Suppes, and Tversky, 1971-1990)." And:
+"Human conventions or arbitrary choices of aggregator that are not
+dictated by the governing physical axioms do not satisfy the
+single-valuedness required by classical realism and therefore cannot yield
+a real physical quantity."
+Classical ground: PTT paper, Section 2, Foundational Principle (Classical
+Realism): "every objective physical quantity is single-valued at every
+physical state, independent of human description or choice."
+Lean: `F` is the set of aggregators the governing physical laws require
+(dictate) for the construction. `PttClassical.AdmissibleDef3`: a mapping is
+admissible exactly when it is built with a member of `F` that is
+equivalent (Definition 5, `PTT.equivMap`) to every member of `F`, that is,
+the laws determine the aggregator uniquely up to empirical-content
+equivalence. An aggregator chosen by a person and not required by any
+physical law is not in `F`, so it is never admissible.
+Files: `PttClassical/Aggregation.lean`, `PttClassical/Required.lean`.
 
 ## Part 3. Non-aggregation (MATH)
 
@@ -185,7 +170,7 @@ This route does not depend on whether GMST is called a temperature, an
 index, or anything else.
 
 **M9. Route B is Bridgman's criterion itself.** Take the concept to be the
-set of all aggregation operations the laws leave open (Bridgman: the
+set of all aggregation operations in `F` (Bridgman: the
 concept is synonymous with its set of operations). Bridgman's criterion
 for ONE concept holds exactly when those operations agree up to
 empirical-content equivalence; under aggregator choice it fails. The
@@ -232,6 +217,19 @@ by aggregators that are not equivalent is not single-valued; some physical
 state receives two values.
 With O3, GMST is not single-valued, hence not a useful or valid probe.
 
+**M13. The laws require no aggregator for GMST (PTT Theorems 2 and 3).**
+An aggregator the laws require for a temperature-valued construct would
+have to return, at every state, the temperature of the system in the sense
+of D4-D6; on a system with a non-constant temperature field no value is the
+temperature of the system (D7), so the laws require no aggregator, `F = ∅`
+(Theorem 2(a)); then no mapping is admissible (Theorem 2(b)), and the
+construct is neither valid nor tethered (Theorem 3).
+`PttClassical.no_law_required_aggregator`,
+`PttClassical.admissibleMaps_eq_empty_of_none_required`,
+`PttClassical.not_valid_of_none_required`,
+`PttClassical.not_tethered_of_none_required`,
+`PttClassical.gmst_not_valid_not_tethered`.
+
 ## Part 4. Application to the Earth's surface (OBSERVATION)
 
 **O1. The Earth's surface is a non-equilibrium system.** At any single
@@ -240,27 +238,24 @@ temperatures (polar and tropical stations at the same UTC time differ by
 tens of degrees). The local temperature field is non-constant, which is
 `NonEquilibrium` (D7).
 
-**O2. GMST is presented as a single intensive value for the whole
-surface.** It is reported in kelvin or degrees Celsius and described as
-the "global temperature." That is the claim D6 formalizes. (Used only by
-Route A below.)
+**O2. GMST, as used by the IPCC, NASA, and others, is calculated by
+aggregating a local intensive temperature field over a non-equilibrium
+system (the surface air and ocean water of the Earth) using an
+area-weighted arithmetic mean** (IPCC 2018; Lenssen et al. 2019). GMST
+therefore satisfies the paper's Assumption 1: a global construct on a
+non-equilibrium system formed by combining local intensive values.
 
-**O3. Several different procedures are presented as computing the same
-quantity, and they are not equivalent.** NASA GISS, NOAA, JMA, the UK Met
-Office (HadCRUT) and Berkeley Earth each publish the output of their own
-procedure as the global surface temperature. The procedures differ in grid,
-area weights, anomaly baseline period, treatment of unsampled regions, and
-station selection. JMA, for example, averages grid-box anomalies weighted by
-grid-box area. They report different results for the same physical states.
-Example: in NASA GISS's product the 2020 value is slightly above the 2016
-value (NASA called the two effectively tied); in NOAA's product the 2020
-value is below the 2016 value (NOAA ranked 2020 second). NASA attributes
-much of the NASA-NOAA difference to NOAA not inferring values for polar
-regions without observations (https://www.nasa.gov/?p=51209). A difference
-in ordering cannot be removed by any change of units or of baseline, so the
-procedures are not equivalent. That is `RequiresAggregatorChoice` with `F`
-the set of procedures presented as computing the global surface
-temperature. O3 makes no claim about what physical laws do or do not fix.
+**O3. Several procedures are published as GMST, and they are not
+equivalent.** NASA GISS, NOAA, JMA, the UK Met Office (HadCRUT) and Berkeley
+Earth each publish the output of their own procedure as GMST. These
+procedures give different values for the same physical states; such
+differences are widely documented across the published GMST datasets.
+Example: NASA GISS's 2020 value is above its 2016 value, and NOAA's 2020
+value is below its 2016 value (https://www.nasa.gov/?p=51209). An opposite
+ordering cannot be removed by any change of units or baseline, so the
+procedures are not equivalent. That is the hypothesis of
+`not_singleValued_of_aggregator_choice` (M12), applied to the set of
+procedures published as GMST.
 
 **O4. Heat capacity per unit area is not the same everywhere on the
 surface.** An ocean grid box (mixed layer of water) and a dry-land grid box
@@ -298,9 +293,11 @@ physical state to the reported value must be fixed by physical law, which
 is classical realism's single-valuedness (D9) and Bridgman's requirement that
 the operations define one concept (D1).
 
-**Route A (thermodynamic).** O1, O2, D4 to D8, M4 to M7: a construct whose
-mapping must report the temperature of the surface has no admissible
-mapping; it is untethered and not valid.
+**Route A (thermodynamic, the paper's own route).** O1, O2, D4 to D9, M4 to
+M7, M13: GMST combines local intensive values over a non-equilibrium
+system (O1, O2); the physical laws require no aggregator for it (M13), so
+it has no admissible mapping (Definition 3(ii), D9); it is untethered and
+not valid.
 
 **Route B (aggregator choice).** O3, D1, D9, M8, M9, M12:
 GMST's rule (grid, area weights, baseline, infilling, station selection) is
@@ -333,4 +330,4 @@ PTT definitions and their classical equivalents:
 | Definition 10, Tethered | Definition 8 | `PTT.physical_tether` |
 | `NonEquilibrium` | No value is the temperature of S (Maxwell, Zeroth Law) | `nonEquilibrium_iff_no_temperature` |
 | `RequiresGlobalScalar` | Every mapping reports the temperature of S (Maxwell) | `requiresGlobalScalar_iff_reports_temperature` |
-| Definition 3(ii) with Definition 8 | Bridgman's criterion on the operations the laws leave open | `useful_def3_iff_bridgman` |
+| Definition 3(ii) with Definition 8 | Bridgman's criterion on the operations in `F` | `useful_def3_iff_bridgman` |

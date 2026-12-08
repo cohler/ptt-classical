@@ -26,13 +26,14 @@ does not mention temperature at all, and that route is formalized here.
 * `Agg` : aggregation operators (choices of grid, area weights, baseline,
   infilling, station selection, and so on).
 * `build : Agg → S → R` : the mapping obtained by using aggregator `a`.
-* `F : Set Agg` : the aggregators the governing laws leave open.
+* `F : Set Agg` : the aggregators the governing physical laws require
+  (dictate) for the construction.
 * `AggEquiv symA build a b` : aggregators `a` and `b` give equivalent
   mappings in the sense of Definition 5.
 * `AdmissibleDef3 symA build F φ` : `φ` is built with an aggregator that is
-  equivalent to every aggregator the laws leave open, that is, the laws fix
+  equivalent to every aggregator the laws require, that is, the laws fix
   the aggregator up to empirical-content equivalence (Definition 3(ii)).
-* `RequiresAggregatorChoice symA build F` : the laws leave open two
+* `RequiresAggregatorChoice symA build F` : `F` contains two
   aggregators that are NOT equivalent (Assumption 2).
 
 ## Results
@@ -74,7 +75,7 @@ def admissibleMaps (symA : Setoid R) (build : Agg → S → R) (F : Set Agg) :
     Set (S → R) :=
   {φ | AdmissibleDef3 symA build F φ}
 
-/-- PTT Assumption 2: the laws leave open two aggregators that are not
+/-- `F` contains two aggregators that are not
 equivalent, so the construction requires a choice. -/
 def RequiresAggregatorChoice (symA : Setoid R) (build : Agg → S → R)
     (F : Set Agg) : Prop :=
@@ -144,7 +145,7 @@ theorem not_tethered_of_aggregator_choice (symA : Setoid R)
     ((physical_tether symA _).mpr hT)
 
 /-- Route B is Bridgman's criterion itself. Take the concept to be the set of
-all aggregation operations the laws leave open (Bridgman 1927: the concept
+all aggregation operations in `F` (Bridgman 1927: the concept
 is synonymous with its set of operations). Bridgman's criterion for ONE
 concept holds exactly when the laws fix the aggregator up to equivalence.
 Under Assumption 2 it fails. No PTT definition is used in the statement. -/
@@ -207,7 +208,7 @@ theorem not_valid_image_of_aggregator_choice (symA : Setoid R)
 
 /-- Definition 3(ii) adds no postulate to classical science. A construct
 built by aggregation satisfies PTT Definition 8 under Definition 3(ii)
-exactly when the operations the laws leave open satisfy Bridgman's (1927)
+exactly when the operations in `F` satisfy Bridgman's (1927)
 operational criterion. -/
 theorem useful_def3_iff_bridgman (symA : Setoid R) (build : Agg → S → R)
     (F : Set Agg) :

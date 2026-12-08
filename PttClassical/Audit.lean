@@ -3,6 +3,7 @@ import PttClassical.Meaningfulness
 import PttClassical.Thermo
 import PttClassical.Aggregation
 import PttClassical.Properties
+import PttClassical.Required
 
 set_option linter.style.header false
 
@@ -68,3 +69,10 @@ workflow fails if any of them uses `sorry` or any axiom other than
 #print axioms PttClassical.bridgman_iff_singleValued
 #print axioms PttClassical.useful_iff_singleValued
 #print axioms PttClassical.not_singleValued_of_aggregator_choice
+
+-- ptt-classical: Definition 3(ii) with the aggregators the laws require
+#print axioms PttClassical.admissibleMaps_eq_empty_of_none_required
+#print axioms PttClassical.not_valid_of_none_required
+#print axioms PttClassical.not_tethered_of_none_required
+#print axioms PttClassical.no_law_required_aggregator
+#print axioms PttClassical.gmst_not_valid_not_tethered

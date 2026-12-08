@@ -84,8 +84,13 @@ Lean premises: `PttClassical.ThermalEquilibriumAt`,
 Source: Clausius (1854; English 1856): "Heat can never pass from a colder
 to a warmer body without some other change, connected therewith, occurring
 at the same time."
-Lean premises: `PttClassical.ThermalContact.clausius_out`,
-`PttClassical.ThermalContact.clausius_in`.
+PTT paper, proof of Theorem 2(a): "By the Clausius form of the second law,
+the absence of spontaneous transfer of energy as heat across a point of
+thermal contact requires equal temperatures on the two sides."
+Lean premises: `PttClassical.ThermalContact.clausius_equal` (the paper's
+step above), `PttClassical.ThermalContact.clausius_out`,
+`PttClassical.ThermalContact.clausius_in` (no spontaneous transfer from
+colder to warmer). Together with D4: `PttClassical.ThermalContact.equilibrium_iff`.
 Theorem: `PttClassical.heat_flows_hot_to_cold`.
 
 **D6. "The temperature of S" is Maxwell's definition applied to S.**
@@ -297,7 +302,7 @@ valid probe of physical reality (Definition 9), and physically meaningless.
 | Meaningfulness of a measurement statement | `Meaningful` | Classical | Suppes 1959; Suppes & Zinnes 1963; Roberts 1979; KLST 1971 (D2) |
 | Physically meaningless | `PhysicallyMeaningless` | Classical | Negation of D2 (D3) |
 | Thermal equilibrium; Zeroth Law | `ThermalEquilibriumAt`, `ThermalContact.zeroth` | Classical | Maxwell 1871; Planck 1897 (D4) |
-| Second Law, Clausius form | `ThermalContact.clausius_out`, `clausius_in` | Classical | Clausius 1854 (D5) |
+| Second Law, Clausius form | `ThermalContact.clausius_equal`, `clausius_out`, `clausius_in` | Classical | Clausius 1854; PTT Theorem 2(a) proof (D5) |
 | Temperature of S | `IsTemperatureOf` | Classical definition applied to S | Maxwell 1871 (D6) |
 | Rule fixed by law (Definition 3(ii)) | `AdmissibleDef3`, `RequiresAggregatorChoice` | Classical: single-valuedness of a physical quantity; Bridgman's criterion | Classical realism; KLST 1971-1990; Bridgman 1927 via `not_single_valued_of_aggregator_choice`, `useful_def3_iff_bridgman` (D9) |
 | Non-constant surface temperature field | `NonEquilibrium` | Observation | O1 |

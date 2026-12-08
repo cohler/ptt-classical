@@ -51,10 +51,12 @@ system S at point `x`, where the local temperature is `T x`.
 1. Thermal equilibrium (Maxwell's definition): S at `x` and the reference
    body are in thermal equilibrium when neither loses or gains heat,
    that is, `¬ heatOut x θ ∧ ¬ heatIn x θ`.
-2. Zeroth Law (Maxwell, Planck): they are in thermal equilibrium exactly
-   when their temperatures are equal, `T x = θ`.
-3. Clausius: heat never passes spontaneously from the colder side to the
-   warmer side.
+2. Zeroth Law (Maxwell, Planck): at equal temperatures, `T x = θ`, they
+   are in thermal equilibrium.
+3. Clausius (as in the PTT paper's proof of Theorem 2(a)): the absence of
+   spontaneous transfer of energy as heat across a point of contact
+   requires equal temperatures; and energy never passes spontaneously as
+   heat from the colder side to the warmer side.
 4. Operational meaning of "θ is the temperature of S" (PTT paper, Section 5):
    a reference body at `θ` is in thermal equilibrium with S wherever it
    touches S.
@@ -92,9 +94,14 @@ structure ThermalContact (Ω : Type*) (T : PTT.Field Ω) where
   heatOut : Ω → ℝ → Prop
   /-- Heat passes spontaneously from the reference body at `θ` into S at `x`. -/
   heatIn : Ω → ℝ → Prop
-  /-- Zeroth Law (Maxwell 1871, Planck 1897): thermal equilibrium at a
-  contact holds exactly when the temperatures are equal. -/
-  zeroth : ∀ (x : Ω) (θ : ℝ), ThermalEquilibriumAt heatOut heatIn x θ ↔ T x = θ
+  /-- Zeroth Law (Maxwell 1871, Planck 1897): bodies at equal temperature in
+  thermal contact are in thermal equilibrium. -/
+  zeroth : ∀ (x : Ω) (θ : ℝ), T x = θ → ThermalEquilibriumAt heatOut heatIn x θ
+  /-- Clausius form of the Second Law, as used in the PTT paper's proof of
+  Theorem 2(a): the absence of spontaneous transfer of energy as heat across
+  a point of thermal contact requires equal temperatures on the two sides. -/
+  clausius_equal : ∀ (x : Ω) (θ : ℝ),
+    ThermalEquilibriumAt heatOut heatIn x θ → T x = θ
   /-- Clausius (1854): heat never passes spontaneously from S at `x` into a
   warmer reference body. -/
   clausius_out : ∀ (x : Ω) (θ : ℝ), heatOut x θ → ¬ T x < θ
@@ -104,12 +111,18 @@ structure ThermalContact (Ω : Type*) (T : PTT.Field Ω) where
 
 variable {Ω : Type*} {T : PTT.Field Ω}
 
+/-- Zeroth Law and Clausius together: thermal equilibrium at a contact holds
+exactly when the temperatures are equal. -/
+theorem ThermalContact.equilibrium_iff (C : ThermalContact Ω T) (x : Ω) (θ : ℝ) :
+    ThermalEquilibriumAt C.heatOut C.heatIn x θ ↔ T x = θ :=
+  ⟨C.clausius_equal x θ, C.zeroth x θ⟩
+
 /-- Unequal temperatures at a contact: heat passes one way or the other. -/
 theorem heat_flows_of_ne (C : ThermalContact Ω T) {x : Ω} {θ : ℝ}
     (h : T x ≠ θ) : C.heatOut x θ ∨ C.heatIn x θ := by
   by_contra hno
   apply h
-  apply (C.zeroth x θ).mp
+  apply (C.equilibrium_iff x θ).mp
   exact And.intro (fun ho => hno (Or.inl ho)) (fun hi => hno (Or.inr hi))
 
 /-- Unequal temperatures at a contact force heat to pass, and it passes
@@ -145,9 +158,9 @@ theorem isTemperatureOf_iff (C : ThermalContact Ω T) (θ : ℝ) :
     IsTemperatureOf C θ ↔ ∀ x : Ω, T x = θ := by
   constructor
   · intro h x
-    exact (C.zeroth x θ).mp (h x)
+    exact (C.equilibrium_iff x θ).mp (h x)
   · intro h x
-    exact (C.zeroth x θ).mpr (h x)
+    exact (C.equilibrium_iff x θ).mpr (h x)
 
 /-- PTT's `NonEquilibrium` (the field takes different values at two points)
 holds exactly when no value is the temperature of S. -/

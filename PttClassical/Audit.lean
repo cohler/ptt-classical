@@ -61,3 +61,5 @@ workflow fails if any of them uses `sorry` or any axiom other than
 #print axioms PttClassical.additive_not_function_of_mean
 #print axioms PttClassical.mean_not_function_of_additive
 #print axioms PttClassical.mean_not_local_value
+#print axioms PttClassical.same_energy_entropy_different_mean
+#print axioms PttClassical.mean_not_function_of_energy_entropy

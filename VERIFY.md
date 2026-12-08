@@ -119,23 +119,23 @@ Lean premises: `PttClassical.AdmissibleDef3`,
 `PttClassical.AggEquiv` defined by `ptt-lean`'s own `PTT.equivMap`
 (Definition 5), in `PttClassical/Aggregation.lean`.
 
-**D10. The kinds of physical property a thermodynamic system has.**
-Sources: H. B. Callen, *Thermodynamics and an Introduction to
-Thermostatistics*, 2nd ed. (1985), Chapters 1-2: extensive parameters are
-additive over subsystems; intensive parameters are defined at equilibrium.
-S. R. de Groot and P. Mazur, *Non-Equilibrium Thermodynamics* (1962): a
-system out of equilibrium is described by local fields.
-Principle: a physical property of a system out of equilibrium is (1) a
-local value of a field, (2) an extensive quantity, additive over parts with
-physical weights (internal energy: heat capacity times temperature), or
-(3) an intensive parameter of the whole system, defined only at
-equilibrium. A number computed from measurements (a functional of the
-field, a statistic) is a physical property of the system only if it is the
-value of one of these three kinds. Being computed from measurements, or
-"containing information about the field," does not make a number a
-physical property.
-Lean: `wmean` (area-weighted mean, the form of every GMST) and `additive`
-(extensive quantity) in `PttClassical/Properties.lean`.
+**D10. Out of equilibrium, the whole system's only defined quantities are
+its extensive variables.**
+Source: A. Neumaier, "Phenomenological thermodynamics in a nutshell"
+(2014), arXiv:1404.5273, a restatement of classical thermodynamics in
+Callen's postulate framework: "In a nonequilibrium state, only extensive
+variables have a well-defined meaning."
+The extensive variables of thermodynamics are internal energy `U`, volume
+`V`, amounts of matter `N`, and entropy `S` (Callen, *Thermodynamics and an
+Introduction to Thermostatistics*, 2nd ed., 1985, Chapter 1, Postulates I
+to III). A parcel of constant heat capacity `c` at temperature `T` has
+internal energy `c T` and entropy `c log T`, each up to a constant
+(Clausius: `dS = c dT / T`).
+Principle: a number computed from measurements is a thermodynamic quantity
+of the whole surface, which is out of equilibrium (O1), only if it is a
+function of the surface's extensive variables `U`, `V`, `N`, `S`.
+Lean: `wmean` (area-weighted mean, the form of every GMST), `additive`
+(internal energy), `entropy`, in `PttClassical/Properties.lean`.
 
 ## Part 3. Non-aggregation (MATH)
 
@@ -188,18 +188,19 @@ not a valid probe (Definition 9), by Bridgman's criterion alone (D1).
 `PttClassical.meaningless_of_aggregator_choice`,
 `PttClassical.not_valid_image_of_aggregator_choice`.
 
-**M11. GMST is none of the three kinds (D10).**
-Kind 1: the area-weighted mean is not the value of the field at any fixed
-point. `PttClassical.mean_not_local_value`
-Kind 2: two states with the same area-weighted mean can have different
-internal energy, and two states with the same internal energy can have
-different area-weighted means; neither is a function of the other.
-`PttClassical.mean_does_not_determine_additive`,
-`PttClassical.additive_does_not_determine_mean`,
-`PttClassical.additive_not_function_of_mean`,
-`PttClassical.mean_not_function_of_additive`
-Kind 3: a surface with a non-constant temperature field has no
-temperature at all. `PttClassical.nonEquilibrium_iff_no_temperature`
+**M11. GMST is not a function of the surface's extensive variables
+(D10).** Two states of the surface can have the same internal energy and
+the same entropy and different area-weighted means. Volume and amount of
+matter are the same in every state of the surface. So GMST is not a
+function of `U`, `V`, `N`, `S`.
+`PttClassical.same_energy_entropy_different_mean`,
+`PttClassical.mean_not_function_of_energy_entropy`
+Further: GMST is not a function of internal energy alone, and internal
+energy is not a function of GMST
+(`PttClassical.mean_not_function_of_additive`,
+`PttClassical.additive_not_function_of_mean`); GMST is not the value of the
+field at any fixed point (`PttClassical.mean_not_local_value`); the surface
+has no temperature (`PttClassical.nonEquilibrium_iff_no_temperature`).
 
 ## Part 4. Application to the Earth's surface (OBSERVATION)
 
@@ -258,12 +259,13 @@ temperature" then names no single concept: there are as many concepts as
 procedures (O3), and they disagree.
 
 **Route C (GMST refers to nothing in the physical world).** O1, O4, D4,
-D6, D10, M11: GMST is not a local value of the field, not an extensive
-quantity or any function of one, and not an intensive parameter of the
-surface (the surface has none). By D10 it is the value of no physical
-property of the Earth's surface. GMST is physically meaningless: it refers
-to nothing in the physical world. Route C uses neither O2 nor O3, and
-neither Definition 3(ii) nor the Clausius law.
+D6, D10, M11: the surface is out of equilibrium, so its only defined
+thermodynamic quantities are functions of its extensive variables (D10).
+GMST is not a function of them (M11). GMST is not the temperature of the
+surface (D4, D6, O1). GMST is therefore no thermodynamic quantity of the
+Earth's surface: it is physically meaningless and refers to nothing in the
+physical world. Route C uses neither O2 nor O3, and neither Definition
+3(ii) nor the Clausius inequality.
 
 By either route GMST is not a scientifically valid probe of physical
 reality (Definition 9). That is the paper's conclusion. The paper's own
@@ -274,8 +276,7 @@ route through Definition 3(ii) (D9, M8) reaches the same result.
 Every premise of Routes A and B is a quoted classical source, a classical
 definition applied to S, or an observation. Route B's premises are exactly
 D1, D2, D3 (Bridgman; Suppes-Zinnes-Roberts) and O3. Route C's premises
-are exactly D4, D6, D10 (Maxwell; Planck; Callen; de Groot & Mazur) and
-O1, O4. Every PTT definition the
+are exactly D4, D6, D10 (Maxwell; Planck; Neumaier; Callen) and O1, O4. Every PTT definition the
 routes use is proved, in Lean, equivalent to a classical criterion.
 
 | Premise | Lean name | Kind | Source |
@@ -287,7 +288,7 @@ routes use is proved, in Lean, equivalent to a classical criterion.
 | Second Law, Clausius form | `ThermalContact.clausius_out`, `clausius_in` | Classical | Clausius 1854 (D5) |
 | Temperature of S | `IsTemperatureOf` | Classical definition applied to S | Maxwell 1871 (D6) |
 | Aggregator fixed by the laws (paper's route only, not Route B) | `AdmissibleDef3` | PTT Definition 3(ii) | D9, M8 |
-| Kinds of physical property of a system | `wmean`, `additive` | Classical | Callen 1985; de Groot & Mazur 1962 (D10) |
+| Out of equilibrium only extensive variables are defined | `additive`, `entropy` | Classical | Neumaier 2014 (quoted); Callen 1985 (D10) |
 | Non-constant surface temperature field | `NonEquilibrium` | Observation | O1 |
 | Heat capacity per unit area differs across the surface | `w x * a y ≠ w y * a x` | Observation | O4 |
 | GMST presented as a temperature | `IsTemperatureOf` applied to GMST | Observation (Route A only) | O2 |

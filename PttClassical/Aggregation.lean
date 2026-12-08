@@ -178,6 +178,33 @@ theorem not_bridgman_of_aggregator_choice (symA : Setoid R)
     ¬ BridgmanCriterion symA (build '' F) := fun hB =>
   ((bridgman_on_all_aggregators symA build F).mp hB).2 h
 
+/-- Route B without Definition 3(ii). Let `F` be the procedures that are
+presented as computing the same quantity (an observation, not a law). If two
+of them are not equivalent, then some statement about empirical content has
+a truth value that depends on which procedure is used: it is physically
+meaningless in the sense of Suppes (1959), Suppes & Zinnes (1963) and
+Roberts (1979). -/
+theorem meaningless_of_aggregator_choice (symA : Setoid R) (build : Agg → S → R)
+    (F : Set Agg) (h : RequiresAggregatorChoice symA build F) :
+    ∃ σ : R → Bool, StatementRespects symA σ ∧ PhysicallyMeaningless (build '' F) σ := by
+  have hnotU : ¬ Useful symA (build '' F) := fun hU =>
+    not_bridgman_of_aggregator_choice symA build F h ((useful_iff_bridgman symA _).mp hU)
+  rcases (not_useful_iff symA (build '' F)).mp hnotU with hempty | hσ
+  · exfalso
+    obtain ⟨a, ha, -⟩ := h
+    have hmem : build a ∈ build '' F := ⟨a, ha, rfl⟩
+    rw [hempty] at hmem
+    exact (Set.mem_empty_iff_false _).mp hmem
+  · exact hσ
+
+/-- Route B without Definition 3(ii): the set of procedures presented as
+computing the construct is not a valid probe (Definition 9). -/
+theorem not_valid_image_of_aggregator_choice (symA : Setoid R)
+    (build : Agg → S → R) (F : Set Agg)
+    (h : RequiresAggregatorChoice symA build F) :
+    ¬ Valid symA (build '' F) := fun hV =>
+  not_bridgman_of_aggregator_choice symA build F h ((valid_iff_bridgman symA _).mp hV)
+
 end PttClassical
 
 #print axioms PttClassical.admissibleMaps_eq_empty
@@ -186,3 +213,5 @@ end PttClassical
 #print axioms PttClassical.not_tethered_of_aggregator_choice
 #print axioms PttClassical.bridgman_on_all_aggregators
 #print axioms PttClassical.not_bridgman_of_aggregator_choice
+#print axioms PttClassical.meaningless_of_aggregator_choice
+#print axioms PttClassical.not_valid_image_of_aggregator_choice

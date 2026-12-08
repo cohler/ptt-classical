@@ -51,3 +51,5 @@ workflow fails if any of them uses `sorry` or any axiom other than
 #print axioms PttClassical.not_tethered_of_aggregator_choice
 #print axioms PttClassical.bridgman_on_all_aggregators
 #print axioms PttClassical.not_bridgman_of_aggregator_choice
+#print axioms PttClassical.meaningless_of_aggregator_choice
+#print axioms PttClassical.not_valid_image_of_aggregator_choice

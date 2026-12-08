@@ -156,6 +156,17 @@ chooses (classical realism's clause). Theorem
 satisfies Definition 3(ii) exactly when it is built with a permitted
 aggregator and the value is independent of the choice. Definition 3(ii) is
 derived from Definition 3(i) and classical realism, not assumed.
+Lean, one quantity: `PttClassical.DescribesQuantity symA build P q`: every
+permitted aggregator is a description of the one quantity `q`, so it
+returns `q`'s single value at every state. Theorem
+`PttClassical.independentOfChoice_iff_one_quantity`: `IndependentOfChoice`
+holds exactly when one such `q` exists. Agreement between permitted
+aggregators is therefore not an extra demand; it is what "one quantity,
+independent of description" means. Theorem
+`PttClassical.no_single_quantity_of_aggregator_choice`: under aggregator
+choice no such `q` exists. Saying the permitted aggregators "define
+distinct quantities" asserts that the construct names no single quantity,
+which is the paper's conclusion, not an escape from it.
 Lean: `F` is the set of aggregators the governing physical laws require
 (dictate) for the construction. `PttClassical.AdmissibleDef3`: a mapping is
 admissible exactly when it is built with a member of `F` that is

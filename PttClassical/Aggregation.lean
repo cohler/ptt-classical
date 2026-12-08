@@ -309,19 +309,42 @@ theorem not_singleValued_of_aggregator_choice (symA : Setoid R)
   exact hsv s (build a s) (build b s) ⟨build a, ⟨a, ha, rfl⟩, rfl⟩
     ⟨build b, ⟨b, hb, rfl⟩, rfl⟩
 
-end PttClassical
+/-- Classical realism applied to ONE quantity `q`: every permitted
+aggregator is a description of `q`, so it returns `q`'s single value at
+every state, up to empirical-content equivalence. -/
+def DescribesQuantity (symA : Setoid R) (build : Agg → S → R) (P : Set Agg)
+    (q : S → R) : Prop :=
+  ∀ a ∈ P, ∀ s, symA.r (build a s) (q s)
 
-#print axioms PttClassical.admissibleMaps_eq_empty
-#print axioms PttClassical.useful_iff_fixed_by_laws
-#print axioms PttClassical.not_valid_of_aggregator_choice
-#print axioms PttClassical.not_tethered_of_aggregator_choice
-#print axioms PttClassical.bridgman_on_all_aggregators
-#print axioms PttClassical.not_bridgman_of_aggregator_choice
-#print axioms PttClassical.meaningless_of_aggregator_choice
-#print axioms PttClassical.not_valid_image_of_aggregator_choice
-#print axioms PttClassical.useful_def3_iff_bridgman
-#print axioms PttClassical.not_single_valued_of_aggregator_choice
-#print axioms PttClassical.bridgman_iff_singleValued
-#print axioms PttClassical.useful_iff_singleValued
-#print axioms PttClassical.not_singleValued_of_aggregator_choice
-#print axioms PttClassical.admissibleDef3_iff_permitted_and_independent
+/-- `IndependentOfChoice` says exactly that all permitted aggregators are
+descriptions of one and the same quantity. Agreement between permitted
+aggregators is not an extra demand: it is what "the same quantity,
+independent of description" means. -/
+theorem independentOfChoice_iff_one_quantity (symA : Setoid R)
+    (build : Agg → S → R) (P : Set Agg) (hP : P.Nonempty) :
+    IndependentOfChoice symA build P ↔
+      ∃ q : S → R, DescribesQuantity symA build P q := by
+  constructor
+  · intro h
+    obtain ⟨a₀, ha₀⟩ := hP
+    refine ⟨build a₀, fun a ha s => ?_⟩
+    have h' : ind symA (build a) = ind symA (build a₀) := h a ha a₀ ha₀
+    exact (ind_eq_iff symA (build a) (build a₀) s).mp (congrFun h' s)
+  · rintro ⟨q, hq⟩ a ha b hb
+    change ind symA (build a) = ind symA (build b)
+    funext s
+    apply (ind_eq_iff symA (build a) (build b) s).mpr
+    exact symA.iseqv.trans (hq a ha s) (symA.iseqv.symm (hq b hb s))
+
+/-- Under aggregator choice the aggregators do not describe one quantity:
+no `q` exists that every one of them returns. -/
+theorem no_single_quantity_of_aggregator_choice (symA : Setoid R)
+    (build : Agg → S → R) (F : Set Agg)
+    (h : RequiresAggregatorChoice symA build F) :
+    ¬ ∃ q : S → R, DescribesQuantity symA build F q := by
+  rintro ⟨q, hq⟩
+  obtain ⟨a, ha, b, hb, hab⟩ := h
+  exact hab ((independentOfChoice_iff_one_quantity symA build F ⟨a, ha⟩).mpr
+    ⟨q, hq⟩ a ha b hb)
+
+end PttClassical

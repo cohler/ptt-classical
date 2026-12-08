@@ -1,0 +1,23 @@
+name = "ptt-classical"
+version = "0.1.0"
+keywords = ["math", "philosophy-of-science"]
+defaultTargets = ["PttClassical"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[require]]
+name = "ptt"
+git = "https://github.com/cohler/ptt-lean.git"
+rev = "235cd2e7cfb8139ab3973920d845323d438207c1"
+
+[[lean_lib]]
+name = "PttClassical"

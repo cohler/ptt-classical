@@ -218,6 +218,20 @@ capacity `c` at temperature `T` has internal energy `c T` and entropy
 `PttClassical.additive_not_function_of_mean`,
 `PttClassical.mean_not_local_value`
 
+**M12. Single-valuedness, as mathematics.** `graphOf M` is every
+(physical state, value) pair a construct produces by any of its procedures.
+`SingleValued symA G`: if the construct pairs state `s` with values `v` and
+`w`, then `v` and `w` are equal up to empirical-content equivalence: one
+value for one physical state (PTT Remark 4).
+`PttClassical.useful_iff_singleValued`: Definition 8 (hence Definition 9)
+holds exactly when the construct has an admissible mapping and is
+single-valued. `PttClassical.bridgman_iff_singleValued`: Bridgman's
+criterion is single-valuedness.
+`PttClassical.not_singleValued_of_aggregator_choice`: a construct computed
+by aggregators that are not equivalent is not single-valued; some physical
+state receives two values.
+With O3, GMST is not single-valued, hence not a useful or valid probe.
+
 ## Part 4. Application to the Earth's surface (OBSERVATION)
 
 **O1. The Earth's surface is a non-equilibrium system.** At any single
@@ -288,7 +302,7 @@ the operations define one concept (D1).
 mapping must report the temperature of the surface has no admissible
 mapping; it is untethered and not valid.
 
-**Route B (aggregator choice).** O3, D1, D9, M8, M9:
+**Route B (aggregator choice).** O3, D1, D9, M8, M9, M12:
 GMST's rule (grid, area weights, baseline, infilling, station selection) is
 chosen, not fixed by law, and the published choices are not equivalent.
 GMST has no admissible mapping; it is untethered, not a scientifically

@@ -38,15 +38,16 @@ jobs:
             echo "FAIL: a proof uses sorry"
             exit 1
           fi
-          grep "depends on axioms" build.log > axioms.txt
-          bad=$(sed -E 's/.*axioms: \[//; s/\]//' axioms.txt | tr ',' '\n' | tr -d ' ' \
+          grep -E "depends on axioms|does not depend on any axioms" build.log > axioms.txt
+          bad=$(grep "axioms: \[" axioms.txt | sed -E 's/.*axioms: \[//; s/\]//' \
+                | tr ',' '\n' | tr -d ' ' \
                 | grep -vE '^(propext|Classical\.choice|Quot\.sound)$' || true)
           if [ -n "$bad" ]; then
             echo "FAIL: non-standard axioms: $bad"
             exit 1
           fi
           grep "Audit.lean" axioms.txt \
-            | sed -E "s/.*'([^']+)' depends on axioms: \[(.*)\]/| \`\1\` | \2 |/" > table.md
+            | sed -E "s/.*'([^']+)' depends on axioms: \[(.*)\]/| \`\1\` | \2 |/; s/.*'([^']+)' does not depend on any axioms/| \`\1\` | none |/" > table.md
           test -s table.md
           PTT_REV=$(jq -r '.packages[] | select(.name=="ptt") | .rev' lake-manifest.json)
           {
@@ -58,7 +59,7 @@ jobs:
             echo
             echo "Both repositories were cloned and compiled from source. No proof uses"
             echo "\`sorry\`. Every theorem below uses only Lean's three standard axioms,"
-            echo "\`propext\`, \`Classical.choice\`, \`Quot.sound\`, the same ones all of"
+            echo "\`propext\`, \`Classical.choice\`, \`Quot.sound\` (or none), the same ones all of"
             echo "Mathlib uses. The workflow fails, and this file is not updated, if any"
             echo "proof uses \`sorry\` or any other axiom."
             echo

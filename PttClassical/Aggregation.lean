@@ -233,6 +233,53 @@ theorem not_single_valued_of_aggregator_choice (symA : Setoid R)
   funext s
   exact hall s
 
+/-- The construct published under one name: every pair (physical state,
+value) produced by any of the procedures in `M`. -/
+def graphOf (M : Set (S → R)) : Set (S × R) :=
+  {p | ∃ φ ∈ M, p.2 = φ p.1}
+
+/-- Single-valuedness (classical realism, PTT Remark 4): one value for one
+physical state. Any two values the construct gives at the same physical
+state are equal, up to empirical-content equivalence. -/
+def SingleValued (symA : Setoid R) (G : Set (S × R)) : Prop :=
+  ∀ (s : S) (v w : R), (s, v) ∈ G → (s, w) ∈ G → symA.r v w
+
+/-- Bridgman's criterion is single-valuedness of the construct. -/
+theorem bridgman_iff_singleValued (symA : Setoid R) (M : Set (S → R)) :
+    BridgmanCriterion symA M ↔ M.Nonempty ∧ SingleValued symA (graphOf M) := by
+  constructor
+  · rintro ⟨hne, hagree⟩
+    refine ⟨hne, ?_⟩
+    rintro s v w ⟨φ, hφ, hv⟩ ⟨ψ, hψ, hw⟩
+    dsimp only at hv hw
+    subst hv
+    subst hw
+    exact hagree hφ hψ s
+  · rintro ⟨hne, hsv⟩
+    refine ⟨hne, ?_⟩
+    intro φ ψ hφ hψ s
+    exact hsv s (φ s) (ψ s) ⟨φ, hφ, rfl⟩ ⟨ψ, hψ, rfl⟩
+
+/-- PTT Definition 8 (and so Definition 9) is single-valuedness: a construct
+is a useful probe exactly when it has an admissible mapping and gives one
+value for one physical state. -/
+theorem useful_iff_singleValued (symA : Setoid R) (M : Set (S → R)) :
+    Useful symA M ↔ M.Nonempty ∧ SingleValued symA (graphOf M) :=
+  (useful_iff_bridgman symA M).trans (bridgman_iff_singleValued symA M)
+
+/-- A construct computed by aggregators that are not equivalent is not
+single-valued: some physical state receives two values. -/
+theorem not_singleValued_of_aggregator_choice (symA : Setoid R)
+    (build : Agg → S → R) (F : Set Agg)
+    (h : RequiresAggregatorChoice symA build F) :
+    ¬ SingleValued symA (graphOf (build '' F)) := by
+  intro hsv
+  obtain ⟨a, ha, b, hb, s, hs⟩ := not_single_valued_of_aggregator_choice symA build F h
+  apply hs
+  apply (ind_eq_iff symA (build a) (build b) s).mpr
+  exact hsv s (build a s) (build b s) ⟨build a, ⟨a, ha, rfl⟩, rfl⟩
+    ⟨build b, ⟨b, hb, rfl⟩, rfl⟩
+
 end PttClassical
 
 #print axioms PttClassical.admissibleMaps_eq_empty
@@ -245,3 +292,6 @@ end PttClassical
 #print axioms PttClassical.not_valid_image_of_aggregator_choice
 #print axioms PttClassical.useful_def3_iff_bridgman
 #print axioms PttClassical.not_single_valued_of_aggregator_choice
+#print axioms PttClassical.bridgman_iff_singleValued
+#print axioms PttClassical.useful_iff_singleValued
+#print axioms PttClassical.not_singleValued_of_aggregator_choice

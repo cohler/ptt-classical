@@ -84,11 +84,14 @@ Lean premises: `PttClassical.ThermalContact.clausius_out`,
 `PttClassical.ThermalContact.clausius_in`.
 Theorem: `PttClassical.heat_flows_hot_to_cold`.
 
-**D6. "The temperature of S."**
-Source: PTT paper, Section 5: a scalar presented as an intensive value of
-S is the value S equilibrates to with a reference body.
-Lean premise: `PttClassical.IsTemperatureOf`: a reference body at that
-value is in thermal equilibrium with S wherever it touches S.
+**D6. "The temperature of S" is Maxwell's definition applied to S.**
+Source: Maxwell, *Theory of Heat* (1871), quoted in D4: two bodies in
+thermal communication have the same temperature exactly when neither loses
+or gains heat. Applied to S: a value is the temperature of S exactly when a
+reference body at that value, in thermal communication with S, neither
+loses nor gains heat wherever it touches S. The PTT paper, Section 5, uses
+the same meaning.
+Lean premise: `PttClassical.IsTemperatureOf`.
 
 **D7. `NonEquilibrium` is the classical meaning.**
 Theorems: `PttClassical.nonEquilibrium_iff_no_temperature` (the field is
@@ -148,6 +151,15 @@ fix its aggregator, so the criterion is not rigged.
 This route does not depend on whether GMST is called a temperature, an
 index, or anything else.
 
+**M9. Route B is Bridgman's criterion itself.** Take the concept to be the
+set of all aggregation operations the laws leave open (Bridgman: the
+concept is synonymous with its set of operations). Bridgman's criterion
+for ONE concept holds exactly when those operations agree up to
+empirical-content equivalence; under aggregator choice it fails. The
+statement uses no PTT definition.
+`PttClassical.bridgman_on_all_aggregators`,
+`PttClassical.not_bridgman_of_aggregator_choice`.
+
 ## Part 4. Application to the Earth's surface (OBSERVATION)
 
 **O1. The Earth's surface is a non-equilibrium system.** At any single
@@ -184,10 +196,41 @@ The paper's conclusion follows by either of two independent routes.
 **Route A (thermodynamic).** O1, O2, D4 to D8, M4 to M7: GMST has no
 admissible mapping; it is untethered and not valid.
 
-**Route B (aggregator choice).** O3, D9, M8: GMST has no admissible
+**Route B (aggregator choice).** O3, D1, D9, M8, M9: the operations that
+compute GMST do not define one concept (Bridgman); GMST has no admissible
 mapping; it is untethered and not valid. Route B uses neither O2 nor any
 claim that GMST is a temperature.
 
 By either route the set of admissible mappings is empty, which is the
 first case of `not_useful_iff` (D3). GMST is not a scientifically valid
 probe of physical reality (Definition 9). That is the paper's conclusion.
+
+## Provenance of every premise
+
+Every premise of both routes is a quoted classical source, a classical
+definition applied to S, or an observation. Every PTT definition the
+routes use is proved, in Lean, equivalent to a classical criterion.
+
+| Premise | Lean name | Kind | Source |
+|---|---|---|---|
+| Bridgman's operational criterion | `BridgmanCriterion` | Classical | Bridgman 1927 (D1) |
+| Meaningfulness of a measurement statement | `Meaningful` | Classical | Suppes 1959; Suppes & Zinnes 1963; Roberts 1979; KLST 1971 (D2) |
+| Physically meaningless | `PhysicallyMeaningless` | Classical | Negation of D2 (D3) |
+| Thermal equilibrium; Zeroth Law | `ThermalEquilibriumAt`, `ThermalContact.zeroth` | Classical | Maxwell 1871; Planck 1897 (D4) |
+| Second Law, Clausius form | `ThermalContact.clausius_out`, `clausius_in` | Classical | Clausius 1854 (D5) |
+| Temperature of S | `IsTemperatureOf` | Classical definition applied to S | Maxwell 1871 (D6) |
+| Aggregator fixed by the laws | `AdmissibleDef3`, `RequiresAggregatorChoice` | Classical | Bridgman 1927 via M9; measurement uniqueness, D2 (D9) |
+| Non-constant surface temperature field | `NonEquilibrium` | Observation | O1 |
+| GMST presented as a temperature | `IsTemperatureOf` applied to GMST | Observation (Route A only) | O2 |
+| GMST requires non-equivalent aggregator choices | `RequiresAggregatorChoice` applied to GMST | Observation | O3 |
+
+PTT definitions used by the routes, and their classical equivalents:
+
+| PTT definition | Proved equivalent to | Theorem |
+|---|---|---|
+| Definition 8, Useful probe | Bridgman's criterion; Suppes-Zinnes meaningfulness | `useful_iff_bridgman`, `useful_iff_all_meaningful` |
+| Definition 9, Valid probe | Same as Definition 8 | `valid_iff_bridgman`, `valid_iff_all_meaningful` |
+| Definition 10, Tethered | Definition 8 | `PTT.physical_tether` |
+| `NonEquilibrium` | No value is the temperature of S (Maxwell, Zeroth Law) | `nonEquilibrium_iff_no_temperature` |
+| `RequiresGlobalScalar` | Every mapping reports the temperature of S (Maxwell) | `requiresGlobalScalar_iff_reports_temperature` |
+| Definition 3(ii) with Assumption 2 | Failure of Bridgman's criterion | `bridgman_on_all_aggregators` |

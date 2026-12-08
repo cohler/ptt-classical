@@ -143,9 +143,46 @@ theorem not_tethered_of_aggregator_choice (symA : Setoid R)
   not_useful_of_aggregator_choice symA build F h
     ((physical_tether symA _).mpr hT)
 
+/-- Route B is Bridgman's criterion itself. Take the concept to be the set of
+all aggregation operations the laws leave open (Bridgman 1927: the concept
+is synonymous with its set of operations). Bridgman's criterion for ONE
+concept holds exactly when the laws fix the aggregator up to equivalence.
+Under Assumption 2 it fails. No PTT definition is used in the statement. -/
+theorem bridgman_on_all_aggregators (symA : Setoid R) (build : Agg → S → R)
+    (F : Set Agg) :
+    BridgmanCriterion symA (build '' F) ↔
+      F.Nonempty ∧ ¬ RequiresAggregatorChoice symA build F := by
+  constructor
+  · rintro ⟨⟨φ, a, ha, -⟩, hagree⟩
+    refine ⟨⟨a, ha⟩, ?_⟩
+    rintro ⟨b, hb, c, hc, hbc⟩
+    apply hbc
+    unfold AggEquiv equivMap
+    funext s
+    exact (ind_eq_iff symA (build b) (build c) s).mpr
+      (hagree ⟨b, hb, rfl⟩ ⟨c, hc, rfl⟩ s)
+  · rintro ⟨⟨a, ha⟩, hfix⟩
+    refine ⟨⟨build a, a, ha, rfl⟩, ?_⟩
+    rintro φ ψ ⟨b, hb, rfl⟩ ⟨c, hc, rfl⟩ s
+    have hbc : AggEquiv symA build b c := by
+      by_contra h
+      exact hfix ⟨b, hb, c, hc, h⟩
+    unfold AggEquiv equivMap at hbc
+    exact (ind_eq_iff symA (build b) (build c) s).mp (congrFun hbc s)
+
+/-- Under Assumption 2, the operations that compute the construct do not
+define one concept in Bridgman's sense. -/
+theorem not_bridgman_of_aggregator_choice (symA : Setoid R)
+    (build : Agg → S → R) (F : Set Agg)
+    (h : RequiresAggregatorChoice symA build F) :
+    ¬ BridgmanCriterion symA (build '' F) := fun hB =>
+  ((bridgman_on_all_aggregators symA build F).mp hB).2 h
+
 end PttClassical
 
 #print axioms PttClassical.admissibleMaps_eq_empty
 #print axioms PttClassical.useful_iff_fixed_by_laws
 #print axioms PttClassical.not_valid_of_aggregator_choice
 #print axioms PttClassical.not_tethered_of_aggregator_choice
+#print axioms PttClassical.bridgman_on_all_aggregators
+#print axioms PttClassical.not_bridgman_of_aggregator_choice

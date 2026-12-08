@@ -1,0 +1,43 @@
+import PttClassical.Bridgman
+import PttClassical.Meaningfulness
+import PttClassical.Thermo
+
+set_option linter.style.header false
+
+/-!
+# Axiom audit
+
+Prints the axioms used by every main theorem of the Physical Tether
+Theorem formalization (`ptt-lean`) and of this companion library. The CI
+workflow fails if any of them uses `sorry` or any axiom other than
+`propext`, `Classical.choice`, `Quot.sound`.
+-/
+
+-- ptt-lean (paper v1.1)
+#print axioms PTT.separation
+#print axioms PTT.physical_tether
+#print axioms PTT.valid_iff_tethered
+#print axioms PTT.non_aggregation_pointwise
+#print axioms PTT.non_aggregation_empty
+#print axioms PTT.thermodynamic_application
+#print axioms PTT.corollary_one
+
+-- ptt-classical: Bridgman (1927)
+#print axioms PttClassical.useful_iff_bridgman
+#print axioms PttClassical.valid_iff_bridgman
+
+-- ptt-classical: Suppes (1959), Suppes & Zinnes (1963), Roberts (1979)
+#print axioms PttClassical.useful_iff_all_meaningful
+#print axioms PttClassical.not_useful_iff
+#print axioms PttClassical.valid_iff_all_meaningful
+#print axioms PttClassical.not_valid_iff
+#print axioms PttClassical.bridgman_iff_all_meaningful
+
+-- ptt-classical: Zeroth Law and Clausius
+#print axioms PttClassical.heat_flows_hot_to_cold
+#print axioms PttClassical.nonEquilibrium_iff_no_temperature
+#print axioms PttClassical.nonEquilibrium_iff_heat_flows
+#print axioms PttClassical.requiresGlobalScalar_iff_reports_temperature
+#print axioms PttClassical.not_valid_of_classical
+#print axioms PttClassical.not_tethered_of_classical
+#print axioms PttClassical.not_valid_of_heat_flow

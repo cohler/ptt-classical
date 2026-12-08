@@ -1,0 +1,65 @@
+name: Lean build and axiom audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out ptt-classical
+        uses: actions/checkout@v4
+
+      - name: Install elan (Lean toolchain manager)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          bash elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch dependencies (ptt-lean, Mathlib) and Mathlib build cache
+        run: lake exe cache get
+
+      - name: Build ptt-lean and ptt-classical from source
+        run: |
+          set -o pipefail
+          lake build 2>&1 | tee build.log
+
+      - name: Axiom audit
+        run: |
+          set -e
+          grep -q "Build completed successfully" build.log
+          if grep -qE "sorryAx|declaration uses 'sorry'" build.log; then
+            echo "FAIL: a proof uses sorry"
+            exit 1
+          fi
+          grep "depends on axioms" build.log | sed -E 's/^info: //' > axioms.txt
+          bad=$(sed -E 's/.*axioms: \[//; s/\]//' axioms.txt | tr ',' '\n' | tr -d ' ' \
+                | grep -vE '^(propext|Classical\.choice|Quot\.sound)$' || true)
+          if [ -n "$bad" ]; then
+            echo "FAIL: non-standard axioms: $bad"
+            exit 1
+          fi
+          {
+            echo "## Lean build and axiom audit: PASS"
+            echo
+            echo "Every theorem below compiled on GitHub's servers from source."
+            echo "No proof uses \`sorry\`. Only Lean's three standard axioms appear:"
+            echo "\`propext\`, \`Classical.choice\`, \`Quot.sound\`."
+            echo
+            echo '```'
+            cat axioms.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          cat axioms.txt
+          echo "PASS"
+
+      - name: Upload build log and axiom list
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-build-audit
+          path: |
+            build.log
+            axioms.txt

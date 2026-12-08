@@ -1,5 +1,7 @@
 # ptt-classical
 
+[![Lean build and axiom audit](https://github.com/cohler/ptt-classical/actions/workflows/lean-build.yml/badge.svg)](https://github.com/cohler/ptt-classical/actions/workflows/lean-build.yml)
+
 Lean 4 proofs that the definitions of the Physical Tether Theorem (PTT)
 are the classical principles of measurement and thermodynamics, and that
 the thermodynamic hypothesis of the PTT formalization follows from the
@@ -62,7 +64,10 @@ Every theorem uses only Lean's three standard axioms, the same ones all of
 Mathlib uses: `propext`, `Classical.choice`, `Quot.sound`. There is no
 `sorry`. `useful_iff_all_meaningful` uses only `Quot.sound`, so it holds
 without classical logic. The build prints these lists through
-`#print axioms` at the end of each file.
+`#print axioms`; `PttClassical/Audit.lean` collects them for every main
+theorem of both `ptt-lean` and this library. On every push, GitHub Actions
+builds both from source and fails if any proof uses `sorry` or any axiom
+beyond the three standard ones. The badge above shows the latest result.
 
 ## Verify it yourself
 

@@ -45,6 +45,11 @@ scientifically valid probe if and only if it is tethered.
 Source: Bridgman, *The Logic of Modern Physics* (1927), p. 5: "we mean by
 any concept nothing more than a set of operations; the concept is
 synonymous with the corresponding set of operations."
+Bridgman (1927), p. 10: "If we have more than one set of operations, we
+have more than one concept, and strictly there should be a separate name
+to correspond to each different set of operations." One name, one concept,
+one set of operations, up to empirical-content equivalence. Non-equivalent
+operations under one name are not one concept; Bridgman says so himself.
 Lean premise: `PttClassical.BridgmanCriterion` in `PttClassical/Bridgman.lean`.
 Theorems: `PttClassical.useful_iff_bridgman`, `PttClassical.valid_iff_bridgman`.
 
@@ -174,6 +179,14 @@ equivalent (Definition 5, `PTT.equivMap`) to every member of `F`, that is,
 the laws determine the aggregator uniquely up to empirical-content
 equivalence. An aggregator chosen by a person and not required by any
 physical law is not in `F`, so it is never admissible.
+`P` is always the aggregators the laws permit FOR ONE CONSTRUCT `A`. Two
+different constructs (for example internal energy and an area-weighted
+mean) have different `P`; comparing aggregators across constructs is not
+what `IndependentOfChoice` does. Bridgman p. 10 (D1) is the classical source
+for `IndependentOfChoice`: operations that are not equivalent are different
+concepts, so one concept's permitted operations agree, and a single name
+whose operations disagree names no single concept
+(`no_single_quantity_of_aggregator_choice`).
 Files: `PttClassical/Aggregation.lean`, `PttClassical/Required.lean`.
 
 ## Part 3. Non-aggregation (MATH)
@@ -256,6 +269,13 @@ criterion is single-valuedness.
 by aggregators that are not equivalent is not single-valued; some physical
 state receives two values.
 With O3, GMST is not single-valued, hence not a useful or valid probe.
+Bridgman p. 10 (D1) is the classical source for this item, not an objection
+to it: non-equivalent operations are different concepts and "strictly there
+should be a separate name" for each. GMST is ONE name used for non-equivalent
+operations (O3). That is exactly what Bridgman's sentence forbids. Splitting
+GMST into separately named procedures (one per agency) does not rescue it:
+each one alone is still an aggregate of a local temperature field over a
+non-equilibrium system, which Route A (M13, D9) rules out.
 
 **M13. The laws require no aggregator for GMST (PTT Theorems 2 and 3).**
 An aggregator the laws require for a temperature-valued construct would

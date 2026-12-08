@@ -119,38 +119,6 @@ Lean premises: `PttClassical.AdmissibleDef3`,
 `PttClassical.AggEquiv` defined by `ptt-lean`'s own `PTT.equivMap`
 (Definition 5), in `PttClassical/Aggregation.lean`.
 
-**D10. Properties versus process quantities; out of equilibrium, the whole
-system's properties are its extensive variables.**
-Sources:
-* Standard thermodynamics: properties of a system are point functions
-  (state functions); heat, work, and entropy generation are path functions
-  (process quantities). A system possesses energy at a state; it does not
-  possess heat or work. Heat and work are energy transfers across a
-  boundary during a process; they have no meaning at a state.
-  (Y. A. Cengel and M. A. Boles, *Thermodynamics: An Engineering
-  Approach*: "Properties of substances are point functions, heat and work
-  are path functions.")
-* A. Neumaier, "Phenomenological thermodynamics in a nutshell" (2014),
-  arXiv:1404.5273: "In a nonequilibrium state, only extensive variables
-  have a well-defined meaning."
-* The extensive variables are internal energy `U`, volume `V`, amounts of
-  matter `N`, entropy `S` (Callen, *Thermodynamics and an Introduction to
-  Thermostatistics*, 2nd ed., 1985, Chapter 1, Postulates I to III). A
-  parcel of constant heat capacity `c` at temperature `T` has internal
-  energy `c T` and entropy `c log T`, each up to a constant.
-Principle: a thermodynamic quantity is either a property of the system (a
-state function) or a process quantity (an amount or rate of energy
-transfer or of entropy generation during a process). For the whole surface,
-which is out of equilibrium (O1), the properties are functions of `U`, `V`,
-`N`, `S`. Process quantities (heat transfer, work, entropy generation and
-their rates) are not properties of the surface.
-GMST is not a process quantity: it is not an amount or rate of energy
-transfer or entropy generation; it is computed from temperature readings.
-So GMST can be a thermodynamic quantity of the surface only as a property,
-that is, only as a function of `U`, `V`, `N`, `S`.
-Lean: `wmean` (area-weighted mean, the form of every GMST), `additive`
-(internal energy), `entropy`, in `PttClassical/Properties.lean`.
-
 ## Part 3. Non-aggregation (MATH)
 
 **M4. Theorem 2 (Non-Aggregation).** A non-constant field has no single
@@ -202,19 +170,18 @@ not a valid probe (Definition 9), by Bridgman's criterion alone (D1).
 `PttClassical.meaningless_of_aggregator_choice`,
 `PttClassical.not_valid_image_of_aggregator_choice`.
 
-**M11. GMST is not a function of the surface's extensive variables
-(D10).** Two states of the surface can have the same internal energy and
-the same entropy and different area-weighted means. Volume and amount of
-matter are the same in every state of the surface. So GMST is not a
-function of `U`, `V`, `N`, `S`.
+**M11. GMST is not energy, not entropy, not a local value.** Two states
+of the surface can have the same internal energy and the same entropy and
+different area-weighted means, so GMST is not a function of internal
+energy and entropy; internal energy is not a function of GMST; GMST is not
+the value of the field at any fixed point. A parcel of constant heat
+capacity `c` at temperature `T` has internal energy `c T` and entropy
+`c log T`, each up to a constant.
 `PttClassical.same_energy_entropy_different_mean`,
-`PttClassical.mean_not_function_of_energy_entropy`
-Further: GMST is not a function of internal energy alone, and internal
-energy is not a function of GMST
-(`PttClassical.mean_not_function_of_additive`,
-`PttClassical.additive_not_function_of_mean`); GMST is not the value of the
-field at any fixed point (`PttClassical.mean_not_local_value`); the surface
-has no temperature (`PttClassical.nonEquilibrium_iff_no_temperature`).
+`PttClassical.mean_not_function_of_energy_entropy`,
+`PttClassical.mean_not_function_of_additive`,
+`PttClassical.additive_not_function_of_mean`,
+`PttClassical.mean_not_local_value`
 
 ## Part 4. Application to the Earth's surface (OBSERVATION)
 
@@ -255,45 +222,42 @@ positive.
 
 ## Conclusion
 
-The paper's conclusion follows by either of two independent routes.
+### What classical thermodynamics and observation establish alone
 
-**Route A (thermodynamic).** O1, O2, D4 to D8, M4 to M7: GMST has no
-admissible mapping; it is untethered and not valid.
+O1, D4, D6, D7, O4, M11 (no PTT definition used):
 
-**Route B (Bridgman and Suppes-Zinnes).** O3, D1, D2, D3, M9, M10: the
-procedures presented as computing GMST do not define one concept
-(Bridgman); some statement about GMST is physically meaningless
-(Suppes-Zinnes); GMST is not a valid probe. Route B uses neither O2, nor
-any claim that GMST is a temperature, nor Definition 3(ii) (D9).
+1. The Earth's surface has no temperature.
+2. GMST is not the temperature of the Earth's surface and carries no
+   thermal meaning for it: for every value, a reference body at that value
+   in contact with the surface exchanges energy with it somewhere.
+3. Any statement that the surface, taken as one system, has a temperature,
+   or that its temperature changed, is false.
+4. GMST is not the surface's internal energy, not its entropy, and not a
+   function of them.
 
-If instead "GMST" is taken to mean the output of one stipulated procedure,
-Bridgman's criterion (D1) makes each procedure its own concept: NASA's
-number and NOAA's number are different concepts. "The global surface
-temperature" then names no single concept: there are as many concepts as
-procedures (O3), and they disagree.
+### The paper's conclusion: GMST is untethered and physically meaningless
 
-**Route C (GMST refers to nothing in the physical world).** O1, O4, D4,
-D6, D10, M11: GMST is not a process quantity (D10), so it could be a
-thermodynamic quantity of the surface only as a property. The surface is out
-of equilibrium, so its properties are functions of its extensive variables
-`U`, `V`, `N`, `S` (D10). GMST is not a function of them (M11). GMST is not
-the temperature of the surface (D4, D6, O1). GMST is therefore neither a
-property nor a process quantity of the Earth's surface: it is physically
-meaningless and refers to nothing in the physical world. Route C uses
-neither O2 nor O3, and neither Definition 3(ii) nor the Clausius
-inequality.
+The paper does not argue by listing kinds of quantity. Being computable from
+the state is not enough: a construct is tethered to physical reality only
+if the rule that maps the physical state to the reported value is fixed by
+physical law, up to empirical-content equivalence (Definition 3(ii)). This
+tether criterion is the paper's own principle. Its grounds are Bridgman's
+operational criterion (D1) and Suppes-Zinnes meaningfulness (D2): M9 proves
+that when the rule is not fixed, the procedures do not define one concept
+(Bridgman), and M10 proves that some statement about the construct is
+then physically meaningless (Suppes-Zinnes).
 
-By either route GMST is not a scientifically valid probe of physical
-reality (Definition 9). That is the paper's conclusion. The paper's own
-route through Definition 3(ii) (D9, M8) reaches the same result.
+**Route A (thermodynamic).** O1, O2, D4 to D8, M4 to M7: a construct whose
+mapping must report the temperature of the surface has no admissible
+mapping; it is untethered and not valid.
+
+**Route B (aggregator choice).** O3, D9, M8, with grounds M9 and M10:
+GMST's rule (grid, area weights, baseline, infilling, station selection) is
+chosen, not fixed by law, and the published choices are not equivalent.
+GMST has no admissible mapping; it is untethered, not a scientifically
+valid probe of physical reality (Definition 9), and physically meaningless.
 
 ## Provenance of every premise
-
-Every premise of Routes A and B is a quoted classical source, a classical
-definition applied to S, or an observation. Route B's premises are exactly
-D1, D2, D3 (Bridgman; Suppes-Zinnes-Roberts) and O3. Route C's premises
-are exactly D4, D6, D10 (Maxwell; Planck; Neumaier; Callen) and O1, O4. Every PTT definition the
-routes use is proved, in Lean, equivalent to a classical criterion.
 
 | Premise | Lean name | Kind | Source |
 |---|---|---|---|
@@ -303,14 +267,13 @@ routes use is proved, in Lean, equivalent to a classical criterion.
 | Thermal equilibrium; Zeroth Law | `ThermalEquilibriumAt`, `ThermalContact.zeroth` | Classical | Maxwell 1871; Planck 1897 (D4) |
 | Second Law, Clausius form | `ThermalContact.clausius_out`, `clausius_in` | Classical | Clausius 1854 (D5) |
 | Temperature of S | `IsTemperatureOf` | Classical definition applied to S | Maxwell 1871 (D6) |
-| Aggregator fixed by the laws (paper's route only, not Route B) | `AdmissibleDef3` | PTT Definition 3(ii) | D9, M8 |
-| Properties are point functions, heat and work are path functions; out of equilibrium only extensive variables are defined | `additive`, `entropy` | Classical | Cengel & Boles (quoted); Neumaier 2014 (quoted); Callen 1985 (D10) |
+| Tether criterion: rule fixed by law | `AdmissibleDef3`, `RequiresAggregatorChoice` | PTT Definition 3(ii), Assumption 2 | Paper; grounded by M9 (Bridgman) and M10 (Suppes-Zinnes) (D9) |
 | Non-constant surface temperature field | `NonEquilibrium` | Observation | O1 |
-| Heat capacity per unit area differs across the surface | `w x * a y ≠ w y * a x` | Observation | O4 |
-| GMST presented as a temperature | `IsTemperatureOf` applied to GMST | Observation (Route A only) | O2 |
-| Several non-equivalent procedures presented as computing GMST | `RequiresAggregatorChoice` with `F` = those procedures | Observation | O3 |
+| GMST presented as a temperature | `IsTemperatureOf` applied to GMST | Observation (Route A) | O2 |
+| Non-equivalent procedures presented as computing GMST | `RequiresAggregatorChoice` | Observation (Route B) | O3 |
+| Heat capacity per unit area differs across the surface | `w x * a y ≠ w y * a x` | Observation (M11) | O4 |
 
-PTT definitions used by the routes, and their classical equivalents:
+PTT definitions and their classical equivalents:
 
 | PTT definition | Proved equivalent to | Theorem |
 |---|---|---|
@@ -319,4 +282,4 @@ PTT definitions used by the routes, and their classical equivalents:
 | Definition 10, Tethered | Definition 8 | `PTT.physical_tether` |
 | `NonEquilibrium` | No value is the temperature of S (Maxwell, Zeroth Law) | `nonEquilibrium_iff_no_temperature` |
 | `RequiresGlobalScalar` | Every mapping reports the temperature of S (Maxwell) | `requiresGlobalScalar_iff_reports_temperature` |
-| Definition 3(ii) with Assumption 2 (not used by Route B) | Failure of Bridgman's criterion | `bridgman_on_all_aggregators` |
+| Definition 3(ii) with Assumption 2 | Failure of Bridgman's criterion | `bridgman_on_all_aggregators` |

@@ -4,44 +4,33 @@ import PttClassical.Thermo
 set_option linter.style.header false
 
 /-!
-# GMST is none of the kinds of property a thermodynamic system has
-
-In classical thermodynamics a physical property of a system that is not in
-equilibrium is one of three kinds:
-
-1. a local value of a field (the temperature at a point);
-2. an extensive quantity, additive over the parts of the system (internal
-   energy, mass): its total is the sum over parts weighted by physical
-   amounts such as mass times specific heat;
-3. an intensive parameter of the whole system, defined only at equilibrium
-   (temperature in Maxwell's sense).
-
-Sources: H. B. Callen, *Thermodynamics and an Introduction to
-Thermostatistics*, 2nd ed., Wiley, 1985, Chapters 1-2 (extensive parameters
-additive over subsystems; intensive parameters defined at equilibrium);
-S. R. de Groot and P. Mazur, *Non-Equilibrium Thermodynamics*,
-North-Holland, 1962 (a system out of equilibrium is described by local
-fields).
+# GMST is not energy, not entropy, not a local value
 
 Every published GMST is an area-weighted mean of a surface temperature
 field over a finite grid (anomalies differ from this by a fixed baseline,
-which changes none of the results below). This file proves:
+which changes none of the results below). A parcel of constant heat
+capacity `c` at temperature `T` has internal energy `c T` and entropy
+`c log T`, each up to a constant.
+
+Results:
 
 * `mean_not_local_value` : the area-weighted mean is not the value of the
-  field at any fixed point (kind 1).
+  field at any fixed point.
 * `mean_does_not_determine_additive`, `additive_not_function_of_mean` : two
   states with the same area-weighted mean can have different internal
-  energy, so internal energy is not a function of GMST (kind 2).
+  energy; internal energy is not a function of GMST.
 * `additive_does_not_determine_mean`, `mean_not_function_of_additive` : two
   states with the same internal energy can have different area-weighted
-  means, so GMST is not a function of internal energy (kind 2).
-* Kind 3 is `nonEquilibrium_iff_no_temperature` in `Thermo.lean`: a surface
-  with a non-constant temperature field has no temperature at all.
+  means; GMST is not a function of internal energy.
+* `same_energy_entropy_different_mean`,
+  `mean_not_function_of_energy_entropy` : two states with the same internal
+  energy and the same entropy can have different area-weighted means; GMST
+  is not a function of internal energy and entropy.
 
-The kind-2 results need only that area and heat capacity are not
-proportional across the surface: at some two locations `x`, `y`, the heat
-capacity per unit area differs, `w x * a y ≠ w y * a x` (for example, an
-ocean grid box and a dry-land grid box).
+The energy and entropy results need only that area and heat capacity are
+not proportional across the surface: at some two locations `x`, `y`, the
+heat capacity per unit area differs, `w x * a y ≠ w y * a x` (for example,
+an ocean grid box and a dry-land grid box).
 -/
 
 namespace PttClassical

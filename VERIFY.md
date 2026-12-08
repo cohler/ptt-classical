@@ -55,6 +55,10 @@ Theory* (1979); Krantz, Luce, Suppes & Tversky, *Foundations of
 Measurement*, Vol. 1 (1971). A statement involving a scale is meaningful
 when its truth value is unchanged under every admissible change of scale.
 Lean premise: `PttClassical.Meaningful` in `PttClassical/Meaningfulness.lean`.
+`M` is the set of admissible representations of one empirical structure;
+by the uniqueness theorem any two members are related by an admissible
+transformation. D2 states the criterion for any such `M`. Which procedures
+belong to `M` for GMST is not part of D2.
 Theorems: `PttClassical.useful_iff_all_meaningful`,
 `PttClassical.valid_iff_all_meaningful`,
 `PttClassical.bridgman_iff_all_meaningful`.
@@ -111,9 +115,8 @@ Source: PTT paper, Definition 3(ii): an admissible mapping has any
 aggregation operator uniquely fixed by the governing laws, up to
 empirical-content equivalence (Definition 5). Assumption 2: the construct
 requires choosing an aggregation operator from a family of possible
-aggregators. Classical grounding: D1 (one concept is one specified
-operation, Bridgman) and D2 (a representation is unique up to admissible
-transformation, measurement theory).
+aggregators. Classical ground: D1 (one concept is one specified
+operation, Bridgman), via M9.
 Lean premises: `PttClassical.AdmissibleDef3`,
 `PttClassical.RequiresAggregatorChoice`, with equivalence
 `PttClassical.AggEquiv` defined by `ptt-lean`'s own `PTT.equivMap`
@@ -161,14 +164,16 @@ statement uses no PTT definition.
 `PttClassical.bridgman_on_all_aggregators`,
 `PttClassical.not_bridgman_of_aggregator_choice`.
 
-**M10. Route B without Definition 3(ii).** Let `F` be the procedures
-presented as computing the same quantity (an observation, O3). If two of
-them are not equivalent, some statement about empirical content has a truth
-value that depends on which procedure is used: it is physically meaningless
-in Suppes-Zinnes-Roberts's sense (D2, D3). The set of those procedures is
-not a valid probe (Definition 9), by Bridgman's criterion alone (D1).
+**M10. Suppes-Zinnes applied to aggregation (conditional).** IF the
+procedures in `F` are taken as admissible representations of one quantity,
+and two of them are not equivalent, then some statement about empirical
+content has a truth value that depends on which procedure is used: it is
+physically meaningless in Suppes-Zinnes-Roberts's sense, and the set of
+procedures is not a valid probe (Definition 9).
 `PttClassical.meaningless_of_aggregator_choice`,
 `PttClassical.not_valid_image_of_aggregator_choice`.
+M10 is a supplementary result. The paper's conclusion (Route B) does not
+depend on it.
 
 **M11. GMST is not energy, not entropy, not a local value.** Two states
 of the surface can have the same internal energy and the same entropy and
@@ -241,17 +246,15 @@ The paper does not argue by listing kinds of quantity. Being computable from
 the state is not enough: a construct is tethered to physical reality only
 if the rule that maps the physical state to the reported value is fixed by
 physical law, up to empirical-content equivalence (Definition 3(ii)). This
-tether criterion is the paper's own principle. Its grounds are Bridgman's
-operational criterion (D1) and Suppes-Zinnes meaningfulness (D2): M9 proves
-that when the rule is not fixed, the procedures do not define one concept
-(Bridgman), and M10 proves that some statement about the construct is
-then physically meaningless (Suppes-Zinnes).
+tether criterion is the paper's own principle. Its ground is Bridgman's
+operational criterion (D1): M9 proves that when the rule is not fixed by
+law, the procedures that compute the construct do not define one concept.
 
 **Route A (thermodynamic).** O1, O2, D4 to D8, M4 to M7: a construct whose
 mapping must report the temperature of the surface has no admissible
 mapping; it is untethered and not valid.
 
-**Route B (aggregator choice).** O3, D9, M8, with grounds M9 and M10:
+**Route B (aggregator choice).** O3, D9, M8, with ground M9:
 GMST's rule (grid, area weights, baseline, infilling, station selection) is
 chosen, not fixed by law, and the published choices are not equivalent.
 GMST has no admissible mapping; it is untethered, not a scientifically
@@ -267,7 +270,7 @@ valid probe of physical reality (Definition 9), and physically meaningless.
 | Thermal equilibrium; Zeroth Law | `ThermalEquilibriumAt`, `ThermalContact.zeroth` | Classical | Maxwell 1871; Planck 1897 (D4) |
 | Second Law, Clausius form | `ThermalContact.clausius_out`, `clausius_in` | Classical | Clausius 1854 (D5) |
 | Temperature of S | `IsTemperatureOf` | Classical definition applied to S | Maxwell 1871 (D6) |
-| Tether criterion: rule fixed by law | `AdmissibleDef3`, `RequiresAggregatorChoice` | PTT Definition 3(ii), Assumption 2 | Paper; grounded by M9 (Bridgman) and M10 (Suppes-Zinnes) (D9) |
+| Tether criterion: rule fixed by law | `AdmissibleDef3`, `RequiresAggregatorChoice` | PTT Definition 3(ii), Assumption 2 | Paper; grounded by M9 (Bridgman) (D9) |
 | Non-constant surface temperature field | `NonEquilibrium` | Observation | O1 |
 | GMST presented as a temperature | `IsTemperatureOf` applied to GMST | Observation (Route A) | O2 |
 | Non-equivalent procedures presented as computing GMST | `RequiresAggregatorChoice` | Observation (Route B) | O3 |

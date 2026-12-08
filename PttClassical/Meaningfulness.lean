@@ -25,16 +25,24 @@ an arbitrary choice of representation, not on the physical state.
 
 ## Vocabulary (measurement theory's, not PTT's)
 
-* `M : Set (S → R)` : the admissible scales (representations). Replacing one
-  admissible scale by another is an admissible transformation.
+* `M : Set (S → R)` : the admissible representations (scales) of one
+  empirical structure. By the uniqueness theorem of representational
+  measurement theory, any two members of `M` are related by an admissible
+  transformation of the scale, so ranging over all pairs in `M` is ranging
+  over all admissible transformations.
 * `σ : R → Bool` : a statement about a reading. `σ r = true` means the
   statement is true of reading `r`.
 * `StatementRespects symA σ` : the statement is about empirical content
   only. It does not tell apart two readings that differ only by a
   convention with no empirical content.
-* `Meaningful M σ` : the truth value of `σ` is the same under every
-  admissible scale, at every state.
+* `Meaningful M σ` : the truth value of `σ` is unchanged under every
+  admissible transformation, that is, the same under every admissible
+  representation in `M`, at every state.
 * `PhysicallyMeaningless M σ` : not meaningful.
+
+This file states and proves the criterion for any `M`. Which procedures
+belong to `M` for a given construct is a separate question, answered for
+GMST by the paper's Definition 3(ii) (see `Aggregation.lean`).
 
 ## Results
 

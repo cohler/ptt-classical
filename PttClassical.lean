@@ -1,5 +1,6 @@
 import PttClassical.Bridgman
 import PttClassical.Meaningfulness
+import PttClassical.Thermo
 
 /-!
 # PTT Classical Equivalences

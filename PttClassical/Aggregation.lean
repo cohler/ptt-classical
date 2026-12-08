@@ -70,6 +70,34 @@ def AdmissibleDef3 (symA : Setoid R) (build : Agg → S → R) (F : Set Agg)
     (φ : S → R) : Prop :=
   ∃ a ∈ F, φ = build a ∧ ∀ b ∈ F, AggEquiv symA build a b
 
+/-- Classical realism, the clause "independent of human description or
+choice": with `P` the aggregators the physical laws permit (Definition
+3(i)), the value does not depend on which permitted aggregator, that is,
+which description, a person chooses. -/
+def IndependentOfChoice (symA : Setoid R) (build : Agg → S → R) (P : Set Agg) :
+    Prop :=
+  ∀ a ∈ P, ∀ b ∈ P, AggEquiv symA build a b
+
+/-- Definition 3(ii) DERIVED from Definition 3(i) and classical realism.
+With `P` the aggregators the physical laws permit, a mapping satisfies
+Definition 3(ii) exactly when it is built with a permitted aggregator
+(Definition 3(i)) and its value is independent of which permitted
+aggregator is chosen (classical realism). -/
+theorem admissibleDef3_iff_permitted_and_independent (symA : Setoid R)
+    (build : Agg → S → R) (P : Set Agg) (φ : S → R) :
+    AdmissibleDef3 symA build P φ ↔
+      (∃ a ∈ P, φ = build a) ∧ IndependentOfChoice symA build P := by
+  constructor
+  · rintro ⟨a, ha, hφ, hall⟩
+    refine ⟨⟨a, ha, hφ⟩, ?_⟩
+    intro b hb c hc
+    have hab : AggEquiv symA build a b := hall b hb
+    have hac : AggEquiv symA build a c := hall c hc
+    unfold AggEquiv equivMap at hab hac ⊢
+    exact hab.symm.trans hac
+  · rintro ⟨⟨a, ha, hφ⟩, hind⟩
+    exact ⟨a, ha, hφ, fun b hb => hind a ha b hb⟩
+
 /-- The set of mappings admissible under Definition 3(ii). -/
 def admissibleMaps (symA : Setoid R) (build : Agg → S → R) (F : Set Agg) :
     Set (S → R) :=
@@ -296,3 +324,4 @@ end PttClassical
 #print axioms PttClassical.bridgman_iff_singleValued
 #print axioms PttClassical.useful_iff_singleValued
 #print axioms PttClassical.not_singleValued_of_aggregator_choice
+#print axioms PttClassical.admissibleDef3_iff_permitted_and_independent

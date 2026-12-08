@@ -148,6 +148,14 @@ one of those operations, so it must be dictated by the physical laws and
 unique up to empirical-content equivalence. That is Definition 3(ii). A
 person's choice of aggregator is neither a physical operation dictated by
 law nor unique.
+Lean, derivation: `P` is the set of aggregators the physical laws permit
+(Definition 3(i)). `PttClassical.IndependentOfChoice symA build P`: the
+value does not depend on which permitted aggregator (description) a person
+chooses (classical realism's clause). Theorem
+`PttClassical.admissibleDef3_iff_permitted_and_independent`: a mapping
+satisfies Definition 3(ii) exactly when it is built with a permitted
+aggregator and the value is independent of the choice. Definition 3(ii) is
+derived from Definition 3(i) and classical realism, not assumed.
 Lean: `F` is the set of aggregators the governing physical laws require
 (dictate) for the construction. `PttClassical.AdmissibleDef3`: a mapping is
 admissible exactly when it is built with a member of `F` that is

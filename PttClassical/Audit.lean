@@ -76,3 +76,4 @@ workflow fails if any of them uses `sorry` or any axiom other than
 #print axioms PttClassical.not_tethered_of_none_required
 #print axioms PttClassical.no_law_required_aggregator
 #print axioms PttClassical.gmst_not_valid_not_tethered
+#print axioms PttClassical.admissibleDef3_iff_permitted_and_independent

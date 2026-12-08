@@ -67,7 +67,10 @@ without classical logic. The build prints these lists through
 `#print axioms`; `PttClassical/Audit.lean` collects them for every main
 theorem of both `ptt-lean` and this library. On every push, GitHub Actions
 builds both from source and fails if any proof uses `sorry` or any axiom
-beyond the three standard ones. The badge above shows the latest result.
+beyond the three standard ones. The badge above shows the latest result, and
+[`AUDIT.md`](https://github.com/cohler/ptt-classical/blob/audit/AUDIT.md),
+published by `github-actions[bot]` to the `audit` branch after each passing
+run, lists every main theorem with its axioms and the exact commits audited.
 
 ## Verify it yourself
 

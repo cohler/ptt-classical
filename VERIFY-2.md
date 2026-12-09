@@ -10,12 +10,18 @@ example D3, D7, D9) are the items defined there.
 value equal to it at every point; under `RequiresGlobalScalar` the set of
 admissible mappings is empty. `PTT.non_aggregation_pointwise`,
 `PTT.non_aggregation_empty`
+Scope: Theorem 2(b) is about constructs proposed as the value of the
+intensive variable for S. The paper's Appendix A.2 states that
+`RequiresGlobalScalar` "is the correct operational reading of what an
+intensive global construct requires" (D8). A construct not proposed as
+such a value is outside its scope.
 
 **M5. Theorem 3 (Thermodynamic Application).** Such a construct is neither
 tethered nor valid. `PTT.thermodynamic_application`
 
 **M6. Corollary 1.** Such a construct is not a scientifically valid probe.
 `PTT.corollary_one`
+Scope: as M4. The paper titles it "Conditional intensive-field corollary".
 
 **M7. Full chain from the classical laws.** Zeroth Law, Clausius, a
 non-equilibrium state, and mappings that report the temperature of S:
@@ -88,9 +94,12 @@ Bridgman p. 10 (D1) is the classical source for this item, not an objection
 to it: non-equivalent operations are different concepts and "strictly there
 should be a separate name" for each. GMST is ONE name used for non-equivalent
 operations (O3). That is exactly what Bridgman's sentence forbids. Splitting
-GMST into separately named procedures (one per agency) does not rescue it:
-each one alone is still an aggregate of a local temperature field over a
-non-equilibrium system, which Route A (M13, D9) rules out.
+GMST into separately named procedures (one per agency) does not rescue it.
+Each is published as an estimate of the same one quantity (NASA: GISTEMP v4
+"is an estimate of global surface temperature change"), so they are
+operations under one name (Route B). And the paper's construct, as
+described, fixes none of the choices, so its permitted set holds
+non-equivalent recipes (D9).
 
 **M13. The laws require no aggregator for GMST (PTT Theorems 2 and 3).**
 An aggregator the laws require for a temperature-valued construct would
@@ -117,6 +126,9 @@ other temperature of a system: there is no definition of a "temperature
 statistic" or "temperature-valued statistic" anywhere in them. A number
 produced by an aggregator at a non-equilibrium state is therefore not a
 temperature of the system (Q1).
+`no_law_required_aggregator` applies to any set of aggregators whose
+members return a temperature of S, including the set permitted for a
+construct proposed as the temperature of S (D9).
 
 ## Part 4. Application to the Earth's surface (OBSERVATION)
 
@@ -131,7 +143,11 @@ aggregating a local intensive temperature field over a non-equilibrium
 system (the surface air and ocean water of the Earth) using an
 area-weighted arithmetic mean** (IPCC 2018; Lenssen et al. 2019). GMST
 therefore satisfies the paper's Assumption 1: a global construct on a
-non-equilibrium system formed by combining local intensive values.
+non-equilibrium system formed by combining local intensive values. Each
+producer publishes the number as global surface temperature: the IPCC AR6
+Summary for Policymakers (A.1.2) reports global surface temperature 1.09 °C
+higher in 2011-2020 than 1850-1900; NASA states that GISTEMP v4 "is an
+estimate of global surface temperature change".
 
 **O3. Several procedures are published as GMST, and they are not
 equivalent.** NASA GISS, NOAA, JMA, the UK Met Office (HadCRUT) and Berkeley
@@ -178,12 +194,20 @@ proved equivalent to classical principles: Definitions 8 and 9 to
 Bridgman's operational criterion and Suppes-Zinnes meaningfulness (D1, D2);
 Definition 10 to Definition 8 (M2); `NonEquilibrium` and
 `RequiresGlobalScalar` to Maxwell's definition of temperature and the
-Zeroth Law (D7, D8); Definition 3(ii) to classical single-valuedness and Bridgman's criterion
-(D9, M9).
-Being computable from the state is not enough: the rule that maps the
-physical state to the reported value must be fixed by physical law, which
-is classical realism's single-valuedness (D9) and Bridgman's requirement that
-the operations define one concept (D1).
+Zeroth Law (D7, D8); Definition 3(ii) to Definition 3(i) plus classical
+realism (D9, M9).
+Being computable from the state is not enough: the rules permitted for one
+construct must give one value per state, whichever one a person chooses
+(classical realism, D9), and one name must denote one set of operations
+(Bridgman, D1).
+
+The GMST conclusions (untethered, not valid, physically meaningless in the
+sense of D3) follow by Route B alone: the hypothesis of Theorem 3 is
+aggregator choice (Assumption 2, M8), and O3 supplies it. No claim that
+GMST is a temperature is used. Route A additionally covers GMST as
+published under the name "global surface temperature" (O2). The paper's
+Conclusion section is a summary; its theorem-level content is Theorems
+2(b) and 3.
 
 **Route A (thermodynamic, the paper's own route).** O1, O2, D4 to D9, M4 to
 M7, M13: GMST combines local intensive values over a non-equilibrium
@@ -207,9 +231,9 @@ valid probe of physical reality (Definition 9), and physically meaningless.
 | Thermal equilibrium; Zeroth Law | `ThermalEquilibriumAt`, `ThermalContact.zeroth` | Classical | Maxwell 1871; Planck 1897 (D4) |
 | Second Law, Clausius form | `ThermalContact.clausius_equal`, `clausius_out`, `clausius_in` | Classical | Clausius 1854; PTT Theorem 2(a) proof (D5) |
 | Temperature of S | `IsTemperatureOf` | Classical definition applied to S | Maxwell 1871 (D6) |
-| Rule fixed by law (Definition 3(ii)) | `AdmissibleDef3`, `RequiresAggregatorChoice` | Classical: single-valuedness of a physical quantity; Bridgman's criterion | Classical realism; KLST 1971-1990; Bridgman 1927 via `not_single_valued_of_aggregator_choice`, `useful_def3_iff_bridgman` (D9) |
+| Admissibility (Definition 3(ii)) | `AdmissibleDef3`, `RequiresAggregatorChoice` | Classical: single-valuedness of a physical quantity; Bridgman's criterion | Classical realism; KLST 1971-1990; Bridgman 1927 via `not_single_valued_of_aggregator_choice`, `useful_def3_iff_bridgman` (D9) |
 | Non-constant surface temperature field | `NonEquilibrium` | Observation | O1 |
-| GMST presented as a temperature | `IsTemperatureOf` applied to GMST | Observation (Route A) | O2 |
+| GMST published as "global surface temperature" | `IsTemperatureOf` applied to GMST (Route A only; Route B does not use it) | Observation | O2 |
 | Non-equivalent procedures presented as computing GMST | `RequiresAggregatorChoice` | Observation (Route B) | O3 |
 | Heat capacity per unit area differs across the surface | `w x * a y ≠ w y * a x` | Observation (M11) | O4 |
 

@@ -97,10 +97,11 @@ statement about it is meaningless (Route A, `meaningless_of_empty`); and
 statements about it change truth value with the procedure used (Route B,
 M10 with O3).
 
-"Physically meaningless" means: no statement about the construct's value
-has an empirical truth value about the physical system. For GMST this
-holds by Route A: it has no admissible mapping, so every statement about
-its value is physically meaningless (`meaningless_of_empty`). Usefulness,
+On Route A (no admissible mapping) this is total: no statement about the
+construct's value has an empirical truth value about the physical system
+(`meaningless_of_empty`). On Route B some statement's truth value depends
+on the procedure used (M10, O3). Either way the construct is physically
+meaningless by the definition above. Usefulness,
 correlation, theory, and "undefined" do not supply one. That people use
 such statements does not make them useful to science; it only spreads them.
 
@@ -197,10 +198,11 @@ Together: the operations must be physical operations the laws permit
 (Definition 3(i)); the set of operations must be unique (Bridgman with
 representational measurement theory); and it must fix one objective value,
 independent of human choice (classical realism). The aggregation step is
-one of those operations, so it must be dictated by the physical laws and
-unique up to empirical-content equivalence. That is Definition 3(ii). A
-person's choice of aggregator is neither a physical operation dictated by
-law nor unique.
+one of those operations. So the aggregators permitted for one construct
+must all give one value per state, whichever one a person chooses. That is
+Definition 3(ii), derived below. The paper's word "dictated" means exactly
+this, permitted and unique up to empirical-content equivalence; no further
+premise is used.
 Lean, derivation: `P` is the set of aggregators the physical laws permit
 (Definition 3(i)). `PttClassical.IndependentOfChoice symA build P`: the
 value does not depend on which permitted aggregator (description) a person
@@ -220,13 +222,11 @@ independent of description" means. Theorem
 choice no such `q` exists. Saying the permitted aggregators "define
 distinct quantities" asserts that the construct names no single quantity,
 which is the paper's conclusion, not an escape from it.
-Lean: `F` is the set of aggregators the governing physical laws require
-(dictate) for the construction. `PttClassical.AdmissibleDef3`: a mapping is
-admissible exactly when it is built with a member of `F` that is
-equivalent (Definition 5, `PTT.equivMap`) to every member of `F`, that is,
-the laws determine the aggregator uniquely up to empirical-content
-equivalence. An aggregator chosen by a person and not required by any
-physical law is not in `F`, so it is never admissible.
+Lean: `PttClassical.AdmissibleDef3 symA build X φ` takes any set `X` of
+aggregators for one construct. A mapping is admissible exactly when it is
+built with a member of `X` that is equivalent (Definition 5,
+`PTT.equivMap`) to every member of `X`. With `X = P`, the permitted set,
+the derivation above applies.
 `P` is always the aggregators the laws permit FOR ONE CONSTRUCT `A`. Two
 different constructs (for example internal energy and an area-weighted
 mean) have different `P`; comparing aggregators across constructs is not
@@ -235,6 +235,27 @@ for `IndependentOfChoice`: operations that are not equivalent are different
 concepts, so one concept's permitted operations agree, and a single name
 whose operations disagree names no single concept
 (`no_single_quantity_of_aggregator_choice`).
+Bridgman p. 10, both cases. One name over non-equivalent operations:
+Bridgman says it is not one concept, and `AdmissibleDef3` gives no
+admissible mapping for that name. Same verdict. Each operation under its
+own name: `X = {a}`, and `AdmissibleDef3` admits it, as Bridgman does. No
+contradiction.
+The paper's construct. The paper names it: "the GMST construct
+(area-weighted arithmetic mean of local surface temperatures, as used by
+the IPCC, NASA, and others)". That description fixes no field (air height,
+water depth, the splice of air and water), no domain, no grid and no
+infilling. So `P` for the paper's construct holds every recipe that fits
+the description, and those recipes are not equivalent (O3, M11):
+`IndependentOfChoice` fails and there is no admissible mapping
+(`admissibleDef3_iff_permitted_and_independent`). A singleton `{a}` exists
+only after a person fixes every choice. It is not the paper's construct,
+and no producer publishes it as anything other than an estimate of the one
+shared quantity "global surface temperature" (O2, O3).
+Temperature of S. For a construct proposed as the temperature of S, the
+permitted aggregators are those whose output is a temperature of S (D6). At
+a non-equilibrium state that set is empty: `no_law_required_aggregator`
+applies to any set whose members return a temperature of S (M13).
+"Permitted" alone gives this; "dictated" is not used.
 Files: `PttClassical/Aggregation.lean`, `PttClassical/Required.lean`.
 
 ---

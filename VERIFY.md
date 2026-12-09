@@ -93,7 +93,9 @@ statements about it change truth value with the procedure used (Route B,
 M10 with O3).
 
 "Physically meaningless" means: no statement about the construct's value
-has an empirical truth value about the physical system. Usefulness,
+has an empirical truth value about the physical system. For GMST this
+holds by Route A: it has no admissible mapping, so every statement about
+its value is physically meaningless (`meaningless_of_empty`). Usefulness,
 correlation, theory, and "undefined" do not supply one. That people use
 such statements does not make them useful to science; it only spreads them.
 

@@ -61,8 +61,9 @@ physically meaningless in Suppes-Zinnes-Roberts's sense, and the set of
 procedures is not a valid probe (Definition 9).
 `PttClassical.meaningless_of_aggregator_choice`,
 `PttClassical.not_valid_image_of_aggregator_choice`.
-On Route B, M10 with O3 gives the Suppes-Zinnes sense of physically
-meaningless for GMST (D3).
+M10 is conditional on its IF and supplementary. D3's verdict for GMST does
+not use it: D3 uses the empty set of admissible representations (M8, M13)
+with `meaningless_of_empty`.
 
 **M11. GMST is not energy, not entropy, not a local value.** Two states
 of the surface can have the same internal energy and the same entropy and

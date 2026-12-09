@@ -92,16 +92,16 @@ clause with no exception.
 A construct is physically meaningless exactly when it is not a valid probe
 (Definition 9). By `not_valid_iff_meaningless`, that holds exactly when some
 statement about its value is physically meaningless in the Suppes-Zinnes
-sense. GMST meets it on both routes: with no admissible mapping, every
-statement about it is meaningless (Route A, `meaningless_of_empty`); and
-statements about it change truth value with the procedure used (Route B,
-M10 with O3).
+sense. GMST meets it on both routes, because on both routes it has no
+admissible mapping (below).
 
-On Route A (no admissible mapping) this is total: no statement about the
-construct's value has an empirical truth value about the physical system
-(`meaningless_of_empty`). On Route B some statement's truth value depends
-on the procedure used (M10, O3). Either way the construct is physically
-meaningless by the definition above. Usefulness,
+On both routes the set of admissible representations is empty: Route A
+by M13, Route B by M8 (`admissibleMaps_eq_empty`). By
+`meaningless_of_empty`, every statement about the construct's value is then
+physically meaningless in the Suppes-Zinnes sense, with `M` = the
+admissible representations: no statement about its value has an empirical
+truth value about the physical system. The pooled published procedures are
+not used as `M`. Usefulness,
 correlation, theory, and "undefined" do not supply one. That people use
 such statements does not make them useful to science; it only spreads them.
 
@@ -238,7 +238,15 @@ whose operations disagree names no single concept
 Bridgman p. 10, both cases. One name over non-equivalent operations:
 Bridgman says it is not one concept, and `AdmissibleDef3` gives no
 admissible mapping for that name. Same verdict. Each operation under its
-own name: `X = {a}`, and `AdmissibleDef3` admits it, as Bridgman does. No
+own name is, by Bridgman p. 10, a separate concept. If that concept is
+proposed as a physical quantity of S, its permitted set `P` is every
+operation the laws permit for that quantity, not only the one a person
+picked; a person's pick does not shrink `P`. The only way to reach
+`X = {a}` is to define the construct as "the output of procedure a", whose
+identity is then itself a human choice. That is exactly what Definition
+3(ii)'s second sentence excludes ("Human conventions or arbitrary choices
+of aggregator ... cannot yield a real physical quantity"), and classical
+realism ("independent of human description or choice") is its source. No
 contradiction.
 The paper's construct. The paper names it: "the GMST construct
 (area-weighted arithmetic mean of local surface temperatures, as used by

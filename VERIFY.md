@@ -59,6 +59,11 @@ Sources: Suppes (1959); Suppes & Zinnes (1963); Roberts, *Measurement
 Theory* (1979); Krantz, Luce, Suppes & Tversky, *Foundations of
 Measurement*, Vol. 1 (1971). A statement involving a scale is meaningful
 when its truth value is unchanged under every admissible change of scale.
+Meaningfulness presupposes representation: measurement theory first
+establishes that a representation exists (representation theorem), then
+which representations are admissible (uniqueness theorem), and only then
+which statements are meaningful. `Meaningful` therefore requires that an
+admissible representation exists.
 Lean premise: `PttClassical.Meaningful` in `PttClassical/Meaningfulness.lean`.
 `M` is the set of admissible representations of one empirical structure;
 by the uniqueness theorem any two members are related by an admissible
@@ -73,7 +78,43 @@ Theorems: `PttClassical.useful_iff_all_meaningful`,
 `Meaningful`. Theorems: `PttClassical.not_useful_iff`,
 `PttClassical.not_valid_iff`: Definition 8 (and 9) fails exactly when no
 admissible mapping exists or some statement about empirical content is
-physically meaningless.
+physically meaningless. `PttClassical.meaningless_of_empty`: with no
+admissible representation, every statement is physically meaningless.
+`PttClassical.not_valid_iff_meaningless`: Definition 9 fails exactly when
+some statement about empirical content is physically meaningless, one
+clause with no exception.
+
+A construct is physically meaningless exactly when it is not a valid probe
+(Definition 9). By `not_valid_iff_meaningless`, that holds exactly when some
+statement about its value is physically meaningless in the Suppes-Zinnes
+sense. GMST meets it on both routes: with no admissible mapping, every
+statement about it is meaningless (Route A, `meaningless_of_empty`); and
+statements about it change truth value with the procedure used (Route B,
+M10 with O3).
+
+"Physically meaningless" means: no statement about the construct's value
+has an empirical truth value about the physical system. Usefulness,
+correlation, theory, and "undefined" do not supply one. That people use
+such statements does not make them useful to science; it only spreads them.
+
+"Estimate" and "convergence" do not supply one either. The IPCC (AR6 WGI,
+Annex VII) defines GMST as an "Estimated global average of near-surface air
+temperatures over land and sea ice, and sea surface temperature (SST) over
+ice-free ocean regions, with changes normally expressed as departures from
+a value over a specified reference period." An estimate presupposes an
+estimand. The only quantity the name claims, the temperature of the
+surface, does not exist (D7, M13), and GMST is not energy, entropy, or any
+local value (M11). With no estimand, "close", "approximation" and "margin
+of error" have nothing to refer to. Convergence requires one function on
+one fixed domain. GMST has neither: it joins air temperature over land and
+sea ice with water temperature over open ocean (two different quantities
+in two media), compiled from readings at different times, over a domain
+whose sea-ice boundary moves every month. More stations and better
+instruments cannot converge to a quantity that is not defined. Even for one
+chosen field and one set of weights, each choice has its own limit, and no
+limit is a physical quantity of the system (D7, M11, M13). Sampling and
+instrument error are errors about real local temperatures; reducing them
+does not create a global one.
 
 **D4. Thermal equilibrium and the Zeroth Law.**
 Source: Maxwell, *Theory of Heat* (1871): "If when two bodies are placed
@@ -240,8 +281,8 @@ physically meaningless in Suppes-Zinnes-Roberts's sense, and the set of
 procedures is not a valid probe (Definition 9).
 `PttClassical.meaningless_of_aggregator_choice`,
 `PttClassical.not_valid_image_of_aggregator_choice`.
-M10 is a supplementary result. The paper's conclusion (Route B) does not
-depend on it.
+On Route B, M10 with O3 gives the Suppes-Zinnes sense of physically
+meaningless for GMST (D3).
 
 **M11. GMST is not energy, not entropy, not a local value.** Two states
 of the surface can have the same internal energy and the same entropy and
@@ -323,7 +364,11 @@ equivalent.** NASA GISS, NOAA, JMA, the UK Met Office (HadCRUT) and Berkeley
 Earth each publish the output of their own procedure as GMST. These
 procedures give different values for the same physical states; such
 differences are widely documented across the published GMST datasets.
-Example: NASA GISS's 2020 value is above its 2016 value, and NOAA's 2020
+The procedures are different operations, not different measurements of one
+thing: for example, NOAA does not infer temperatures in polar regions
+lacking observations and NASA does, which NASA states accounts for much of
+the difference between the two records (https://www.nasa.gov/?p=51209).
+Illustration: NASA GISS's 2020 value is above its 2016 value, and NOAA's 2020
 value is below its 2016 value (https://www.nasa.gov/?p=51209). An opposite
 ordering cannot be removed by any change of units or baseline, so the
 procedures are not equivalent. That is the hypothesis of

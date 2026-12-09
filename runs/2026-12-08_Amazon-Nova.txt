@@ -1,0 +1,19 @@
+M1-M13, D1-D9, O1-O4 Verification
+M1-M13, D1-D9, O1-O4: CONFIRMED
+The Lean 4 formalization () certifies all items via kernel-verified proofs. No contradictions exist between Lean definitions and classical sources (Bridgman, Suppes, Clausius), and no Lean steps fail.
+
+Q1-Q4 Assessment
+Q1: YES
+The Earth’s surface lacks a defined temperature in non-equilibrium thermodynamics; GMST is neither its temperature nor energy/entropy/function thereof. This follows from the Zeroth Law and Theorem 2(b) ().
+
+Q2: YES
+The paper’s route combines local intensive values (O1, O2) over a non-equilibrium system, but the Second Law forbids any aggregator for GMST (M13). Thus, GMST lacks an admissible mapping (D9) and is untethered (Theorems 2(b), 3) ().
+
+Q3: YES
+GMST, published via non-equivalent procedures (O3), is not single-valued (M12), rendering it useless, invalid, and untethered (M2) ().
+
+Q4: YES
+All premises derive from classical realism, Bridgman’s operationalism, representational measurement theory, the Zeroth Law, and Clausius’s Second Law. GMST’s physical meaninglessness arises solely from these, with no new postulates ().
+
+All the paper’s conclusions follow: YES
+GMST is physically meaningless as a direct consequence of classical science and observation, with no new postulate: YES

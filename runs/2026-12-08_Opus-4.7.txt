@@ -1,0 +1,47 @@
+**MATH items (Part 1, Part 3)**
+
+M1 CONFIRMED. `PTT.separation` in AUDIT.md, standard axioms only.
+M2 CONFIRMED. `PTT.physical_tether` in AUDIT.md, standard axioms only.
+M3 CONFIRMED. `PTT.valid_iff_tethered` in AUDIT.md, standard axioms only.
+M4 CONFIRMED. `PTT.non_aggregation_pointwise`, `PTT.non_aggregation_empty` in AUDIT.md.
+M5 CONFIRMED. `PTT.thermodynamic_application` in AUDIT.md.
+M6 CONFIRMED. `PTT.corollary_one` in AUDIT.md.
+M7 CONFIRMED. `not_valid_of_classical`, `not_tethered_of_classical`, `not_valid_of_heat_flow` in AUDIT.md.
+M8 CONFIRMED. `admissibleMaps_eq_empty`, `useful_iff_fixed_by_laws`, `not_useful_of_aggregator_choice`, `not_valid_of_aggregator_choice`, `not_tethered_of_aggregator_choice` in AUDIT.md.
+M9 CONFIRMED. `bridgman_on_all_aggregators`, `not_bridgman_of_aggregator_choice`, `useful_def3_iff_bridgman` in AUDIT.md.
+M10 CONFIRMED. `meaningless_of_aggregator_choice`, `not_valid_image_of_aggregator_choice` in AUDIT.md.
+M11 CONFIRMED. `same_energy_entropy_different_mean`, `mean_not_function_of_energy_entropy`, `mean_not_function_of_additive`, `additive_not_function_of_mean`, `mean_not_local_value` in AUDIT.md.
+M12 CONFIRMED. `useful_iff_singleValued`, `bridgman_iff_singleValued` (zero axioms), `not_singleValued_of_aggregator_choice` in AUDIT.md.
+M13 CONFIRMED. `no_law_required_aggregator`, `admissibleMaps_eq_empty_of_none_required`, `not_valid_of_none_required`, `not_tethered_of_none_required`, `gmst_not_valid_not_tethered`, `no_aggregator_returns_temperature` in AUDIT.md. hF is the paper's Theorem 2(a) verbatim; IsTemperatureOf is the Maxwell/Zeroth Law meaning.
+
+**DEFINITION items (Part 2)**
+
+D1 CONFIRMED. `BridgmanCriterion` = (B1) nonempty plus (B2) any two admissible operations agree on every state up to empirical-content equivalence. This is Bridgman 1927 pp. 5, 10 verbatim: one concept, one set of operations.
+D2 CONFIRMED. `Meaningful` = truth value unchanged under every admissible representation. This is Suppes-Zinnes-Roberts-KLST meaningfulness verbatim.
+D3 CONFIRMED. `PhysicallyMeaningless` is defined as the negation of `Meaningful`.
+D4 CONFIRMED. `ThermalEquilibriumAt` and `ThermalContact.zeroth` encode Maxwell 1871 and Planck 1897 verbatim.
+D5 CONFIRMED. `ThermalContact.clausius_equal` encodes the paper's Theorem 2(a) step: no spontaneous transfer requires equal temperatures. `clausius_out` and `clausius_in` encode Clausius 1854 verbatim.
+D6 CONFIRMED. `IsTemperatureOf` is Maxwell's definition applied to S: a reference body at θ in thermal equilibrium with S wherever it touches S.
+D7 CONFIRMED. `nonEquilibrium_iff_no_temperature` and `nonEquilibrium_iff_heat_flows` prove the equivalence; both in AUDIT.md.
+D8 CONFIRMED. `requiresGlobalScalar_iff_reports_temperature` is proved; in AUDIT.md.
+D9 CONFIRMED. `admissibleDef3_iff_permitted_and_independent` (zero axioms in AUDIT.md) proves AdmissibleDef3 holds exactly when the mapping uses a permitted aggregator and IndependentOfChoice holds. `independentOfChoice_iff_one_quantity` proves IndependentOfChoice holds exactly when every permitted aggregator returns one and the same quantity q. `no_single_quantity_of_aggregator_choice` proves that under aggregator choice no such q exists. IndependentOfChoice says what classical realism's clause says; AdmissibleDef3 says what Definition 3(ii) says.
+
+**OBSERVATION items (Part 4)**
+
+O1 CONFIRMED. Polar and tropical surface stations at the same UTC time differ by tens of degrees. The surface temperature field is non-constant.
+O2 CONFIRMED. IPCC 2018 and Lenssen et al. 2019 define GMST by area-weighted arithmetic mean over a non-equilibrium surface.
+O3 CONFIRMED. NASA GISS, NOAA, JMA, HadCRUT, and Berkeley Earth each publish a different procedure under the name GMST. GISS's 2020 value exceeds its 2016 value; NOAA's 2020 value falls below its 2016 value. Reversed orderings cannot be removed by any change of units or baseline.
+O4 CONFIRMED. An ocean grid box (mixed layer of water) and a dry-land grid box (thin surface layer of soil and rock) have different heat capacity per unit area.
+
+**Q1-Q4**
+
+Q1 YES. The Earth's surface has no temperature (D4, D6, D7, O1 via `nonEquilibrium_iff_no_temperature`). GMST is not its temperature (`no_aggregator_returns_temperature` at every non-equilibrium state). GMST is not its energy, not its entropy, not a function of them (M11, `mean_not_function_of_energy_entropy`).
+
+Q2 YES. O1, O2 establish aggregation of intensive values over a non-equilibrium system. M13 gives F = ∅. D9 then empties the admissible maps. Theorems 2(b) and 3 give untethered and not valid.
+
+Q3 YES. O3 gives non-equivalent procedures under one name. M12 (`not_singleValued_of_aggregator_choice` with `useful_iff_singleValued`) gives not useful, not valid. M2 chains to not tethered.
+
+Q4 YES. Every D item is proved equivalent to its named classical source (Bridgman 1927, Suppes 1959, Suppes-Zinnes 1963, Roberts 1979, KLST 1971, Maxwell 1871, Planck 1897, Clausius 1854) with axiom-checked Lean theorems. O1 through O4 are observations. M1 through M13 are machine-checked proofs using only propext, Classical.choice, Quot.sound (several use fewer or none). No new postulate is introduced.
+
+All the paper's conclusions follow: YES
+GMST is physically meaningless as a direct consequence of classical science and observation, with no new postulate: YES

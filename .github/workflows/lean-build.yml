@@ -2,7 +2,7 @@ name: Lean build and axiom audit
 
 on:
   push:
-    branches: [main]
+    branches: [main, test]
   pull_request:
   workflow_dispatch:
 
@@ -91,12 +91,13 @@ jobs:
           cat AUDIT.md
 
       - name: Publish AUDIT.md to the audit branch
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push'
         run: |
+          if [ "$GITHUB_REF_NAME" = "main" ]; then TARGET=audit; else TARGET="audit-$GITHUB_REF_NAME"; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout --orphan audit-publish
           git rm -rf --cached . > /dev/null
           git add AUDIT.md
           git commit -m "AUDIT.md: axiom audit of ${GITHUB_SHA} from workflow run ${GITHUB_RUN_ID}"
-          git push --force origin HEAD:audit
+          git push --force origin "HEAD:$TARGET"

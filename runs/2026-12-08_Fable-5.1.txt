@@ -1,0 +1,51 @@
+I'll read all the pinned sources first, then answer each item.
+
+WebFetch only summarizes. I'll pull the raw files directly so I can read them in full.
+
+GitHub files are down. The paper PDF is blocked from the shell; I'll fetch it with WebFetch after reading the rest.
+
+Now the paper itself.
+
+The paper is also pinned in the ptt-lean repo; I'll pull that copy to read it in full.
+
+Read in full: the paper (pinned ptt-lean copy, identical to the papers.jcohler.com PDF per VERIFY.md), VERIFY.md, AUDIT.md, and all seven Lean files.
+
+**Part 1**
+M1 CONFIRMED. `PTT.separation`, lines 44-55, compiles; audited.
+M2 CONFIRMED. `PTT.physical_tether`, lines 59-77; matches Definition 8 ↔ Definition 10 text.
+M3 CONFIRMED. `PTT.valid_iff_tethered`, line 79; `Valid := Useful` is the paper's Definition 9.
+
+**Part 2**
+D1 CONFIRMED. `BridgmanCriterion` (B1 nonempty, B2 pairwise agreement up to `symA`) does not contradict Bridgman p. 5 or p. 10 as quoted.
+D2 CONFIRMED. `Meaningful M σ`: truth value of σ identical across every member of M at every state. That is the Suppes-Zinnes criterion.
+D3 CONFIRMED. `PhysicallyMeaningless := ¬ Meaningful`.
+D4 CONFIRMED. `ThermalEquilibriumAt := ¬heatOut ∧ ¬heatIn` is Maxwell's "neither of them loses or gains heat"; `zeroth : T x = θ → ThermalEquilibriumAt` is the Maxwell/Planck equal-temperature clause.
+D5 CONFIRMED. `clausius_out`, `clausius_in` encode "never pass from a colder to a warmer body"; `clausius_equal` encodes the paper's Theorem 2(a) step and the Clausius "equalize temperature differences" direction (no transfer → equal temperatures). No quoted sentence is contradicted.
+D6 CONFIRMED. `IsTemperatureOf C θ := ∀ x, ThermalEquilibriumAt ... x θ` is Maxwell's definition applied pointwise to S.
+D7 CONFIRMED. `nonEquilibrium_iff_no_temperature`, `nonEquilibrium_iff_heat_flows` compile; audited.
+D8 CONFIRMED. `requiresGlobalScalar_iff_reports_temperature` compiles; the Appendix A.2 hypothesis is derived.
+D9 CONFIRMED. `IndependentOfChoice symA build P := ∀ a ∈ P, ∀ b ∈ P, AggEquiv ...` is the realism clause "independent of human description or choice" over the permitted aggregators; `independentOfChoice_iff_one_quantity` (axioms: propext, Quot.sound) shows it is exactly "one quantity q that every permitted description returns." `AdmissibleDef3 := ∃ a ∈ F, φ = build a ∧ ∀ b ∈ F, AggEquiv a b` is Definition 3(ii) verbatim: aggregator in the law-required set, unique up to Definition 5 equivalence. `admissibleDef3_iff_permitted_and_independent` uses no axioms. Definition 3(ii) is derived from 3(i) plus realism, not assumed.
+
+**Part 3**
+M4 CONFIRMED. `non_aggregation_pointwise`, `non_aggregation_empty`.
+M5 CONFIRMED. `thermodynamic_application`.
+M6 CONFIRMED. `corollary_one`.
+M7 CONFIRMED. `not_valid_of_classical`, `not_tethered_of_classical`, `not_valid_of_heat_flow`.
+M8 CONFIRMED. `admissibleMaps_eq_empty`, `useful_iff_fixed_by_laws`, and the three `_of_aggregator_choice` theorems.
+M9 CONFIRMED. `bridgman_on_all_aggregators`, `not_bridgman_of_aggregator_choice`, `useful_def3_iff_bridgman`; statement uses `BridgmanCriterion` on `build '' F` only.
+M10 CONFIRMED. `meaningless_of_aggregator_choice`, `not_valid_image_of_aggregator_choice`.
+M11 CONFIRMED. All five theorems compile; `same_energy_entropy_different_mean` needs only `c x * a y ≠ c y * a x` (O4), `∑ a ≠ 0`, positive c.
+M12 CONFIRMED. `graphOf`, `SingleValued`, `bridgman_iff_singleValued` (no axioms), `useful_iff_singleValued`, `not_singleValued_of_aggregator_choice`.
+M13 CONFIRMED. `hF` in `no_law_required_aggregator` is Theorem 2(a)'s sentence (paper p. 8: "the second law supplies no aggregation operator that maps the local temperature field to a temperature of S") with "temperature of S" read as `IsTemperatureOf` (D6). `no_aggregator_returns_temperature` carries no hypothesis on F. `gmst_not_valid_not_tethered` closes the chain.
+
+**Part 4**
+O1 CONFIRMED. O2 CONFIRMED. O3 CONFIRMED (GISTEMP ranks 2020 at or above 2016; NOAA ranks 2020 below 2016; an order reversal survives any unit or baseline change). O4 CONFIRMED.
+
+**Questions**
+Q1 YES.
+Q2 YES.
+Q3 YES.
+Q4 YES.
+
+All the paper's conclusions follow: YES
+GMST is physically meaningless as a direct consequence of classical science and observation, with no new postulate: YES

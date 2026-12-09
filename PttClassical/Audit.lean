@@ -80,3 +80,5 @@ workflow fails if any of them uses `sorry` or any axiom other than
 #print axioms PttClassical.independentOfChoice_iff_one_quantity
 #print axioms PttClassical.no_single_quantity_of_aggregator_choice
 #print axioms PttClassical.no_aggregator_returns_temperature
+#print axioms PttClassical.meaningless_of_empty
+#print axioms PttClassical.not_valid_iff_meaningless

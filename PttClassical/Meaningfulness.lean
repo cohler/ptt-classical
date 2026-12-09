@@ -17,11 +17,21 @@ Sources:
 * D. H. Krantz, R. D. Luce, P. Suppes and A. Tversky, *Foundations of
   Measurement*, Vol. 1, Academic Press, New York, 1971.
 
+Representational measurement theory proceeds in a fixed order:
+1. Representation: the empirical structure is mapped into numbers.
+2. Uniqueness: any two such mappings are related by an admissible
+   transformation.
+3. Meaningfulness: a numerical statement is meaningful when its truth value
+   is the same under every admissible representation.
+Step 3 presupposes step 1. With no representation there is no measurement,
+and no numerical statement has an empirical truth value.
+
 The standard definition, in plain words: a statement involving a scale of
-measurement is MEANINGFUL when its truth value stays the same whenever the
-scale is replaced by any other admissible scale. A statement whose truth
-value changes under such a replacement is MEANINGLESS: its truth depends on
-an arbitrary choice of representation, not on the physical state.
+measurement is MEANINGFUL when an admissible scale exists and its truth
+value stays the same whenever the scale is replaced by any other admissible
+scale. A statement whose truth value changes under such a replacement, or
+for which no admissible scale exists, is MEANINGLESS: it has no truth value
+fixed by the physical state.
 
 ## Vocabulary (measurement theory's, not PTT's)
 
@@ -35,9 +45,10 @@ an arbitrary choice of representation, not on the physical state.
 * `StatementRespects symA σ` : the statement is about empirical content
   only. It does not tell apart two readings that differ only by a
   convention with no empirical content.
-* `Meaningful M σ` : the truth value of `σ` is unchanged under every
-  admissible transformation, that is, the same under every admissible
-  representation in `M`, at every state.
+* `Meaningful M σ` : an admissible representation exists (`M` is
+  nonempty), and the truth value of `σ` is unchanged under every admissible
+  transformation, that is, the same under every admissible representation
+  in `M`, at every state.
 * `PhysicallyMeaningless M σ` : not meaningful.
 
 This file states and proves the criterion for any `M`. Which procedures
@@ -55,6 +66,12 @@ GMST by the paper's Definition 3(ii) (see `Aggregation.lean`).
 * `valid_iff_all_meaningful`, `not_valid_iff` : the same for Definition 9.
 * `bridgman_iff_all_meaningful` : the Bridgman criterion and the
   meaningfulness criterion are the same condition.
+* `meaningless_of_empty` : with no admissible representation, every
+  statement is physically meaningless.
+* `not_valid_iff_meaningless` : Definition 9 fails if and only if some
+  statement about empirical content is physically meaningless. One clause,
+  covering both cases: no admissible representation, or representations
+  that disagree.
 -/
 
 namespace PttClassical
@@ -68,13 +85,15 @@ def StatementRespects {R : Type*} (symA : Setoid R) (σ : R → Bool) : Prop :=
   ∀ a b : R, symA.r a b → σ a = σ b
 
 /-- Suppes (1959), Suppes & Zinnes (1963), Roberts (1979): a statement is
-meaningful when its truth value is unchanged under every admissible change
-of scale, at every state. -/
+meaningful when an admissible representation exists (meaningfulness
+presupposes representation) and its truth value is unchanged under every
+admissible change of scale, at every state. -/
 def Meaningful {S R : Type*} (M : Set (S → R)) (σ : R → Bool) : Prop :=
-  ∀ ⦃φ ψ : S → R⦄, φ ∈ M → ψ ∈ M → ∀ s : S, σ (φ s) = σ (ψ s)
+  M.Nonempty ∧ ∀ ⦃φ ψ : S → R⦄, φ ∈ M → ψ ∈ M → ∀ s : S, σ (φ s) = σ (ψ s)
 
-/-- A statement is physically meaningless when its truth value changes
-under some admissible change of scale, at some state. -/
+/-- A statement is physically meaningless when no admissible representation
+exists, or its truth value changes under some admissible change of scale,
+at some state. -/
 def PhysicallyMeaningless {S R : Type*} (M : Set (S → R)) (σ : R → Bool) :
     Prop :=
   ¬ Meaningful M σ
@@ -90,7 +109,7 @@ theorem useful_iff_all_meaningful {S R : Type*} (symA : Setoid R)
   · rintro ⟨hne, hinv⟩
     refine ⟨hne, ?_⟩
     intro σ hσ
-    unfold Meaningful
+    refine ⟨hne, ?_⟩
     intro φ ψ hφ hψ s
     have h := hinv s (Quotient.lift σ hσ) hφ hψ
     exact h
@@ -101,7 +120,7 @@ theorem useful_iff_all_meaningful {S R : Type*} (symA : Setoid R)
       intro a b hab
       have hq : Quotient.mk symA a = Quotient.mk symA b := Quotient.sound hab
       exact congrArg P hq
-    exact hall _ hresp hφ hψ s
+    exact (hall _ hresp).2 hφ hψ s
 
 /-- PTT Definition 8 fails if and only if no admissible scale exists or some
 statement about empirical content is physically meaningless. -/
@@ -139,6 +158,31 @@ theorem not_valid_iff {S R : Type*} (symA : Setoid R) (M : Set (S → R)) :
       M = ∅ ∨ ∃ σ : R → Bool, StatementRespects symA σ ∧ PhysicallyMeaningless M σ :=
   not_useful_iff symA M
 
+/-- Meaningfulness presupposes representation: with no admissible
+representation, every statement is physically meaningless. -/
+theorem meaningless_of_empty {S R : Type*} (M : Set (S → R)) (h : M = ∅)
+    (σ : R → Bool) : PhysicallyMeaningless M σ := by
+  rintro ⟨hne, -⟩
+  rw [h] at hne
+  exact Set.not_nonempty_empty hne
+
+/-- PTT Definition 9 fails if and only if some statement about empirical
+content is physically meaningless, in the sense of Suppes (1959), Suppes &
+Zinnes (1963) and Roberts (1979). One clause covers both cases: no
+admissible representation (every statement is then meaningless), or
+admissible representations that disagree. -/
+theorem not_valid_iff_meaningless {S R : Type*} (symA : Setoid R)
+    (M : Set (S → R)) :
+    ¬ Valid symA M ↔
+      ∃ σ : R → Bool, StatementRespects symA σ ∧ PhysicallyMeaningless M σ := by
+  rw [not_valid_iff]
+  constructor
+  · rintro (hempty | hσ)
+    · exact ⟨fun _ => true, fun _ _ _ => rfl, meaningless_of_empty M hempty _⟩
+    · exact hσ
+  · intro hσ
+    exact Or.inr hσ
+
 /-- The Bridgman (1927) operational criterion and the Suppes-Zinnes-Roberts
 meaningfulness criterion are the same condition. -/
 theorem bridgman_iff_all_meaningful {S R : Type*} (symA : Setoid R)
@@ -152,3 +196,5 @@ end PttClassical
 #print axioms PttClassical.useful_iff_all_meaningful
 #print axioms PttClassical.not_useful_iff
 #print axioms PttClassical.bridgman_iff_all_meaningful
+#print axioms PttClassical.meaningless_of_empty
+#print axioms PttClassical.not_valid_iff_meaningless

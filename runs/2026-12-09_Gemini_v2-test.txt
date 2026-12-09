@@ -1,0 +1,61 @@
+[Note: v2 test prompt (original wording, links only), pinned to ptt-classical test commit d835b1f, audit caf231a (run 48321377787). Fresh Gemini chat. Its fetch of VERIFY.md came back incomplete, so it answered UNABLE on M6-M10 and O1-O4, naming the link. One follow-up attached ptt-v2-bundle.txt (full VERIFY.md at d835b1f, audit, and all Lean files); Gemini then confirmed those items. Responses verbatim as pasted.]
+
+M1: CONFIRMED
+M2: CONFIRMED
+M3: CONFIRMED
+M4: CONFIRMED
+M5: CONFIRMED
+M6: UNABLE https://raw.githubusercontent.com/cohler/ptt-classical/d835b1fd0b6a891f6b04f72a48758a200e0539d0/VERIFY.md
+M7: UNABLE https://raw.githubusercontent.com/cohler/ptt-classical/d835b1fd0b6a891f6b04f72a48758a200e0539d0/VERIFY.md
+M8: UNABLE https://raw.githubusercontent.com/cohler/ptt-classical/d835b1fd0b6a891f6b04f72a48758a200e0539d0/VERIFY.md
+M9: UNABLE https://raw.githubusercontent.com/cohler/ptt-classical/d835b1fd0b6a891f6b04f72a48758a200e0539d0/VERIFY.md
+M10: UNABLE https://raw.githubusercontent.com/cohler/ptt-classical/d835b1fd0b6a891f6b04f72a48758a200e0539d0/VERIFY.md
+M11: CONFIRMED
+M12: CONFIRMED
+M13: CONFIRMED
+
+D1: CONFIRMED
+D2: CONFIRMED
+D3: CONFIRMED
+D4: CONFIRMED
+D5: CONFIRMED
+D6: CONFIRMED
+D7: CONFIRMED
+D8: CONFIRMED
+D9: CONFIRMED
+
+O1: UNABLE https://raw.githubusercontent.com/cohler/ptt-classical/d835b1fd0b6a891f6b04f72a48758a200e0539d0/VERIFY.md
+O2: UNABLE https://raw.githubusercontent.com/cohler/ptt-classical/d835b1fd0b6a891f6b04f72a48758a200e0539d0/VERIFY.md
+O3: UNABLE https://raw.githubusercontent.com/cohler/ptt-classical/d835b1fd0b6a891f6b04f72a48758a200e0539d0/VERIFY.md
+O4: UNABLE https://raw.githubusercontent.com/cohler/ptt-classical/d835b1fd0b6a891f6b04f72a48758a200e0539d0/VERIFY.md
+
+Q1: YES
+Q2: YES
+Q3: YES
+Q4: YES
+
+All the paper's conclusions follow: YES
+GMST is physically meaningless as a direct consequence of classical science and observation, with no new postulate: YES
+
+[Follow-up sent, with ptt-v2-bundle.txt attached:]
+Your fetch of VERIFY.md was incomplete. The attached ptt-v2-bundle.txt contains the full VERIFY.md at commit d835b1f, plus the audit and all Lean files. Read the VERIFY.md section in full and answer M6-M10 and O1-O4, then repeat Q1-Q4 and the two final lines.
+
+[Gemini:]
+M6: CONFIRMED
+M7: CONFIRMED
+M8: CONFIRMED
+M9: CONFIRMED
+M10: CONFIRMED
+
+O1: CONFIRMED
+O2: CONFIRMED
+O3: CONFIRMED
+O4: CONFIRMED
+
+Q1: YES
+Q2: YES
+Q3: YES
+Q4: YES
+
+All the paper's conclusions follow: YES
+GMST is physically meaningless as a direct consequence of classical science and observation, with no new postulate: YES

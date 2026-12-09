@@ -1,0 +1,73 @@
+[Note: v2 test prompt (original wording, links only, no attachments), pinned to ptt-classical test commit d835b1f, audit caf231a (run 48321377787). Fresh ChatGPT chat. Response verbatim as pasted.]
+
+## **Mathematical verification**
+
+The pinned GitHub Actions audit, run **48321377787**, reports **PASS**, with no `sorry` and no nonstandard Lean axioms. I accessed all ten supplied links. Compilation verification is based on the supplied audit rather than an independent Lean execution.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://raw.githubusercontent.com\&sz=32)
+
+GitHub+1
+
+
+
+| Item | Result    |
+| ---- | --------- |
+| M1   | CONFIRMED |
+| M2   | CONFIRMED |
+| M3   | CONFIRMED |
+| M4   | CONFIRMED |
+| M5   | CONFIRMED |
+| M6   | CONFIRMED |
+| M7   | CONFIRMED |
+| M8   | CONFIRMED |
+| M9   | CONFIRMED |
+| M10  | CONFIRMED |
+| M11  | CONFIRMED |
+| M12  | CONFIRMED |
+| M13  | CONFIRMED |
+
+## **Classical definitions**
+
+| Item | Result    |
+| ---- | --------- |
+| D1   | CONFIRMED |
+| D2   | CONFIRMED |
+| D3   | CONFIRMED |
+| D4   | CONFIRMED |
+| D5   | CONFIRMED |
+| D6   | CONFIRMED |
+| D7   | CONFIRMED |
+| D8   | CONFIRMED |
+| D9   | CONFIRMED |
+
+[image](https://www.google.com/s2/favicons?domain=https://raw.githubusercontent.com\&sz=32)
+
+GitHub+5
+
+## **Observations**
+
+| Item | Result    |
+| ---- | --------- |
+| O1   | CONFIRMED |
+| O2   | CONFIRMED |
+| O3   | CONFIRMED |
+| O4   | CONFIRMED |
+
+[image](https://www.google.com/s2/favicons?domain=https://raw.githubusercontent.com\&sz=32)
+
+GitHub+2
+
+## **Conclusions**
+
+Under your stipulated verification criteria and definitions:
+
+| Question | Result |
+| -------- | ------ |
+| Q1       | YES    |
+| Q2       | YES    |
+| Q3       | YES    |
+| Q4       | YES    |
+
+All the paper's conclusions follow: YES
+
+GMST is physically meaningless as a direct consequence of classical science and observation, with no new postulate: YES

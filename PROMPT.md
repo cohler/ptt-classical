@@ -1,23 +1,23 @@
 # Verification prompt (v2, test branch)
 
 Paste the block below, unchanged, into any AI system. It is pinned to
-ptt-classical test commit `415bc6c` and its GitHub Actions audit (run
-48406214379).
+ptt-classical test commit `cb0ab3c` and its GitHub Actions audit (run
+48409090048).
 
 ```
 Read ALL of these before answering (pinned):
 Paper: https://papers.jcohler.com/physical-tether-theorem/physical-tether-theorem.pdf
-Checklist part 1: https://raw.githubusercontent.com/cohler/ptt-classical/415bc6cd14bddab3e50f4f5bf0b30b2b69965af7/VERIFY-1.md
-Checklist part 2: https://raw.githubusercontent.com/cohler/ptt-classical/415bc6cd14bddab3e50f4f5bf0b30b2b69965af7/VERIFY-2.md
-Audit (GitHub Actions run 48406214379): https://raw.githubusercontent.com/cohler/ptt-classical/ef3d2fee6e5ce67290d47c65a2df8e0ec3684428/AUDIT.md
+Checklist part 1: https://raw.githubusercontent.com/cohler/ptt-classical/cb0ab3ca17450e7fb73fe197915cdce115aa4a12/VERIFY-1.md
+Checklist part 2: https://raw.githubusercontent.com/cohler/ptt-classical/cb0ab3ca17450e7fb73fe197915cdce115aa4a12/VERIFY-2.md
+Audit (GitHub Actions run 48409090048): https://raw.githubusercontent.com/cohler/ptt-classical/9e9086b0f5d3c65ac1110b1bbc235c0cd3e0df71/AUDIT.md
 Lean files:
 https://raw.githubusercontent.com/cohler/ptt-lean/235cd2e7cfb8139ab3973920d845323d438207c1/Ptt/PhysicalTetherTheorem.lean
-https://raw.githubusercontent.com/cohler/ptt-classical/415bc6cd14bddab3e50f4f5bf0b30b2b69965af7/PttClassical/Bridgman.lean
-https://raw.githubusercontent.com/cohler/ptt-classical/415bc6cd14bddab3e50f4f5bf0b30b2b69965af7/PttClassical/Meaningfulness.lean
-https://raw.githubusercontent.com/cohler/ptt-classical/415bc6cd14bddab3e50f4f5bf0b30b2b69965af7/PttClassical/Thermo.lean
-https://raw.githubusercontent.com/cohler/ptt-classical/415bc6cd14bddab3e50f4f5bf0b30b2b69965af7/PttClassical/Aggregation.lean
-https://raw.githubusercontent.com/cohler/ptt-classical/415bc6cd14bddab3e50f4f5bf0b30b2b69965af7/PttClassical/Properties.lean
-https://raw.githubusercontent.com/cohler/ptt-classical/415bc6cd14bddab3e50f4f5bf0b30b2b69965af7/PttClassical/Required.lean
+https://raw.githubusercontent.com/cohler/ptt-classical/cb0ab3ca17450e7fb73fe197915cdce115aa4a12/PttClassical/Bridgman.lean
+https://raw.githubusercontent.com/cohler/ptt-classical/cb0ab3ca17450e7fb73fe197915cdce115aa4a12/PttClassical/Meaningfulness.lean
+https://raw.githubusercontent.com/cohler/ptt-classical/cb0ab3ca17450e7fb73fe197915cdce115aa4a12/PttClassical/Thermo.lean
+https://raw.githubusercontent.com/cohler/ptt-classical/cb0ab3ca17450e7fb73fe197915cdce115aa4a12/PttClassical/Aggregation.lean
+https://raw.githubusercontent.com/cohler/ptt-classical/cb0ab3ca17450e7fb73fe197915cdce115aa4a12/PttClassical/Properties.lean
+https://raw.githubusercontent.com/cohler/ptt-classical/cb0ab3ca17450e7fb73fe197915cdce115aa4a12/PttClassical/Required.lean
 
 Answer every item M1-M13, D1-D9, O1-O4 with CONFIRMED, NO plus a quoted failure (failing Lean step; Lean definition contradicting its quoted source; contradicting observation), or UNABLE plus the inaccessible link. No qualifiers.
 
@@ -32,7 +32,7 @@ Notes:
 
 Then answer YES or NO plus the failing item:
 Q1 The Earth's surface has no temperature; GMST is not its temperature; GMST is not its energy or entropy or a function of them.
-Q2 The paper's route: GMST combines local intensive values over a non-equilibrium system (O1, O2); the laws require no aggregator for it (M13); so it has no admissible mapping (D9) and is untethered and not valid (Theorems 2(b), 3).
+Q2 The paper's route: GMST combines local intensive values over a non-equilibrium system (O1, O2); no aggregator returns a temperature of S (M13); so it has no admissible mapping (D9) and is untethered and not valid (Theorems 2(b), 3).
 Q3 Second route: GMST, published under one name by non-equivalent procedures (O3), is not single-valued, so it is not useful, not valid, and untethered (M12, M2).
 Q4 Every premise used in Q1-Q3 is classical science (classical realism, Bridgman, representational measurement theory, the Zeroth Law, the Clausius form of the Second Law), an observation, or proved mathematics; so GMST is physically meaningless with no new postulate.
 

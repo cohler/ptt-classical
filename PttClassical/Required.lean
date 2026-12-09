@@ -4,33 +4,32 @@ import PttClassical.Thermo
 set_option linter.style.header false
 
 /-!
-# Definition 3(ii) with the aggregators the physical laws require
+# Definition 3(ii) for a construct proposed as the temperature of S
 
 PTT Definition 3(ii): every aggregation operator required by the
 construction of `A` is uniquely determined by the governing physical laws,
 up to empirical-content equivalence. Choices of aggregator not dictated by
 the governing physical laws are excluded.
 
-Here `F` is the set of aggregators the governing physical laws require
-(dictate) for the construction. `AdmissibleDef3` (in `Aggregation.lean`)
-says a mapping is admissible exactly when it is built with a member of `F`
-that is equivalent to every member of `F`. An aggregator chosen by a person
-and not required by any physical law is not in `F`, so it is never
-admissible.
+Here `F` is a set of aggregators for one construct. `AdmissibleDef3` (in
+`Aggregation.lean`) says a mapping is admissible exactly when it is built
+with a member of `F` that is equivalent to every member of `F`. For a
+construct proposed as the temperature of S, the aggregators permitted are
+those whose output is a temperature of S (`hF`); at a non-equilibrium state
+that set is empty.
 
 ## Results
 
-* `admissibleMaps_eq_empty_of_none_required` : if the laws require no
-  aggregator, no mapping is admissible.
+* `admissibleMaps_eq_empty_of_none_required` : if the set `F` of
+  aggregators is empty, no mapping is admissible.
 * `not_valid_of_none_required`, `not_tethered_of_none_required` : the
   construct is then neither valid (Definition 9) nor tethered
   (Definition 10).
 * `no_law_required_aggregator` : PTT Theorem 2(a). On a system with a
-  non-constant temperature field, an aggregator the laws require for a
-  temperature-valued construct would have to return the temperature of the
-  system, in the sense of the Zeroth Law and the Clausius form of the Second
-  Law; no value is the temperature of the system, so the laws require no
-  aggregator: `F = ∅`.
+  non-constant temperature field, every aggregator in a set `F` whose members
+  return the temperature of the system (Zeroth Law and Clausius form of the
+  Second Law) would need a value that is the temperature of the system; no
+  value is, so `F = ∅`.
 * `gmst_not_valid_not_tethered` : PTT Theorem 3 for GMST. The construct is
   neither valid nor tethered.
 -/
@@ -39,8 +38,8 @@ namespace PttClassical
 
 open PTT
 
-/-- If the physical laws require no aggregator, no mapping is admissible
-under Definition 3(ii). -/
+/-- If the set `F` of aggregators is empty, no mapping is admissible under
+Definition 3(ii). -/
 theorem admissibleMaps_eq_empty_of_none_required {S R Agg : Type*}
     (symA : Setoid R) (build : Agg → S → R) (F : Set Agg) (hF : F = ∅) :
     admissibleMaps symA build F = ∅ := by
@@ -50,7 +49,7 @@ theorem admissibleMaps_eq_empty_of_none_required {S R Agg : Type*}
   rintro ⟨a, ha, -⟩
   exact (Set.mem_empty_iff_false a).mp ha
 
-/-- If the physical laws require no aggregator, the construct is not a
+/-- If the set `F` of aggregators is empty, the construct is not a
 scientifically valid probe (Definition 9). -/
 theorem not_valid_of_none_required {S R Agg : Type*}
     (symA : Setoid R) (build : Agg → S → R) (F : Set Agg) (hF : F = ∅) :
@@ -59,17 +58,17 @@ theorem not_valid_of_none_required {S R Agg : Type*}
   rintro ⟨⟨φ, hφ⟩, -⟩
   exact (Set.mem_empty_iff_false φ).mp hφ
 
-/-- If the physical laws require no aggregator, the construct is not
-tethered (Definition 10). -/
+/-- If the set `F` of aggregators is empty, the construct is not tethered
+(Definition 10). -/
 theorem not_tethered_of_none_required {S R Agg : Type*}
     (symA : Setoid R) (build : Agg → S → R) (F : Set Agg) (hF : F = ∅) :
     ¬ Tethered symA (admissibleMaps symA build F) := fun hT =>
   not_valid_of_none_required symA build F hF ((valid_iff_tethered symA _).mpr hT)
 
 /-- PTT Theorem 2(a): on a system with a non-constant temperature field,
-the laws require no aggregator for a temperature-valued construct. An
-aggregator the laws require would have to return, at every state, the
-temperature of the system (Zeroth Law and Clausius form of the Second Law,
+no aggregator returns a temperature of the system. An aggregator for a
+construct proposed as the temperature of S would have to return, at every
+state, the temperature of the system (Zeroth Law and Clausius form of the Second Law,
 `IsTemperatureOf`); at a non-equilibrium state no value is the temperature
 of the system. The hypothesis `hF` is the paper's Theorem 2(a) statement,
 verbatim: "the second law supplies no aggregation operator that maps the

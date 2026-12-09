@@ -63,7 +63,8 @@ measurement theory.**
 Sources: Suppes (1959); Suppes & Zinnes (1963); Roberts, *Measurement
 Theory* (1979); Krantz, Luce, Suppes & Tversky, *Foundations of
 Measurement*, Vol. 1 (1971). A statement involving a scale is meaningful
-when its truth value is unchanged under every admissible change of scale.
+when an admissible representation exists and its truth value is unchanged
+under every admissible change of scale.
 Meaningfulness presupposes representation: measurement theory first
 establishes that a representation exists (representation theorem), then
 which representations are admissible (uniqueness theorem), and only then
@@ -168,8 +169,7 @@ Theorem: `PttClassical.requiresGlobalScalar_iff_reports_temperature`
 proves it holds exactly when every admissible mapping reports the
 temperature of S in the sense of D6.
 
-**D9. Definition 3(ii): the aggregator must be required by the physical
-laws.**
+**D9. Definition 3(ii): admissibility of an aggregator.**
 PTT paper, Definition 3(ii): "every aggregation operator (if any) required
 by the construction of A is thereby uniquely determined by those physical
 laws, up to empirical-content equivalence in the sense of representational

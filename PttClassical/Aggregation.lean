@@ -26,13 +26,15 @@ does not mention temperature at all, and that route is formalized here.
 * `Agg` : aggregation operators (choices of grid, area weights, baseline,
   infilling, station selection, and so on).
 * `build : Agg → S → R` : the mapping obtained by using aggregator `a`.
-* `F : Set Agg` : the aggregators the governing physical laws require
-  (dictate) for the construction.
+* `F : Set Agg` : a set of aggregators for one construct; with `F` the
+  set the physical laws permit for that construct (Definition 3(i)), see
+  `admissibleDef3_iff_permitted_and_independent`.
 * `AggEquiv symA build a b` : aggregators `a` and `b` give equivalent
   mappings in the sense of Definition 5.
-* `AdmissibleDef3 symA build F φ` : `φ` is built with an aggregator that is
-  equivalent to every aggregator the laws require, that is, the laws fix
-  the aggregator up to empirical-content equivalence (Definition 3(ii)).
+* `AdmissibleDef3 symA build F φ` : `φ` is built with an aggregator in `F`
+  that is equivalent to every aggregator in `F`, that is, the value is the
+  same whichever member of `F` is used, up to empirical-content equivalence
+  (Definition 3(ii)).
 * `RequiresAggregatorChoice symA build F` : `F` contains two
   aggregators that are NOT equivalent (Assumption 2).
 
@@ -41,8 +43,9 @@ does not mention temperature at all, and that route is formalized here.
 * `admissibleMaps_eq_empty` : under Assumption 2 no mapping satisfies
   Definition 3(ii). The set of admissible mappings is empty (Theorem 2(b)).
 * `useful_iff_fixed_by_laws` : a construct built by aggregation is a useful
-  probe (Definition 8) EXACTLY when the laws fix its aggregator up to
-  equivalence. The criterion is not rigged: a law-fixed aggregator passes.
+  probe (Definition 8) EXACTLY when `F` is nonempty and all its members
+  agree up to equivalence. The criterion is not rigged: a set of agreeing
+  aggregators passes.
 * `not_useful_of_aggregator_choice`, `not_valid_of_aggregator_choice`,
   `not_tethered_of_aggregator_choice` : under Assumption 2 the construct is
   not useful, not valid, not tethered.
@@ -64,8 +67,8 @@ of PTT Definition 5. -/
 def AggEquiv (symA : Setoid R) (build : Agg → S → R) (a b : Agg) : Prop :=
   equivMap symA (build a) (build b)
 
-/-- PTT Definition 3(ii): `φ` is built with an aggregator that the laws fix
-up to empirical-content equivalence. -/
+/-- PTT Definition 3(ii): `φ` is built with an aggregator in `F` that is
+equivalent to every member of `F`, up to empirical-content equivalence. -/
 def AdmissibleDef3 (symA : Setoid R) (build : Agg → S → R) (F : Set Agg)
     (φ : S → R) : Prop :=
   ∃ a ∈ F, φ = build a ∧ ∀ b ∈ F, AggEquiv symA build a b
@@ -125,7 +128,7 @@ theorem admissibleMaps_eq_empty (symA : Setoid R) (build : Agg → S → R)
   exact hab.symm.trans hac
 
 /-- A construct built by aggregation is a useful probe (Definition 8)
-exactly when the laws fix its aggregator up to equivalence. -/
+exactly when `F` is nonempty and all its members agree up to equivalence. -/
 theorem useful_iff_fixed_by_laws (symA : Setoid R) (build : Agg → S → R)
     (F : Set Agg) :
     Useful symA (admissibleMaps symA build F) ↔
@@ -175,7 +178,7 @@ theorem not_tethered_of_aggregator_choice (symA : Setoid R)
 /-- Route B is Bridgman's criterion itself. Take the concept to be the set of
 all aggregation operations in `F` (Bridgman 1927: the concept
 is synonymous with its set of operations). Bridgman's criterion for ONE
-concept holds exactly when the laws fix the aggregator up to equivalence.
+concept holds exactly when all aggregators in `F` agree up to equivalence.
 Under Assumption 2 it fails. No PTT definition is used in the statement. -/
 theorem bridgman_on_all_aggregators (symA : Setoid R) (build : Agg → S → R)
     (F : Set Agg) :

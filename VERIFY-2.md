@@ -102,13 +102,13 @@ operations under one name (Route B). And the paper's construct, as
 described, fixes none of the choices, so its permitted set holds
 non-equivalent recipes (D9).
 
-**M13. The laws require no aggregator for GMST (PTT Theorems 2 and 3).**
-An aggregator the laws require for a temperature-valued construct would
-have to return, at every state, the temperature of the system in the sense
-of D4-D6; on a system with a non-constant temperature field no value is the
-temperature of the system (D7), so the laws require no aggregator, `F = ∅`
-(Theorem 2(a)); then no mapping is admissible (Theorem 2(b)), and the
-construct is neither valid nor tethered (Theorem 3).
+**M13. No aggregator returns a temperature of S (PTT Theorems 2 and 3).**
+An aggregator for a construct proposed as the temperature of S would have
+to return, at every state, the temperature of the system in the sense of
+D4-D6; on a system with a non-constant temperature field no value is the
+temperature of the system (D7), so the set of such aggregators is empty,
+`F = ∅` (Theorem 2(a)); then no mapping is admissible (Theorem 2(b)), and
+the construct is neither valid nor tethered (Theorem 3).
 `PttClassical.no_law_required_aggregator`,
 `PttClassical.admissibleMaps_eq_empty_of_none_required`,
 `PttClassical.not_valid_of_none_required`,
@@ -212,13 +212,13 @@ Conclusion section is a summary; its theorem-level content is Theorems
 
 **Route A (thermodynamic, the paper's own route).** O1, O2, D4 to D9, M4 to
 M7, M13: GMST combines local intensive values over a non-equilibrium
-system (O1, O2); the physical laws require no aggregator for it (M13), so
+system (O1, O2); no aggregator returns a temperature of S (M13), so
 it has no admissible mapping (Definition 3(ii), D9); it is untethered and
 not valid.
 
 **Route B (aggregator choice).** O3, D1, D9, M8, M9, M12:
 GMST's rule (grid, area weights, baseline, infilling, station selection) is
-chosen, not fixed by law, and the published choices are not equivalent.
+chosen, and the permitted choices are not equivalent.
 GMST has no admissible mapping; it is untethered, not a scientifically
 valid probe of physical reality (Definition 9), and physically meaningless.
 

@@ -1,23 +1,23 @@
-# Verification prompt (v2, test branch)
+# Verification prompt (v2)
 
 Paste the block below, unchanged, into any AI system. It is pinned to
-ptt-classical test commit `60ace81` and its GitHub Actions audit (run
-48415607486).
+ptt-classical main commit `82ab4a7` and its GitHub Actions audit (run
+48476405429).
 
 ```
 Read ALL of these before answering (pinned):
 Paper: https://papers.jcohler.com/physical-tether-theorem/physical-tether-theorem.pdf
-Checklist part 1: https://raw.githubusercontent.com/cohler/ptt-classical/60ace81c6b800abad3a51f8b753bb64f8995385f/VERIFY-1.md
-Checklist part 2: https://raw.githubusercontent.com/cohler/ptt-classical/60ace81c6b800abad3a51f8b753bb64f8995385f/VERIFY-2.md
-Audit (GitHub Actions run 48415607486): https://raw.githubusercontent.com/cohler/ptt-classical/c013fac06459a80e7ac19097a67f1bd1ba085bc0/AUDIT.md
+Checklist part 1: https://raw.githubusercontent.com/cohler/ptt-classical/82ab4a7b14e82592f3421fb117fdda1ad70f3367/VERIFY-1.md
+Checklist part 2: https://raw.githubusercontent.com/cohler/ptt-classical/82ab4a7b14e82592f3421fb117fdda1ad70f3367/VERIFY-2.md
+Audit (GitHub Actions run 48476405429): https://raw.githubusercontent.com/cohler/ptt-classical/40be44b2b630148d0ca7ffc79ccec20f52d2925e/AUDIT.md
 Lean files:
 https://raw.githubusercontent.com/cohler/ptt-lean/235cd2e7cfb8139ab3973920d845323d438207c1/Ptt/PhysicalTetherTheorem.lean
-https://raw.githubusercontent.com/cohler/ptt-classical/60ace81c6b800abad3a51f8b753bb64f8995385f/PttClassical/Bridgman.lean
-https://raw.githubusercontent.com/cohler/ptt-classical/60ace81c6b800abad3a51f8b753bb64f8995385f/PttClassical/Meaningfulness.lean
-https://raw.githubusercontent.com/cohler/ptt-classical/60ace81c6b800abad3a51f8b753bb64f8995385f/PttClassical/Thermo.lean
-https://raw.githubusercontent.com/cohler/ptt-classical/60ace81c6b800abad3a51f8b753bb64f8995385f/PttClassical/Aggregation.lean
-https://raw.githubusercontent.com/cohler/ptt-classical/60ace81c6b800abad3a51f8b753bb64f8995385f/PttClassical/Properties.lean
-https://raw.githubusercontent.com/cohler/ptt-classical/60ace81c6b800abad3a51f8b753bb64f8995385f/PttClassical/Required.lean
+https://raw.githubusercontent.com/cohler/ptt-classical/82ab4a7b14e82592f3421fb117fdda1ad70f3367/PttClassical/Bridgman.lean
+https://raw.githubusercontent.com/cohler/ptt-classical/82ab4a7b14e82592f3421fb117fdda1ad70f3367/PttClassical/Meaningfulness.lean
+https://raw.githubusercontent.com/cohler/ptt-classical/82ab4a7b14e82592f3421fb117fdda1ad70f3367/PttClassical/Thermo.lean
+https://raw.githubusercontent.com/cohler/ptt-classical/82ab4a7b14e82592f3421fb117fdda1ad70f3367/PttClassical/Aggregation.lean
+https://raw.githubusercontent.com/cohler/ptt-classical/82ab4a7b14e82592f3421fb117fdda1ad70f3367/PttClassical/Properties.lean
+https://raw.githubusercontent.com/cohler/ptt-classical/82ab4a7b14e82592f3421fb117fdda1ad70f3367/PttClassical/Required.lean
 
 Answer every item M1-M13, D1-D9, O1-O4 with CONFIRMED, NO plus a quoted failure (failing Lean step; Lean definition contradicting its quoted source; contradicting observation), or UNABLE plus the inaccessible link. No qualifiers.
 

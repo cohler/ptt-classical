@@ -1,0 +1,4 @@
+Model: HuggingChat (huggingface.co/chat, Omni router, ML Intern mode off, signed in, free account)
+Prompt: PROMPT.md on test, pinned to 60ace81
+Date: 2026-12-09
+Result: NOT TESTABLE. On sending the prompt, HuggingChat showed "Upgrade Required: You've reached your message limit. Upgrade to Hugging Face PRO to continue using HuggingChat." No response was produced.

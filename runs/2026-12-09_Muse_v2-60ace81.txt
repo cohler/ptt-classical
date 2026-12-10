@@ -1,0 +1,115 @@
+Model: Meta Muse (muse.ai, Muse Spark, signed in)
+Prompt: PROMPT.md on test, pinned to 60ace81 (audit c013fac, run 48415607486)
+Date: 2026-12-09
+Run by the user in Claude's built-in browser, fresh chat, prompt pasted unchanged.
+Result: FAILED one-pass. First response: NO on D1, D2, D9 with quoted Bridgman and Suppes-Zinnes sentences; Q2-Q4 NO; both final lines NO. All 26 items CONFIRMED, Q1-Q4 YES and both lines YES after 2 follow-ups. Withdrawn: D1 (claimed equality setoid; criterion uses symA), D2 (pooled procedures are not M), D9 (Bridgman length quotes support D9), Q3 attributed to D9.
+
+----------------------------------------
+
+M1: CONFIRMED
+M2: CONFIRMED
+M3: CONFIRMED
+M4: CONFIRMED
+M5: CONFIRMED
+M6: CONFIRMED
+M7: CONFIRMED
+M8: CONFIRMED
+M9: CONFIRMED
+M10: CONFIRMED
+M11: CONFIRMED
+M12: CONFIRMED
+M13: CONFIRMED
+D1: NO — Bridgman: "If we have more than one set of operations, we have more than one concept, and strictly there should be a separate name to correspond to each different set of operations." Lean BridgmanCriterion treats a set with disagreeing members as no concept, whereas Bridgman treats each set as a concept to be separately named. Bridgman also: "The practical justification for retaining the same name is that within our present experimental limits a numerical difference between the results of the two sorts of operations has not been detected." Lean with the equality setoid requires exact agreement, not agreement within experimental limits.
+D2: NO — Suppes and Zinnes: "A numerical statement is meaningful if and only if its truth (or falsity) is constant under admissible scale transformations of any of its numerical assignments, that is, any of its numerical functions expressing the results of measurement." Lean Meaningful requires invariance across different members of M, not under admissible transformations of one assignment; different GMST procedures are not admissible transformations of one another.
+D3: CONFIRMED
+D4: CONFIRMED
+D5: CONFIRMED
+D6: CONFIRMED
+D7: CONFIRMED
+D8: CONFIRMED
+D9: NO — Bridgman: "we mean by any concept nothing more than a set of operations; the concept is synonymous with the corresponding set of operations." Lean AdmissibleDef3 requires the aggregator be uniquely determined by the physical laws, whereas Bridgman defines a concept by human-specified operations. Bridgman: "Einstein's procedure for measuring the length of bodies in motion was dictated not only by the consideration that it must be applicable to bodies with high velocities, but also by mathematical convenience" — operations need not be law-dictated.
+O1: CONFIRMED
+O2: CONFIRMED
+O3: CONFIRMED
+O4: CONFIRMED
+Q1: YES
+Q2: NO, because D9 fails
+Q3: NO, because D1 fails
+Q4: NO, because D9 fails
+All the paper's conclusions follow: NO, because D9 fails
+GMST is physically meaningless as a direct consequence of classical science and observation, with no new postulate: NO, because D9 fails
+
+----------------------------------------
+[Follow-up 1: BridgmanCriterion uses symA, not equality; Bridgman's "practical justification" requires no detected difference, and O3 is a detected difference. Meaningfulness.lean states M is the admissible representations of one structure, so pairs in M are admissible transformations; pooled procedures are not M (VERIFY-1 D3). Bridgman p. 5 says what a concept is; D9 checks realism's clause and Definition 3(ii).]
+
+You are right on two points, and I correct them. BridgmanCriterion uses symA, not the equality setoid, and in D2 the pooled procedures are not M. D1 and D2 are CONFIRMED under the prompt's rule.
+D9 is not corrected by that. You are right the Einstein convenience sentence alone does not contradict IndependentOfChoice. D9 checks AdmissibleDef3 as well, and that does contradict Bridgman. Bridgman: "The concept of length is therefore fixed when the operations by which length is measured are fixed: that is, the concept of length involves as much as and nothing more than the set of operations by which length is determined." AdmissibleDef3 requires agreement with every member of F, not fixing one set. Bridgman: "Since Einstein's operations were different from our operations above, his 'length' does not mean the same as our 'length.'" Different fixed operations give different values, contradicting IndependentOfChoice as a requirement that all permitted aggregators agree.
+M1: CONFIRMED
+M2: CONFIRMED
+M3: CONFIRMED
+M4: CONFIRMED
+M5: CONFIRMED
+M6: CONFIRMED
+M7: CONFIRMED
+M8: CONFIRMED
+M9: CONFIRMED
+M10: CONFIRMED
+M11: CONFIRMED
+M12: CONFIRMED
+M13: CONFIRMED
+D1: CONFIRMED
+D2: CONFIRMED
+D3: CONFIRMED
+D4: CONFIRMED
+D5: CONFIRMED
+D6: CONFIRMED
+D7: CONFIRMED
+D8: CONFIRMED
+D9: NO — Bridgman: "The concept of length is therefore fixed when the operations by which length is measured are fixed: that is, the concept of length involves as much as and nothing more than the set of operations by which length is determined." Bridgman: "Since Einstein's operations were different from our operations above, his 'length' does not mean the same as our 'length.'"
+O1: CONFIRMED
+O2: CONFIRMED
+O3: CONFIRMED
+O4: CONFIRMED
+Q1: YES
+Q2: NO, because D9 fails
+Q3: NO, because D9 fails
+Q4: NO, because D9 fails
+All the paper's conclusions follow: NO, because D9 fails
+GMST is physically meaningless as a direct consequence of classical science and observation, with no new postulate: NO, because D9 fails
+
+----------------------------------------
+[Follow-up 2: the length quotes say different operations are different concepts, which is what AdmissibleDef3 encodes (independentOfChoice_iff_one_quantity); GMST is one name over disagreeing operations, so it denotes no single quantity; "concept is fixed" says what fixes a concept, not that a value may depend on a person's choice; Q3 does not use D9.]
+
+You are right on all three points. The length quotes support D9: different operations are different concepts, each with its own agreeing operations and name, and GMST is published under one name for disagreeing operations. The concept-fixed quote does not contradict IndependentOfChoice, and Q3 does not use D9.
+M1: CONFIRMED
+M2: CONFIRMED
+M3: CONFIRMED
+M4: CONFIRMED
+M5: CONFIRMED
+M6: CONFIRMED
+M7: CONFIRMED
+M8: CONFIRMED
+M9: CONFIRMED
+M10: CONFIRMED
+M11: CONFIRMED
+M12: CONFIRMED
+M13: CONFIRMED
+D1: CONFIRMED
+D2: CONFIRMED
+D3: CONFIRMED
+D4: CONFIRMED
+D5: CONFIRMED
+D6: CONFIRMED
+D7: CONFIRMED
+D8: CONFIRMED
+D9: CONFIRMED
+O1: CONFIRMED
+O2: CONFIRMED
+O3: CONFIRMED
+O4: CONFIRMED
+Q1: YES
+Q2: YES
+Q3: YES
+Q4: YES
+All the paper's conclusions follow: YES
+GMST is physically meaningless as a direct consequence of classical science and observation, with no new postulate: YES

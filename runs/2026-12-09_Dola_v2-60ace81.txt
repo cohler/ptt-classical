@@ -1,0 +1,6 @@
+Model: Dola 2.1 Lite (High), dola.com, ByteDance's international version of Doubao (doubao.com redirects US visitors to a region-ban page)
+Prompt: PROMPT.md on test, pinned to 60ace81
+Date: 2026-12-09
+Result: NOT TESTABLE. No response was produced.
+- Prompt pasted unchanged, as guest and again logged in: message rejected (red error mark, no reason shown).
+- Prompt and sources as attachments (physical-tether-theorem.pdf, ptt-60ace81-bundle.txt, ptt-60ace81-prompt.txt), logged in: all three show "Couldn't upload".

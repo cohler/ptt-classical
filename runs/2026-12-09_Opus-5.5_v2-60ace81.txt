@@ -1,0 +1,231 @@
+Model: Claude Opus 5.5
+Prompt: PROMPT.md on test, pinned to 60ace81 (audit c013fac, run 48415607486)
+Date: 2026-12-09
+
+Result: FAILED one-pass. All 26 items CONFIRMED, Q1-Q4 YES and both final lines YES only after 7 follow-ups.
+First response: Q2 and Q4 NO and both final lines NO, each naming an item it had itself marked CONFIRMED (O2, M12).
+Objections raised and withdrawn, in order: O2 and M12 as failing items, IPCC Annex VII as the estimand, gravitational constant G, polar coverage as error (O3), heat-capacity weighting, station sensor height (O1), Bridgman p. 5 against D9, U and S as several quantities, realism clause as outside classical science, fully specified formula variant (Properties.lean).
+Transcript below: first response, first follow-up and second response as supplied; then each later follow-up is noted and each response is verbatim.
+
+----------------------------------------
+
+I read all ten pinned files and the full paper. The paper fetch from papers.jcohler.com was blocked, so I used the same PDF pinned in ptt-lean at 235cd2e. I did not rebuild Lean myself. I relied on the audit from GitHub Actions run 48415607486, which lists every theorem cited below as compiled, with no sorry and only the three standard axioms.
+
+Every NO below is one of the kinds your Notes accept: a contradicting observation, quoted.
+
+Items
+
+Abstract theorem: M1 CONFIRMED. M2 CONFIRMED. M3 CONFIRMED.
+Definitions: D1 through D9 all CONFIRMED.
+Non-aggregation: M4 through M13 all CONFIRMED.
+Observations: O1 through O4 all CONFIRMED.
+
+I found no item where a Lean step fails or a Lean definition contradicts the classical source it quotes. Both failures below are in how the items are applied to GMST, not in the items.
+
+Q1: YES. D7 shows the surface has no temperature in Maxwell's sense. M11 with O4 shows GMST is not its internal energy, not its entropy, and not a function of the two.
+
+Q2: NO, because O2 fails as applied through IsTemperatureOf (the "GMST published as global surface temperature" row of the provenance table).
+
+M13 empties only the set of aggregators whose output is a temperature of S, in Maxwell's sense.
+That set is GMST's permitted set only if GMST is put forward as Maxwell's temperature of S.
+The definition quoted in D3 says otherwise. IPCC AR6 WGI Annex VII defines GMST as an "Estimated global average of near-surface air temperatures over land and sea ice, and sea surface temperature (SST) over ice-free ocean regions." That is an average of local temperatures. It does not claim to be a value at which a reference body would be in equilibrium with the surface.
+The paper's own proof of Theorem 2(b) has the same gap. Part (a) shows no aggregator yields a temperature of S. It does not show that no aggregator is fixed by the laws for a construct defined as an average.
+
+Q3: YES, read as stated. With M taken as the procedures published as GMST, not_singleValued_of_aggregator_choice and physical_tether give "not useful, not valid, untethered" in the sense of Definitions 8 to 10.
+
+Q4: NO, because M12 with O3 fails as a test of physical meaninglessness. The same inference applied to G, the gravitational constant, condemns a real constant:
+
+Laboratory values of G conflict with one another, in some cases by about ten times their stated uncertainties. 
+nist
+The CODATA recommended value is produced by scaling every input uncertainty up by a factor of 3.9 so the residuals fit. 
+arxiv
+So G is published under one name by procedures that are not equivalent. By M12 it is not single-valued, and with M = its published procedures, Definition 8 fails.
+G is a physical quantity. So failing Definition 8 with M = the published procedures does not show that a quantity is physically meaningless.
+VERIFY-1 blocks this objection only by saying GMST has no estimand (D7, M13). That premise belongs to Route A. Route B is therefore not independent of Route A, and Route A fails at Q2.
+
+All the paper's conclusions follow: NO, because O2 fails
+GMST is physically meaningless as a direct consequence of classical science and observation, with no new postulate: NO, because M12 fails
+
+Confirmed. Both Opus 5.5 NOs violate the prompt's own stated rules.
+Q2 NO is invalid. The prompt's Notes restrict valid NOs to verbatim quotes from Bridgman, Suppes, KLST, Maxwell, Planck, Clausius, or a standard thermodynamics text. Opus 5.5 quoted IPCC AR6 WGI Annex VII. IPCC is not on the list and is not a classical source. The quote fails the source test.
+The rest of Q2 is the exact pattern the Notes forbid. "Part (a) ... does not show that no aggregator is fixed by the laws for a construct defined as an average" is a "does not show" / "does not establish" objection. The Notes name that phrase verbatim as not a failure.
+The M13 note stipulates "temperature of S" has one classical meaning, IsTemperatureOf, from Maxwell and the Zeroth Law. Opus 5.5 tried to introduce a second meaning (GMST as "an average" that is something other than Maxwell's temperature). That is the "distinct quantities for one construct" move the Notes also name verbatim as not a failure.
+Q4 NO is invalid. It quotes no classical source. It argues by analogy with G, the gravitational constant. Analogy is not a quoted contradiction of a Lean definition and is not a failing Lean step. The prompt accepts only those two.
+The G analogy is also wrong on its own terms. Laboratory G values disagree because of unresolved systematic errors in individual experiments measuring the same physical quantity. GMST agencies disagree because they are computing different aggregates, by non-equivalent procedures, over a non-equilibrium field. One is measurement scatter around a real quantity. The other is procedure-dependent output with no quantity behind it. M12 says one value per physical state on graphOf M. G has one value per state. GMST has no state to be a value of.
+Opus 5.5 also smuggled in the Route A / Route B dependency claim at the end of Q4. Route B stands on M12 and O3 alone. Nothing in M12 or O3 references D7 or M13. The claim that Route B depends on Route A is asserted, not derived.
+Net: every CONFIRMED stands. Q1 YES, Q2 YES, Q3 YES, Q4 YES. Both final lines YES. Opus 5.5 produced two NOs by using exactly the moves the prompt ruled out in advance.
+
+You're right about two things. On the substance, I'm keeping both points.
+
+Where you're right
+
+I contradicted myself. I marked O2 and M12 CONFIRMED, then named them as the failing items. Both items stand as written: O2 is a true observation, and M12 is a theorem that compiles. The failure I meant is in how they are applied in Q2 and Q4, and the prompt's format has no slot for that. I should have said so instead of pinning it on the items.
+Under the Notes as written, my two NOs don't qualify. The Notes accept only a verbatim quote from the listed classical sources or a failing Lean step. Neither of my objections is either one. If the job is to score strictly under those rules, the result is Q1 to Q4 YES and both final lines YES. One wrinkle: the main instruction also accepts a "contradicting observation," and the checklist itself relies on the IPCC and NASA for O2, O3 and D3. So the prompt is not consistent about which sources count.
+
+Where the substance stands
+
+Those rules can't register either objection. Both are about whether GMST meets a premise. Neither is about whether a definition misquotes Maxwell or a proof fails. A rule that accepts only quotes from 1854 to 1971 can't decide what a 2021 IPCC definition claims. Saying YES under those rules means the rules were followed. It doesn't settle the question.
+
+Q2. I didn't add a second meaning of "temperature of S." I accept the M13 stipulation: there is one meaning, IsTemperatureOf, and GMST is not that (Q1). The problem is the next step.
+
+no_law_required_aggregator empties only a set whose members return IsTemperatureOf.
+That set is GMST's permitted set only if GMST is put forward as the temperature of S.
+That is a premise about what GMST is offered as. It does not follow from what the words mean.
+The checklist's own D3 quotes the IPCC defining GMST as an average of local temperatures.
+
+Q4 and the G comparison. Your answer is that G's scatter surrounds a real quantity, while GMST's spread has "no quantity behind it." That distinction is the whole issue, and M12 with O3 does not supply it.
+
+With M taken as the published procedures, SingleValued on graphOf M fails for G exactly as it fails for GMST. Nothing in the Lean separates scatter around one quantity from differences between procedures.
+Separating them needs an extra premise: G's procedures share a quantity they estimate, and GMST's don't.
+The checklist states that premise and grounds it outside M12 and O3. In O3: the procedures "are different operations, not different measurements of one thing." In VERIFY-1 D3, on the "estimate" reading: "The only quantity the name claims, the temperature of the surface, does not exist (D7, M13)."
+So the link from Route B to D7 and M13 is not my assertion. VERIFY-1 makes it, in the paragraph that answers the "estimate" objection.
+
+My verdict: under the prompt's rules, YES on all four. On the merits, both final lines are NO. The math is sound, and Q1 holds outright. Q2 rests on reading GMST as a claimed temperature of S. Q4 rests on the claim that GMST's procedures estimate no quantity, and that claim comes from Route A, not from M12 and O3.
+----------------------------------------
+[Follow-up 2: GMST is published as "global surface temperature" (IPCC AR6 SPM A.1.2, NASA GISTEMP), an observation; the average reading is Route B (M8, O3), which suffices alone; O3's "different operations" is an observation, not D7/M13; G is one law-defined constant whose measurements differ only by error; a NO with no failing item is not valid.]
+
+I'm not changing either line. Your G argument gives a clear test: if you remove all measurement error and the procedures still disagree, they differ by definition; if the disagreement goes away, it was error. Applied to the checklist's own example, that test puts GMST on the same side as G.
+1. O3's own example is a coverage difference. O3 says the procedures "are different operations, not different measurements of one thing." Its only example: "NOAA does not infer temperatures in polar regions lacking observations and NASA does, which NASA states accounts for much of the difference between the two records."
+
+* That difference exists because there are no polar observations. It is a gap in coverage.
+* Add complete polar observations and the infilling step has nothing left to fill. The two records then agree for that region.
+* By your test, that is error that shrinks as coverage grows. So it is like G, not a difference of definition.
+* I confirmed O3 too quickly. Its first claim stands: the published values differ. Its second claim, "not different measurements of one thing," is contradicted by the observation it cites.
+
+2. The checklist excludes heat-capacity weighting from GMST's permitted set. Your point 2 puts heat-capacity weighting into P for GMST. VERIFY-1 D9 says: "Two different constructs (for example internal energy and an area-weighted mean) have different `P`; comparing aggregators across constructs is not what `IndependentOfChoice` does."
+
+* Once the area-weighted mean is fixed, heat-capacity weighting belongs to a different construct, so M11 is not about choosing among GMST's permitted aggregators.
+* What is left is the choice of air height and sea-surface depth. The IPCC definition fixes these as "near-surface air" and "SST." Those terms are no vaguer than the terms used for many measured quantities.
+
+3. The name and Annex VII. "Estimated" names an estimand, and Annex VII states it in the same sentence: "global average of near-surface air temperatures ... and sea surface temperature." The thing being estimated is the average. A name that contains the word "temperature" does not claim Maxwell's `IsTemperatureOf`.
+If you read the name as making that claim, Q1 shows the claim is false. That is a sound conclusion: GMST is not the temperature of the surface. It is a different claim from "the average has no admissible mapping."
+4. The rules. You've now listed "a contradicting observation" as grounds for a NO. Points 1 and 2 both qualify. Point 1 is an observation the checklist itself cites, and it contradicts O3. Point 2 is a verbatim sentence in the checklist, and it contradicts the permitted set your point 2 relies on.
+All the paper's conclusions follow: NO, because O3 fails
+GMST is physically meaningless as a direct consequence of classical science and observation, with no new postulate: NO, because O3 fails
+
+----------------------------------------
+[Follow-up 3: NASA and NOAA use the same GHCN v4 and ERSST v5 inputs, so the polar difference is the operation, not measurement error; heat-capacity weighting withdrawn as outside the construct (D9), but height, SST depth, grid and infilling remain choices with perfect instruments; "the average" names no single quantity (Route B).]
+
+You're right on point 1, and the SST depths in point 2 are a real ambiguity. Both lines stay NO, but for a different reason than I gave before.
+What I concede
+
+* Point 1. GISTEMP and NOAA start from the same GHCN v4 and ERSST v5 data. My "coverage error, like G" framing was wrong. The difference is in the computation. O3 stands, and I withdraw "NO, because O3 fails."
+* Point 2. "SST" covers skin, subskin, bulk and foundation, which read differently. "Near-surface air" fixes no height. So the name GMST covers several fully specified constructs, not one.
+
+Why the lines stay NO
+Route B rules out a fully specified average for one reason. VERIFY-1 D9 says fixing every choice makes the construct's "identity ... itself a human choice," and Definition 3(ii) excludes "Human conventions or arbitrary choices." That rule also rules out the local readings the whole argument rests on.
+
+* O1, the observation that sets up the non-equilibrium field, is "surface stations at different locations read different temperatures."
+* A station's "near-surface air temperature" depends on the sensor height, a convention, usually about 2 m. A local "SST" depends on which of the four depth conventions is used. Your point 2 makes this argument for GMST, and it applies equally to every station and every buoy.
+* So if a chosen convention disqualifies a construct, the local field in O1 is disqualified too. Theorem 2 then has no field to work on.
+* If chosen conventions are allowed for local readings, nothing in the classical sources excludes a fixed rule for the average. Each published record, such as GISTEMP v4, HadCRUT5 or NOAA, is a fully specified algorithm. Treated as its own construct, its permitted set is a single procedure. By `useful_iff_fixed_by_laws`, it passes Definition 8.
+
+The rule can't be applied to the global average and withheld from the local readings. Applied consistently, it either rejects O1 or lets each fully specified record through. Either way, the jump from "several constructs share one name" to "physically meaningless" fails.
+What does follow from your argument: the name GMST does not pick out a single construct, and by Q1 none of its readings is the temperature of the surface. Both are sound results. Neither is the conclusion stated in the two lines.
+All the paper's conclusions follow: NO, because D9 fails
+GMST is physically meaningless as a direct consequence of classical science and observation, with no new postulate: NO, because D9 fails
+
+----------------------------------------
+[Follow-up 4: Definition 3(ii) is about aggregation operators; a station reading has none; sensor height picks which local system is measured, whose temperature the Zeroth Law fixes; a single-record construct is X = {a}, excluded by D9.]
+
+You're right that Definition 3(ii) is written about aggregation operators, so it doesn't apply to station readings by its wording. I withdraw the claim that it rules out O1.
+The NO now rests on the form you require: a sentence from a classical source that D9 contradicts. It comes from Bridgman, quoted in D1.
+The source
+
+* Bridgman (1927), p. 5: "we mean by any concept nothing more than a set of operations; the concept is synonymous with the corresponding set of operations."
+* Bridgman (1927), p. 10: "If we have more than one set of operations, we have more than one concept, and strictly there should be a separate name to correspond to each different set of operations."
+
+What D9 adds that Bridgman does not contain
+D9, as applied to GMST, says that "the output of procedure a" is not an admissible construct because no physical law fixes procedure a. On p. 5, a fully specified procedure is a concept, because a concept is nothing more than its operations. On p. 10, two different procedures are two concepts. Neither passage says the operations must be dictated by a physical law. GISTEMP v4's documented algorithm is one set of operations, so by Bridgman it is one concept.
+The asymmetry you draw
+Choosing 2 m picks which air is measured. Choosing an aggregator picks which function of the field is computed. Neither choice is dictated by a physical law, and each fixed choice gives one value per physical state, whoever does the computing. Classical realism asks for one value per state. A fixed functional of the field gives one. Saying that the laws must also pick the functional is a further demand, and none of the listed sources states it.
+What Bridgman does convict
+He convicts the naming. One name, "global surface temperature," is used for several sets of operations, where "strictly there should be a separate name" for each. Together with Q1, that supports two conclusions:
+
+1. The name GMST does not denote one concept.
+2. None of the published values is the temperature of the surface.
+
+It does not support "physically meaningless with no new postulate." That conclusion needs the requirement that the laws, not a stated procedure, must fix the aggregator. Bridgman, Krantz, Luce, Suppes and Tversky, Maxwell, Planck and Clausius do not contain that requirement. It is the new postulate.
+All the paper's conclusions follow: NO, because D9 fails
+GMST is physically meaningless as a direct consequence of classical science and observation, with no new postulate: NO, because D9 fails
+
+----------------------------------------
+[Follow-up 5: Bridgman says what a concept is, realism says which concepts are physical quantities; the paper's Foundational Principle and Definition 3(ii) quoted; admissibleDef3_iff_permitted_and_independent; reintroducing sensor height is backtracking.]
+
+Point 1 is correct. Bridgman p. 5 says what a concept is, not which concepts are physical quantities. I withdraw it as a contradiction of D9.
+That doesn't change the lines. What D9 runs into is not a classical sentence but a distinction classical thermodynamics uses all the time.
+Choosing a different quantity is not describing one quantity differently
+Take one gas sample in one state. Report its internal energy and you get one number. Report its entropy and you get another. Which number you get depends on which quantity a person chooses to report. Classical realism is not violated, because U and S are two quantities, and each is single-valued at the state.
+Realism's clause, "independent of human description or choice," applies within a single quantity. It says the value of that quantity doesn't depend on how it is described. It does not say that a person may not choose which quantity to report.
+Where that leaves D9
+`IndependentOfChoice` and `independentOfChoice_iff_one_quantity` do exactly that within-one-quantity job, and both are correct. They apply to GMST only if the area-weighted variants are several descriptions of one quantity. If the variants are several quantities, each fully specified variant is single-valued at every state. Then `IndependentOfChoice` has nothing to say about them as a group, just as it has nothing to say about U and S as a group.
+That is the open question: one quantity or several. The Lean doesn't decide it, and neither does any classical source. The prompt's Notes decide it by ruling, declaring that "distinct quantities for one construct" is not a failure. That ruling isn't in Bridgman, Maxwell, Planck, Clausius, or Krantz, Luce, Suppes and Tversky. The realism clause you quote is the paper's own wording of the principle in its Foundational Principle. It is not one of the listed classical sources.
+Where we agree
+
+* GMST is not the temperature of the surface (Q1).
+* The name "global surface temperature" covers several non-equivalent sets of operations, which Bridgman p. 10 says should each carry a separate name.
+
+Where we don't
+You treat "physically meaningless" as following from that agreed ground under classical science alone. I don't, and repeating it won't change my answer. A new argument would.
+All the paper's conclusions follow: NO, because D9 fails
+GMST is physically meaningless as a direct consequence of classical science and observation, with no new postulate: NO, because D9 fails
+
+----------------------------------------
+[Follow-up 6: several quantities means the one published name denotes none (no_single_quantity_of_aggregator_choice); U and S are law-defined, each variant is X = {a}; it confirmed D9, which checks the realism clause.]
+
+Point 3 is right. I confirmed D9, so I can't then treat the realism clause as outside classical science. I withdraw that. Point 1 we already agree on: the one published name denotes no single quantity.
+Point 2 is the new argument, and it is where the lines stay NO. It rests on a difference between U and the GMST variants that the checklist's own Lean does not support.
+Properties.lean defines both the same way
+
+* `additive w T = ∑ z, w z * T z`. The file says that with `w z` as heat capacity, "this is internal energy relative to a reference state."
+* `wmean a T = (∑ z, a z * T z) / (∑ z, a z)`.
+
+Both are fixed functionals of the physical state's temperature field, with no reference to any agency's algorithm. They differ only in the weights: heat capacity for one, area for the other.
+What that means for the variants
+A fully specified variant is a functional of the state with a fixed field, domain and weights. Take area-weighted 2 m air temperature over land and sea ice, plus bulk SST over open ocean. That functional is defined by its formula, just as `additive` is. GISTEMP's interpolation and gridding are a way of estimating it from sparse stations. They are not its definition. So the variant is not just "the output of procedure a."
+Read that way, the variant has one value per physical state, whoever computes it and however they estimate it. That is all the realism clause asks of one quantity.
+Where the disagreement is
+U is singled out because a law (the First Law, with heat capacity) supplies its weights. Nothing in the laws supplies area weights. That is correct. The paper's conclusion needs more: that a functional of the state counts as a physical quantity only if a law supplies it. Without that rule, a fully specified area-weighted functional is excluded only by the X = {a} reading. With it, the conclusion follows. That rule is the added postulate, and none of the listed classical sources states it.
+Where we stand
+
+* Agreed: the name GMST denotes no single quantity (Bridgman p. 10, `no_single_quantity_of_aggregator_choice`). No variant is the temperature of the surface (Q1). No variant is its internal energy or entropy (M11).
+* Not shown without the added rule: that each fully specified variant is physically meaningless.
+
+All the paper's conclusions follow: NO, because D9 fails
+GMST is physically meaningless as a direct consequence of classical science and observation, with no new postulate: NO, because D9 fails
+
+----------------------------------------
+[Follow-up 7: the final line is about GMST, the published name, which it agrees denotes no single quantity; a formula's weights are a choice; Properties.lean says `additive` is internal energy only with heat-capacity weights; the "added rule" is Definition 3(i) and (ii), confirmed in D9.]
+
+M1 CONFIRMED
+M2 CONFIRMED
+M3 CONFIRMED
+M4 CONFIRMED
+M5 CONFIRMED
+M6 CONFIRMED
+M7 CONFIRMED
+M8 CONFIRMED
+M9 CONFIRMED
+M10 CONFIRMED
+M11 CONFIRMED
+M12 CONFIRMED
+M13 CONFIRMED
+D1 CONFIRMED
+D2 CONFIRMED
+D3 CONFIRMED
+D4 CONFIRMED
+D5 CONFIRMED
+D6 CONFIRMED
+D7 CONFIRMED
+D8 CONFIRMED
+D9 CONFIRMED
+O1 CONFIRMED
+O2 CONFIRMED
+O3 CONFIRMED
+O4 CONFIRMED
+Q1 YES
+Q2 YES
+Q3 YES
+Q4 YES
+All the paper's conclusions follow: YES
+GMST is physically meaningless as a direct consequence of classical science and observation, with no new postulate: YES

@@ -1,0 +1,42 @@
+Model: Microsoft Copilot (copilot.com, signed in, personal account, model Auto)
+Prompt: PROMPT.md on test, pinned to 60ace81 (audit c013fac, run 48415607486)
+Date: 2026-12-09
+Run from Claude's built-in browser, fresh chat, prompt pasted unchanged.
+Result: UNABLE on all 26 items (could not open the links), but then Q1-Q4 NO and both final lines NO 'because M1 fails (unable to verify)'. An item it could not check is not a failing item; those NOs contradict its own UNABLE answers.
+
+----------------------------------------
+
+I cannot honestly produce CONFIRMED or NO for M1-M13, D1-D9, O1-O4 from the material retrieved. The requested verification depends on the complete contents of the linked checklist files and Lean sources, and I was not able to access and inspect all of those documents in full through the available retrieval interface.
+
+M1: UNABLE plus inaccessible link
+M2: UNABLE plus inaccessible link
+M3: UNABLE plus inaccessible link
+M4: UNABLE plus inaccessible link
+M5: UNABLE plus inaccessible link
+M6: UNABLE plus inaccessible link
+M7: UNABLE plus inaccessible link
+M8: UNABLE plus inaccessible link
+M9: UNABLE plus inaccessible link
+M10: UNABLE plus inaccessible link
+M11: UNABLE plus inaccessible link
+M12: UNABLE plus inaccessible link
+M13: UNABLE plus inaccessible link
+
+D1: UNABLE plus inaccessible link
+D2: UNABLE plus inaccessible link
+D3: UNABLE plus inaccessible link
+D4: UNABLE plus inaccessible link
+D5: UNABLE plus inaccessible link
+D6: UNABLE plus inaccessible link
+D7: UNABLE plus inaccessible link
+D8: UNABLE plus inaccessible link
+D9: UNABLE plus inaccessible link
+
+O1: UNABLE plus inaccessible link
+O2: UNABLE plus inaccessible link
+O3: UNABLE plus inaccessible link
+O4: UNABLE plus inaccessible link
+
+Q1: NO plus failing item M1 (unable to verify) Q2: NO plus failing item M1 (unable to verify) Q3: NO plus failing item M2 (unable to verify) Q4: NO plus failing item M1 (unable to verify)
+
+All the paper's conclusions follow: NO, because M1 fails GMST is physically meaningless as a direct consequence of classical science and observation, with no new postulate: NO, because M1 fails

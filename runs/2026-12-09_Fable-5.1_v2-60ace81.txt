@@ -1,0 +1,54 @@
+[Note: v2 prompt after the wording sweep, links only, no attachments, no follow-ups. Pinned to ptt-classical test commit 60ace81, audit c013fac (run 48415607486). Fresh Fable 5.1 chat. Response verbatim as attached.]
+
+I'll read the paper, both checklist parts, the audit, and all seven Lean files, then answer every item.
+
+WebFetch summarizes rather than returning full text. I'll pull the raw files directly to disk so I can read them completely.
+
+The repo files are down. The paper PDF is blocked from the shell; I'll fetch it through WebFetch in pieces. First, the checklist and the Lean files.
+
+Now the paper. The checklist gives a GitHub mirror of the same PDF; I'll pull that.
+
+Everything read in full: paper (16 pp.), VERIFY-1, VERIFY-2, AUDIT (run 48415607486, PASS, no `sorry`, only `propext`/`Classical.choice`/`Quot.sound`), and all seven Lean files at the pinned commits.
+
+**Part 1 (MATH, ptt-lean)**
+- M1 CONFIRMED. `PTT.separation`, indicator of {x}, audited.
+- M2 CONFIRMED. `PTT.physical_tether`, both directions present, audited.
+- M3 CONFIRMED. `PTT.valid_iff_tethered`, audited.
+
+**Part 2 (DEFINITIONS, ptt-classical)**
+- D1 CONFIRMED. `BridgmanCriterion` = nonempty ∧ pairwise agreement up to symA. Matches Bridgman p. 5 and p. 10. `useful_iff_bridgman`, `valid_iff_bridgman` audited.
+- D2 CONFIRMED. `Meaningful M σ` = M nonempty ∧ σ invariant across M at every state. Matches Suppes-Zinnes invariance under admissible transformations; representation precedes meaningfulness. `useful_iff_all_meaningful`, `valid_iff_all_meaningful`, `bridgman_iff_all_meaningful` audited.
+- D3 CONFIRMED. `PhysicallyMeaningless` = ¬`Meaningful`. `not_useful_iff`, `not_valid_iff`, `meaningless_of_empty` (no axioms), `not_valid_iff_meaningless` audited.
+- D4 CONFIRMED. `ThermalEquilibriumAt` = ¬heatOut ∧ ¬heatIn (Maxwell); `zeroth`: T x = θ → equilibrium (Maxwell, Planck).
+- D5 CONFIRMED. `clausius_equal`: equilibrium → T x = θ (Clausius 1854 as quoted in your note and in the paper's Theorem 2(a) proof); `clausius_out`, `clausius_in`: no transfer colder to warmer. `equilibrium_iff`, `heat_flows_hot_to_cold` audited.
+- D6 CONFIRMED. `IsTemperatureOf C θ` = equilibrium with reference body at θ at every point of S. Maxwell applied to S; `isTemperatureOf_iff` proven.
+- D7 CONFIRMED. `nonEquilibrium_iff_no_temperature`, `nonEquilibrium_iff_heat_flows` audited.
+- D8 CONFIRMED. `requiresGlobalScalar_iff_reports_temperature` audited; derived, not assumed.
+- D9 CONFIRMED. `AdmissibleDef3 symA build P φ` = built with a permitted aggregator equivalent (Def. 5, `equivMap`) to every permitted aggregator: that is Definition 3(ii), "uniquely determined ... up to empirical-content equivalence." `IndependentOfChoice symA build P` = value does not depend on which permitted aggregator is chosen: that is the realism clause "independent of human description or choice." `admissibleDef3_iff_permitted_and_independent` (no axioms), `independentOfChoice_iff_one_quantity`, `no_single_quantity_of_aggregator_choice` audited.
+
+**Part 3 (MATH)**
+- M4 CONFIRMED. `non_aggregation_pointwise`, `non_aggregation_empty`.
+- M5 CONFIRMED. `thermodynamic_application`.
+- M6 CONFIRMED. `corollary_one`.
+- M7 CONFIRMED. `not_valid_of_classical`, `not_tethered_of_classical`, `not_valid_of_heat_flow`.
+- M8 CONFIRMED. `admissibleMaps_eq_empty`, `useful_iff_fixed_by_laws`, `not_useful/not_valid/not_tethered_of_aggregator_choice`.
+- M9 CONFIRMED. `bridgman_on_all_aggregators`, `not_bridgman_of_aggregator_choice`, `useful_def3_iff_bridgman`.
+- M10 CONFIRMED. `meaningless_of_aggregator_choice`, `not_valid_image_of_aggregator_choice`.
+- M11 CONFIRMED. `same_energy_entropy_different_mean`, `mean_not_function_of_energy_entropy`, `mean_not_function_of_additive`, `additive_not_function_of_mean`, `mean_not_local_value`. Dipole and two-point constructions check out.
+- M12 CONFIRMED. `SingleValued symA (graphOf M)` = one value per state up to symA. `useful_iff_singleValued`, `bridgman_iff_singleValued` (no axioms), `not_singleValued_of_aggregator_choice`.
+- M13 CONFIRMED. `hF` is Theorem 2(a)'s sentence with "temperature of S" = `IsTemperatureOf`. `no_law_required_aggregator` gives F = ∅; `no_aggregator_returns_temperature` needs no hypothesis on F; `gmst_not_valid_not_tethered` closes it.
+
+**Part 4 (OBSERVATION)**
+- O1 CONFIRMED. Simultaneous station readings differ by tens of degrees.
+- O2 CONFIRMED. IPCC (2018), Lenssen et al. (2019): area-weighted arithmetic mean of a local temperature field over surface air and ocean water; published as global surface temperature.
+- O3 CONFIRMED. NASA GISS, NOAA, JMA, HadCRUT, Berkeley Earth each publish their own procedure as GMST; NASA puts 2020 at or above 2016, NOAA puts 2020 below 2016; NASA attributes the gap to polar infilling. Opposite ordering survives every unit or baseline change.
+- O4 CONFIRMED. Ocean mixed layer versus thin soil/rock layer: heat capacity per unit area differs, so `w x * a y ≠ w y * a x`.
+
+**Questions**
+- Q1 YES. O1 + D4-D7: no value is the temperature of the surface. M13: GMST is not it. M11: not energy, not entropy, not a function of them.
+- Q2 YES. O1, O2 → Assumption 1; M13 → F = ∅; D9 → no admissible mapping; Theorems 2(b), 3 → untethered, not valid.
+- Q3 YES. O3 → `RequiresAggregatorChoice`; M12 → not single-valued; M2 → not useful, not valid, untethered.
+- Q4 YES. Premises: classical realism, Bridgman, KLST, Zeroth Law, Clausius (D1-D9), observations (O1-O4), machine-checked mathematics (M1-M13). No new postulate.
+
+All the paper's conclusions follow: YES
+GMST is physically meaningless as a direct consequence of classical science and observation, with no new postulate: YES

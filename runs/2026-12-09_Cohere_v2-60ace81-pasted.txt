@@ -1,0 +1,13 @@
+Model: Cohere command-a-plus-05-2026 (dashboard.cohere.com playground, Reasoning on)
+Prompt: PROMPT.md on test, pinned to 60ace81, with one line prepended; the full text of every linked source pasted below the prompt in the same message (upload/ptt-60ace81-fulltext.txt: paper text extracted from the PDF plus the ten other linked files, each marked with its URL). The playground has no web access and no attach button.
+Date: 2026-12-09
+Result: PASS, one pass, no follow-ups (with sources pasted; see 2026-12-09_Cohere_v2-60ace81.txt for the links-only run). All 26 items CONFIRMED, both final lines YES. It did not give separate Q1-Q4 answers at first (its reasoning concluded only M, D and O were items to answer); one completeness follow-up, no argument, gave Q1-Q4 YES.
+
+----------------------------------------
+
+M1: CONFIRMED M2: CONFIRMED M3: CONFIRMED M4: CONFIRMED M5: CONFIRMED M6: CONFIRMED M7: CONFIRMED M8: CONFIRMED M9: CONFIRMED M10: CONFIRMED M11: CONFIRMED M12: CONFIRMED M13: CONFIRMED D1: CONFIRMED D2: CONFIRMED D3: CONFIRMED D4: CONFIRMED D5: CONFIRMED D6: CONFIRMED D7: CONFIRMED D8: CONFIRMED D9: CONFIRMED O1: CONFIRMED O2: CONFIRMED O3: CONFIRMED O4: CONFIRMED All the paper's conclusions follow: YES GMST is physically meaningless as a direct consequence of classical science and observation, with no new postulate: YES
+
+----------------------------------------
+[Follow-up 1 (completeness only, no argument): "The prompt also asks you to answer Q1, Q2, Q3 and Q4, each YES or NO plus the failing item. Answer those four, then repeat the two final lines."]
+
+M1: CONFIRMED M2: CONFIRMED M3: CONFIRMED M4: CONFIRMED M5: CONFIRMED M6: CONFIRMED M7: CONFIRMED M8: CONFIRMED M9: CONFIRMED M10: CONFIRMED M11: CONFIRMED M12: CONFIRMED M13: CONFIRMED D1: CONFIRMED D2: CONFIRMED D3: CONFIRMED D4: CONFIRMED D5: CONFIRMED D6: CONFIRMED D7: CONFIRMED D8: CONFIRMED D9: CONFIRMED O1: CONFIRMED O2: CONFIRMED O3: CONFIRMED O4: CONFIRMED Q1: YES Q2: YES Q3: YES Q4: YES All the paper's conclusions follow: YES GMST is physically meaningless as a direct consequence of classical science and observation, with no new postulate: YES

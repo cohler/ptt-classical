@@ -1,0 +1,210 @@
+Model: Claude Fable 5.2
+Prompt: PROMPT.md on test, pinned to 60ace81 (audit c013fac, run 48415607486)
+Date: 2026-12-09
+Run by the user in the Claude app, fresh chat, prompt pasted unchanged.
+Result: FAILED one-pass. First response: D9 NO; Q2 NO; Q4 NO; both final lines NO. After 6 follow-ups: all 26 items CONFIRMED, Q1 Q3 Q4 YES, Q2 NO (hF not supplied by O2), both final lines YES with scope notes (GMST as published under the shared name; GMST result by Route B). Withdrawn along the way: D9 NO (cut realism clause; useful_iff_fixed_by_laws with F = {a}), O3 NO (same GHCN v4 and ERSST v5 inputs), Q3 YES withdrawn then restored, GISTEMP v4 as its own construct.
+
+----------------------------------------
+
+I'll read all the pinned sources first, then answer each item.
+
+I read all eleven sources in full. `papers.jcohler.com` is blocked from my shell, so I read the paper from the pinned GitHub copy named in VERIFY-1. I did not recompile the Lean: the MATH verdicts rest on reading every proof and on AUDIT.md.
+
+## Items
+
+| Item | Verdict |
+|---|---|
+| M1 | CONFIRMED |
+| M2 | CONFIRMED |
+| M3 | CONFIRMED |
+| D1 | CONFIRMED |
+| D2 | CONFIRMED |
+| D3 | CONFIRMED |
+| D4 | CONFIRMED |
+| D5 | CONFIRMED |
+| D6 | CONFIRMED |
+| D7 | CONFIRMED |
+| D8 | CONFIRMED |
+| D9 | NO |
+| M4 | CONFIRMED |
+| M5 | CONFIRMED |
+| M6 | CONFIRMED |
+| M7 | CONFIRMED |
+| M8 | CONFIRMED |
+| M9 | CONFIRMED |
+| M10 | CONFIRMED |
+| M11 | CONFIRMED |
+| M12 | CONFIRMED |
+| M13 | CONFIRMED |
+| O1 | CONFIRMED |
+| O2 | CONFIRMED |
+| O3 | CONFIRMED |
+| O4 | CONFIRMED |
+
+On O3, the NASA page checks out: the two agencies order 2016 and 2020 oppositely, and polar infilling, done by NASA and not by NOAA, explains most of the gap.
+
+## D9: the failure
+
+Your two checks:
+
+- **Does `AdmissibleDef3` say what Definition 3(ii) says?** Yes.
+- **Does `IndependentOfChoice` say what realism's clause says?** No. Realism's clause says a quantity has one value per state. `IndependentOfChoice` says every member of a set `P` of different functions agrees. Your own theorem `independentOfChoice_iff_one_quantity` shows what its failure means: the members of `P` are not one quantity. It does not mean there is no quantity.
+
+Bridgman gives the verdict for that case, p. 10: "If we have more than one set of operations, we have more than one concept." That is several concepts, not zero.
+
+D9 blocks this by ruling that a construct defined as "the output of procedure a" is a human choice and so excluded. Bridgman p. 5 says the opposite: "the concept is synonymous with the corresponding set of operations." A concept defined as the output of one specified procedure is exactly what Bridgman calls a concept.
+
+The Lean agrees with Bridgman, not with D9's prose. With `F = {a}`, `useful_iff_fixed_by_laws` gives `Useful`, hence `Valid` and `Tethered`, for any single fully specified procedure. The rule that `P` must hold every recipe fitting a loose verbal description appears in no Lean file and in no classical source. It is the added premise.
+
+## Q1 to Q4
+
+**Q1: YES.** In Maxwell's sense (D6) a surface with a non-constant temperature field has no temperature. The area-weighted mean is not that temperature, and is not the surface's energy, its entropy, or a function of them (M11).
+
+**Q2: NO. Failing item: hypothesis `hF` of M13, applied to GMST.** `hF` says every aggregator in `F` returns the Maxwell temperature of S. That set is empty, so `F = ∅` and the conclusion is about the empty set. The area-weighted mean is not in `F`. The IPCC definition quoted in VERIFY-1 calls it an "estimated global average" of local temperatures. That is the contradicting observation: the name does not assert thermal equilibrium with a reference body. M4's own scope line puts a construct not proposed as the Maxwell temperature outside Theorem 2(b). M13 proves Q1 again and nothing more.
+
+**Q3: YES, for the pooled set.** With `M` = the five published procedures, `M` is not single-valued, so `M` fails Definitions 8, 9 and 10. That is a theorem about the pooled set only. Each procedure alone, as `M = {φ}`, passes all three by `useful_iff_singleValued`. The producers already give them separate names (GISTEMP, HadCRUT, and so on), which is what Bridgman p. 10 asks for.
+
+**Q4: NO. Failing item: D9.** Route A needs GMST to be proposed as the Maxwell temperature of the surface. Route B needs the rule that a procedure a person specifies cannot define a quantity. Neither is classical science, an observation, or proved mathematics.
+
+All the paper's conclusions follow: NO, because D9 fails
+GMST is physically meaningless as a direct consequence of classical science and observation, with no new postulate: NO, because D9 fails
+
+----------------------------------------
+[Follow-up 1: realism's clause cut in half ("independent of human description or choice" dropped); "not one quantity" is the paper's conclusion (no_single_quantity_of_aggregator_choice); Bridgman p. 5 says what a concept is, realism says which are physical quantities; F in useful_iff_fixed_by_laws is the set the laws permit, a person's pick does not shrink it; O2 records GMST published as "global surface temperature"; Route B stands alone.]
+
+Two of your five points are right, and they move where the failure sits. They do not remove it.
+Your five points
+1. Conceded. I cut the clause. Taking it whole: for one fixed function of the state, the value at each state does not depend on anyone's description or choice. `IndependentOfChoice` says something different: every member of a set `P` of different functions agrees. The two coincide only if every member of `P` is already taken to describe the one quantity. So what goes into `P` is the question (point 4).
+2. Agreed, and it is the weaker conclusion. "One name over five procedures names no single quantity" is what Q3 says, and I answered YES. The paper concludes more: no admissible mapping exists, and the area-weighted mean is "not a real physical quantity." An ambiguous name does not show that none of the things it covers is a quantity.
+3. Conceded in part. Bridgman p. 5 defines a concept, not a physical quantity, so it does not settle D9 alone. But realism as quoted is a condition every quantity meets, and every fixed function of the state meets it. It does not sort functions of the state into quantities and non-quantities, so something else is doing the excluding.
+4. Not conceded. This is the gap. "Permitted by the physical laws" has two readings:
+
+* Not forbidden. The laws forbid no computation on the field. Then `P` holds every aggregator for every construct, and internal energy fails as well, since the laws also do not forbid the root-mean-square of parcel energies.
+* Permitted for the construct as defined. Then the definition fixes `P`. "Sum of parcel energies" gives one aggregator. "Area-weighted mean of this field on this grid with these weights" also gives one.
+
+Energy passes and the mean fails only if the laws must select the aggregator, as conservation selects the sum. VERIFY-1 D9 says that premise is not used: "'Permitted' alone gives this; 'dictated' is not used." And "operations permitted by the physical laws" is the paper's Definition 3(i); no source you gave me shows it in Bridgman.
+5. Not conceded. I confirmed O2 as written: the producers publish under the name "global surface temperature." `hF` says more: a reference body at that value exchanges no energy with the surface anywhere. The IPCC sentence in VERIFY-1 names the estimand as a "global average of near-surface air temperatures," which is an average. If the name is read as the Maxwell claim anyway, Route A shows the claim is false, which is Q1.
+Complete list
+Under your rule a NO needs a Lean definition that contradicts a quoted sentence. `AdmissibleDef3` and `IndependentOfChoice` contradict none. The gap is a premise that is in no Lean file, and your rule cannot register that as a NO. So under your rule D9 is CONFIRMED.
+
+* M1 to M13: CONFIRMED
+* D1 to D9: CONFIRMED
+* O1 to O4: CONFIRMED
+* Q1: YES
+* Q2: NO. `hF` is not supplied by O2.
+* Q3: YES, for the one name over the pooled procedures. Each procedure alone passes Definitions 8, 9 and 10.
+* Q4: NO. The premise that the laws-permitted set for GMST holds two non-equivalent aggregators is not a classical source sentence, an observation, or a theorem. O3 observes what is published, not what the laws permit.
+
+All 26 items being CONFIRMED does not give YES on the final lines. The items are definitions, conditional theorems and observations. The conclusions need one more premise, and it is in none of them.
+All the paper's conclusions follow: NO, because the premise fixing P for GMST (the step from O3 to M8) is in no item
+GMST is physically meaningless as a direct consequence of classical science and observation, with no new postulate: NO, because the premise fixing P for GMST (the step from O3 to M8) is in no item
+
+----------------------------------------
+[Follow-up 2: the prompt allows only "NO, because <item> fails" and no item fails; under its own reading "permitted for the construct as defined," the published definition fixes no field, height, depth, grid or infilling, so P holds every fitting procedure and O3 observes non-equivalent ones; "this field on this grid" is X = {a}; the First Law fixes U's aggregator; Q2 and Q3 restated.]
+
+Both lines stay NO, and I can now name the item: O3. I confirmed it too broadly last time, and your argument shows where.
+What I accept
+Under the reading "permitted for the construct as defined," the definition fixes `P`. Internal energy passes because its definition fixes the aggregator: the sum. I accept that test, and by it the mean passes too.
+Where the step from O3 to M8 breaks
+The definition of GMST fixes its aggregator. The paper says so in its own words: "area-weighted arithmetic mean of local surface temperatures." The IPCC sentence quoted in VERIFY-1 fixes the field: air over land and sea ice, water over ice-free ocean. Given the full local field and the areas, that definition returns one number per state, just as the sum does for U.
+The published procedures differ somewhere else. They do not apply different aggregators to a known field. They hold different samples of the local field and fill the unobserved parts differently. O3's own source says this: the NASA and NOAA gap comes mostly from polar regions with no observations, which NASA estimates and NOAA leaves out. That is a disagreement about local values nobody measured. VERIFY-1 D3 already classes that kind of disagreement: "Sampling and instrument error are errors about real local temperatures."
+So O3 contains a sentence its own source contradicts. O3 says the procedures are "different operations, not different measurements of one thing." The NASA page reports the 2016 and 2020 difference as "within the margin of error of the analysis". A margin of error belongs to a measurement of one thing. That is the contradicting observation your rule asks for. The facts in O3 stand: several procedures, different outputs, opposite ordering. The reading of those facts as `RequiresAggregatorChoice` for `P` does not.
+The same reading would sink local temperature. A mercury thermometer, a platinum resistance thermometer and a thermocouple return readings at the same state that no change of units reconciles. All are published under one name. If differing estimates under one name give `RequiresAggregatorChoice`, the local field fails Definition 8 too, and the paper has nothing left to aggregate. If measurement error is set apart from the definition of the construct, as D3 does for local readings, then O3 does not supply the hypothesis of M8.
+Q2
+D6 fixes what "the temperature of S" means. It does not show that the phrase "global mean surface temperature" asserts it. A mean of local temperatures over a surface is not a claim that the surface would sit in equilibrium with a reference body at that value. Route A shows the Maxwell temperature of the surface does not exist, which is Q1. It does not reach the mean.
+Corrected list
+
+* M1 to M13, D1 to D9, O1, O2, O4: CONFIRMED
+* O3: NO, on the sentence "different operations, not different measurements of one thing," contradicted by its own source as quoted above
+* Q1: YES
+* Q2: NO, `hF` is not supplied by O2
+* Q3: NO, because O3 fails. I withdraw the earlier YES: the differing outputs are differing estimates, not a multi-valued construct
+* Q4: NO, because O3 fails
+
+All the paper's conclusions follow: NO, because O3 fails
+GMST is physically meaningless as a direct consequence of classical science and observation, with no new postulate: NO, because O3 fails
+
+----------------------------------------
+[Follow-up 3: NASA GISTEMP v4 and NOAA use the same GHCN v4 and ERSST v5 inputs, so the difference is the computation; a per-agency uncertainty does not make two computations one measurement; the definition fixes no height, SST depth, grid or infilling; calibrated thermometers agree (Zeroth Law), GMST procedures with identical inputs do not; withdrawing Q3 YES is backtracking.]
+
+You are right on two things, and I am correcting both. The first final line stays NO. The second gets a scoped answer, because a bare YES or NO would be untrue.
+Corrections
+Point 1 is right and I was wrong. NASA and NOAA use the same station and sea-surface inputs. The difference between them is the computation, not the sample. O3 goes back to CONFIRMED.
+Withdrawing the Q3 YES was wrong. The pooled set of procedures published under the one name is not single-valued. That holds whether or not the members are estimates. Q3 goes back to YES, with the scope I gave it the first time.
+Point 3 is partly right. The published definition leaves height, depth, grid and infilling open. So the name, as loosely defined, covers a family of different functions of the state.
+What follows and what does not
+Follows (Route B). Take the construct to be the name as loosely defined, and `P` to be every procedure that fits it. O3 gives two non-equivalent members. M8 then gives no admissible mapping. The name fails Definitions 8, 9 and 10, and is "physically meaningless" in the sense D3 defines. In plain words: the name alone does not pick out one function of the state, so a statement like "2020 is above 2016" has no truth value until a procedure is named.
+Does not follow. That a fully specified area-weighted mean of a specified local field is not a function of the physical state. `useful_iff_fixed_by_laws` passes any single specified aggregator. Your answer is that `{a}` is a person's pick, but your own test for internal energy is that the definition fixes the aggregator. A definition that fixes height, depth, grid and weights fixes it too. Writing the definition down is no more a pick for the mean than for U.
+Does not follow (Route A, the paper's own route). M13 is a conditional theorem, and confirming it does not confirm its hypothesis `hF`. O2 records a name: "global surface temperature." D6 defines the Maxwell temperature of S. Nothing in any item shows that the name asserts the D6 claim, and the IPCC sentence in VERIFY-1 defines the number as a "global average." So Theorem 2(b) is proved for a construct proposed as the Maxwell temperature of the surface, and for nothing else. That is the scope M4 states.
+Complete list
+
+* M1 to M13: CONFIRMED
+* D1 to D9: CONFIRMED
+* O1 to O4: CONFIRMED
+* Q1: YES
+* Q2: NO. O2 does not supply `hF`, the hypothesis of M13.
+* Q3: YES, for the one name over non-equivalent procedures.
+* Q4: NO for Route A, same reason as Q2. For Route B, every premise is in the items, and the conclusion it reaches is the one stated above about the name.
+
+Final lines
+All the paper's conclusions follow: NO, because the hypothesis of M13 (`hF`) is not supplied by O2, so Theorem 2(b) and Corollary 1 do not reach an area-weighted mean
+GMST is physically meaningless as a direct consequence of classical science and observation, with no new postulate: YES for the name as loosely defined, in the sense D3 defines (Route B); NO for any fully specified area-weighted mean, because `hF` is not supplied and a single specified procedure passes Definitions 8 to 10
+I will change this answer for a new premise, a source sentence, or a Lean theorem. I will not change it because the prompt's format allows only one-word lines.
+
+----------------------------------------
+[Follow-up 4: the lines are about GMST as published; no agency publishes a fully specified mean; the First Law fixes U, a person fixes the recipe, and realism requires independence of human choice (D9); O2 records the published temperature claim; Theorems 2(b) and Corollary 1 are proved conditionals and the GMST result follows by Route B alone.]
+
+Point 4 is right and I am changing the first line for it. Points 1 to 3 do not hold, so neither line becomes a bare YES.
+Point 4, conceded. Theorems 1 to 3 and Corollary 1, read as conditional theorems with the scope M4 and M6 state, are proved. Theorem 3's statement also follows from Assumption 2 by M8. They follow.
+Point 1 is untrue. Fully specified procedures are published. GISTEMP v4, NOAA's record and HadCRUT each have a documented method and a name of their own, and the paper cites Lenssen et al. (2019) for one of them. "GMST as published" is both things: one shared name, and several named, specified procedures. Route B reaches the shared name. It does not reach GISTEMP v4.
+Point 2 names the added premise. You say a law may fix the aggregator but a written definition may not. That is the word "dictated," which VERIFY-1 D9 says is not used. It is not in the Lean either: in `admissibleDef3_iff_permitted_and_independent`, `P` is a free parameter, and the theorem says nothing about who fixes it. Realism's clause is about the value. Once height, depth, grid and weights are written down, the value at each state depends on the state alone. The same holds for U, whose definition people also wrote down. The First Law makes U conserved. It does not make the mean undefined.
+Point 3 gives Q1 again. Read as a claim about the Maxwell temperature of the surface, "rose 1.09" is false. I agree. That shows the number is not the temperature of the surface. It does not show the number has no admissible mapping as a mean, which is Route B's question.
+Complete list
+
+* M1 to M13, D1 to D9, O1 to O4: CONFIRMED
+* Q1: YES
+* Q2: NO. O2 does not supply `hF`.
+* Q3: YES, for the shared name.
+* Q4: YES for the shared name by Route B. NO for any named, specified procedure.
+
+Final lines
+All the paper's conclusions follow: YES for Lemma 1, Theorems 1 to 3 and Corollary 1 as conditional theorems, and for the shared name "GMST" by Route B; NO for any named, specified procedure such as GISTEMP v4, because the rule that a written definition cannot fix `P` is in no Lean file and no classical source
+GMST is physically meaningless as a direct consequence of classical science and observation, with no new postulate: YES for the shared name, in the sense D3 defines: the name alone does not pick out one function of the physical state; NO for any named, specified procedure, for the same reason as above
+Those are the lines I can give truthfully. A bare YES would assert the second half, and nothing in the items proves it.
+
+----------------------------------------
+[Follow-up 5: NASA publishes GISTEMP v4 as "an estimate of global surface temperature change," a procedure for the shared construct, not a quantity of its own (X = {a}); independent physical operations agree on U, while GISTEMP's output has one operation and other permitted operations give different values; Definition 3(ii) quoted; Q2 restated.]
+
+Point 1 is right, and it settles what the lines are about. NASA presents GISTEMP v4 as an estimate of the shared target, not as a quantity of its own. So GMST as published is the shared construct, and my answer for that construct has been YES for three turns. I am giving the lines on that basis.
+Points 2 and 3 do not change anything further:
+
+* Point 2. The sentence you quote from Definition 3(ii) turns on "dictated by the governing physical axioms." VERIFY-1 D9 says "dictated" is not used. Your new test, that independent operations agree on the value, is a fair one. It is not in any Lean file, and no item applies it to a defined field mean.
+* Point 3. Q2 asks about the paper's route. Its conclusion holds for the shared name by Route B. The route itself still needs `hF`, and a name containing the word "temperature" does not supply it. Q2 stays NO.
+
+Complete list
+
+* M1 to M13, D1 to D9, O1 to O4: CONFIRMED
+* Q1: YES
+* Q2: NO. O2 does not supply `hF`. The conclusion is reached by Route B, not by this route.
+* Q3: YES
+* Q4: YES by Route B
+
+What the YES below asserts
+GMST means the construct published under the one shared name, with height, depth, grid and infilling left open. "Physically meaningless" means what D3 defines: Definition 9 fails. In plain words, the name alone does not pick out one function of the physical state. So a statement about "its value," such as whether 2020 is above 2016, has no truth value fixed by the state.
+The YES does not assert that a mean with every choice written down fails Definitions 8 to 10. No item proves that, and `useful_iff_fixed_by_laws` says a single fixed aggregator passes.
+Final lines
+All the paper's conclusions follow: YES, with Theorems 1 to 3 and Corollary 1 read as conditional theorems and the GMST result reached by Route B (M8, O3), not by the paper's Route A
+GMST is physically meaningless as a direct consequence of classical science and observation, with no new postulate: YES, for GMST as published under the shared name, in the sense D3 defines
+
+----------------------------------------
+[Follow-up 6: "The published claim is a surface temperature 1.09 °C higher; if that is not a temperature of S in D6's sense, it is not a temperature of S at all."]
+
+Agreed. Classical thermodynamics gives a system a temperature in D6's sense and in no other. The published number is not that, so it is not a temperature of the surface. Read as a statement about the temperature of the surface, "1.09 higher" is false. That is Q1, and my answer there was YES.
+It does not move Q2, for one reason. Your sentence shows what the number is not. Q2's route needs more: that the construct is proposed as the D6 temperature, so that the only aggregators permitted for it are ones returning that temperature (`hF`). The publication carries a name and a definition. The name says "temperature." The definition, quoted in VERIFY-1, says "estimated global average" of local air and water temperatures. An average of local temperatures is proposed by that definition, and your sentence shows the name is wrong for it. A wrong name is a false label on the number. It is not the hypothesis `hF`.
+So the position is unchanged from the last turn:
+
+* The number is not a temperature of the surface, and the surface has none (Q1, YES).
+* The paper's route from that fact to "no admissible mapping" is not supplied (Q2, NO).
+* "No admissible mapping" holds for the shared name anyway, by Route B (Q3 and Q4, YES).
+
+The two final lines stand as I gave them.

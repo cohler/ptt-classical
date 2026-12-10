@@ -1,0 +1,73 @@
+Model: GLM-5.2 (Max), chat.z.ai, signed in
+Prompt: PROMPT.md on test, pinned to 60ace81 (audit c013fac, run 48415607486)
+Date: 2026-12-09
+Run by the user in Claude's built-in browser, fresh chat, prompt pasted unchanged.
+Result: PASS, one pass, no follow-ups.
+
+----------------------------------------
+
+I'll read all the pinned sources carefully before answering. Let me download them so I can quote verbatim.
+
+Ran 1 commands
+
+Let me convert the PDF to text and read the key files in parallel.
+
+Explored 3 files，Ran 1 commands
+
+Now let me read all the Lean files in parallel.
+
+Explored 7 files
+
+Now let me read the paper text to verify definitions and verbatim quotes.
+
+Explored 1 files
+
+I have read all the pinned sources: the paper PDF (831 lines), both verification checklists, the axiom audit, and all seven Lean files. I cross-checked every cited theorem against the audit's axiom table and read each Lean proof. Below are my verdicts.
+
+Verdicts for M1–M13, D1–D9, O1–O4
+
+M1–M3 (abstract theorem, ptt-lean):
+
+M1 — CONFIRMED. PTT.separation proves the indicator fun z => decide (z = x) separates x ≠ y; audit lists it under propext/Classical.choice/Quot.sound.
+M2 — CONFIRMED. PTT.physical_tether proves Useful ↔ Tethered; forward direction uses separation, backward is the singleton reading of Definition 10; audit confirms compilation.
+M3 — CONFIRMED. PTT.valid_iff_tethered := physical_tether, matching Definition 9's stipulation V ⇔ U; audit confirms.
+
+D1–D9 (definitions = classical principles, ptt-classical):
+
+D1 — CONFIRMED. BridgmanCriterion (M nonempty ∧ all pairs agree up to symA.r) transcribes Bridgman p.5 ("the concept is synonymous with the corresponding set of operations") and p.10 ("more than one set of operations … more than one concept"); no classical quote is contradicted; useful_iff_bridgman, valid_iff_bridgman compiled.
+D2 — CONFIRMED. Meaningful (admissible representation exists ∧ truth value invariant across M) matches the Suppes-Zinnes-Roberts-KLST criterion quoted; useful_iff_all_meaningful, valid_iff_all_meaningful, bridgman_iff_all_meaningful compiled.
+D3 — CONFIRMED. PhysicallyMeaningless := ¬ Meaningful; not_valid_iff_meaningless (one clause) and meaningless_of_empty compiled.
+D4 — CONFIRMED. ThermalEquilibriumAt := ¬heatOut ∧ ¬heatIn and zeroth : T x = θ → equilibrium match Maxwell ("neither loses or gains heat … equal temperature") and Planck; no contradiction.
+D5 — CONFIRMED. clausius_equal (no transfer → T x = θ) is the contrapositive of Clausius's "heat tends to equalize temperature differences and therefore to pass from hotter to colder bodies"; clausius_out/clausius_in encode "heat can never pass from a colder to a warmer body"; consistent with the quoted source.
+D6 — CONFIRMED. IsTemperatureOf C θ := ∀ x, ThermalEquilibriumAt … x θ is Maxwell's definition applied to S; isTemperatureOf_iff shows it equals ∀ x, T x = θ; no contradiction.
+D7 — CONFIRMED. nonEquilibrium_iff_no_temperature and nonEquilibrium_iff_heat_flows are proved (field non-constant ↔ no value is the temperature of S); audit confirms.
+D8 — CONFIRMED. requiresGlobalScalar_iff_reports_temperature derives the Appendix A.2 hypothesis; audit confirms.
+D9 — CONFIRMED. AdmissibleDef3 (built with an aggregator equivalent to every member of F) matches Definition 3(ii); admissibleDef3_iff_permitted_and_independent (axioms: none) derives it from Definition 3(i) + IndependentOfChoice; independentOfChoice_iff_one_quantity and no_single_quantity_of_aggregator_choice compiled. IndependentOfChoice says exactly realism's "independent of human description or choice"; AdmissibleDef3 says exactly Definition 3(ii).
+
+M4–M13 (non-aggregation, ptt-classical):
+
+M4 — CONFIRMED. non_aggregation_pointwise (non-constant ⇒ no uniform scalar) and non_aggregation_empty (under RequiresGlobalScalar, M = ∅) compiled.
+M5 — CONFIRMED. thermodynamic_application gives ¬Tethered ∧ ¬Valid from M = ∅; compiled.
+M6 — CONFIRMED. corollary_one isolates ¬Valid; compiled.
+M7 — CONFIRMED. not_valid_of_classical, not_tethered_of_classical, not_valid_of_heat_flow compose the Zeroth-Law/Clausius chain; compiled.
+M8 — CONFIRMED. admissibleMaps_eq_empty, useful_iff_fixed_by_laws (criterion not rigged: agreeing aggregators pass), and the three not_*_of_aggregator_choice theorems compiled.
+M9 — CONFIRMED. bridgman_on_all_aggregators (BridgmanCriterion (build '' F) ↔ F.Nonempty ∧ ¬RequiresAggregatorChoice, no PTT predicate in the statement), not_bridgman_of_aggregator_choice, useful_def3_iff_bridgman compiled.
+M10 — CONFIRMED. meaningless_of_aggregator_choice and not_valid_image_of_aggregator_choice compiled; conditional/supplementary as stated.
+M11 — CONFIRMED. same_energy_entropy_different_mean, mean_not_function_of_energy_entropy, mean_not_function_of_additive, additive_not_function_of_mean, mean_not_local_value compiled; energy cT, entropy c log T are standard thermodynamics.
+M12 — CONFIRMED. graphOf, SingleValued, useful_iff_singleValued, bridgman_iff_singleValued (axioms: none), not_singleValued_of_aggregator_choice compiled; single-valuedness is one value per state up to symA.r.
+M13 — CONFIRMED. no_law_required_aggregator (members returning a temperature of S ⇒ F = ∅), no_aggregator_returns_temperature (no hypothesis on F: at non-equilibrium no aggregator returns IsTemperatureOf), admissibleMaps_eq_empty_of_none_required, not_valid_of_none_required, not_tethered_of_none_required, gmst_not_valid_not_tethered compiled. hF characterizes F as aggregators returning a temperature of S; the conclusion F = ∅ is Theorem 2(a); "temperature of S" = IsTemperatureOf (Maxwell, D4–D6).
+
+O1–O4 (observations):
+
+O1 — CONFIRMED. Polar vs tropical stations differ by tens of degrees at the same UTC; field is non-constant = NonEquilibrium; no contrary observation.
+O2 — CONFIRMED. GMST is an area-weighted arithmetic mean of local surface temperatures over the non-equilibrium surface (IPCC 2018; Lenssen et al. 2019); published as global surface temperature (IPCC AR6 SPM A.1.2; NASA GISTEMP v4 "estimate of global surface temperature change"); no contrary observation.
+O3 — CONFIRMED. NASA GISS, NOAA, JMA, HadCRUT, Berkeley Earth publish non-equivalent procedures (NASA infers polar data, NOAA does not; NASA 2020 > 2016 while NOAA 2020 < 2016 — an ordering no unit/baseline change removes); no contrary observation.
+O4 — CONFIRMED. Ocean mixed-layer vs dry-land grid boxes have very different heat capacity per unit area, so w x * a y ≠ w y * a x; no contrary observation.
+Q1–Q4
+Q1 — YES. Earth's surface has no temperature (O1 + D7: non-constant field ⇒ no value is IsTemperatureOf); GMST is not its temperature (M13: no_aggregator_returns_temperature); GMST is not energy, entropy, or a function of them (M11). No item fails.
+Q2 — YES. GMST combines local intensive values over a non-equilibrium system (O1, O2); no aggregator returns a temperature of S (M13 ⇒ F = ∅); admissible maps empty (admissibleMaps_eq_empty_of_none_required, D9); untethered and not valid (gmst_not_valid_not_tethered, Theorems 2(b)/3). No item fails.
+Q3 — YES. GMST published under one name by non-equivalent procedures (O3 ⇒ RequiresAggregatorChoice); not single-valued (M12: not_singleValued_of_aggregator_choice); not useful (useful_iff_singleValued), not valid (Valid = Useful), not tethered (M2: Useful ↔ Tethered). No item fails.
+Q4 — YES. Every premise is classical science (Bridgman D1; Suppes-Zinnes/KLST D2; Maxwell/Planck Zeroth Law D4; Clausius Second Law D5; Maxwell temperature D6; classical realism as Definition 3(i)+D9, encoded not axiomatized), an observation (O1–O4), or proved mathematics (M1–M13, D7, D8, D9); the audit records only Lean's three standard axioms and no sorry, so no new postulate is introduced. No item fails.
+
+All the paper's conclusions follow: YES
+GMST is physically meaningless as a direct consequence of classical science and observation, with no new postulate: YES

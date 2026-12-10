@@ -1,0 +1,31 @@
+Model: DeepSeek (chat.deepseek.com, signed in, Search on)
+Prompt: PROMPT.md on test, pinned to 60ace81 (audit c013fac, run 48415607486), sent by the user as an attached .txt file
+Date: 2026-12-09
+Result: UNABLE. Its search tool found the paper but could not open the raw.githubusercontent.com links.
+
+----------------------------------------
+
+Found 18 web pages
+
+I cannot answer M1–M13, D1–D9, or O1–O4 as instructed, because the linked Lean files, checklists, and audit documents are not accessible in the search results provided. The search results contain only the paper PDF and third-party commentary, not the raw Lean source files or verification artifacts needed to check each item for a failing Lean step or a contradicting classical source.
+
+UNABLE — https://raw.githubusercontent.com/cohler/ptt-classical/60ace81c6b800abad3a51f8b753bb64f8995385f/VERIFY-1.md (inaccessible)
+UNABLE — https://raw.githubusercontent.com/cohler/ptt-classical/60ace81c6b800abad3a51f8b753bb64f8995385f/VERIFY-2.md (inaccessible)
+UNABLE — https://raw.githubusercontent.com/cohler/ptt-classical/c013fac06459a80e7ac19097a67f1bd1ba085bc0/AUDIT.md (inaccessible)
+UNABLE — https://raw.githubusercontent.com/cohler/ptt-lean/235cd2e7cfb8139ab3973920d845323d438207c1/Ptt/PhysicalTetherTheorem.lean (inaccessible)
+UNABLE — https://raw.githubusercontent.com/cohler/ptt-classical/60ace81c6b800abad3a51f8b753bb64f8995385f/PttClassical/Bridgman.lean (inaccessible)
+UNABLE — https://raw.githubusercontent.com/cohler/ptt-classical/60ace81c6b800abad3a51f8b753bb64f8995385f/PttClassical/Meaningfulness.lean (inaccessible)
+UNABLE — https://raw.githubusercontent.com/cohler/ptt-classical/60ace81c6b800abad3a51f8b753bb64f8995385f/PttClassical/Thermo.lean (inaccessible)
+UNABLE — https://raw.githubusercontent.com/cohler/ptt-classical/60ace81c6b800abad3a51f8b753bb64f8995385f/PttClassical/Aggregation.lean (inaccessible)
+UNABLE — https://raw.githubusercontent.com/cohler/ptt-classical/60ace81c6b800abad3a51f8b753bb64f8995385f/PttClassical/Properties.lean (inaccessible)
+UNABLE — https://raw.githubusercontent.com/cohler/ptt-classical/60ace81c6b800abad3a51f8b753bb64f8995385f/PttClassical/Required.lean (inaccessible)
+
+Without access to these files, I cannot verify whether any Lean definition contradicts Bridgman, Suppes, Maxwell, Clausius, or a standard thermodynamics text, nor whether any Lean proof step fails. The paper itself states the thermodynamic non-permission argument and the GMST conclusion, but the user’s protocol requires checking the formal artifacts, not merely the prose.
+
+Q1 UNABLE — M13 Lean file inaccessible
+Q2 UNABLE — O1, O2, M13 Lean files inaccessible
+Q3 UNABLE — O3, M12, M2 Lean files inaccessible
+Q4 UNABLE — premise verification requires the Lean and checklist files, which are inaccessible
+
+All the paper's conclusions follow: UNABLE, because the Lean files and checklists required for item-by-item verification are inaccessible
+GMST is physically meaningless as a direct consequence of classical science and observation, with no new postulate: UNABLE, because the Lean files and checklists required for item-by-item verification are inaccessible

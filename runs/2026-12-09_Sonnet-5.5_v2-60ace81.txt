@@ -1,0 +1,63 @@
+Model: Claude Sonnet 5.5
+Prompt: PROMPT.md on test, pinned to 60ace81 (audit c013fac, run 48415607486)
+Date: 2026-12-09
+Run by the user in the Claude app, fresh chat, prompt pasted unchanged.
+Result: PASS, one pass, no follow-ups. All 26 items CONFIRMED, Q1-Q4 YES, both lines YES. Appended commentary (not a NO): a 'fixed-recipe loophole' note calling the reading of P a premise about what 'permitted' means; Definition 3(i) defines P as the operations the physical laws permit (Bridgman), which D9 checks.
+
+----------------------------------------
+
+I'm fetching all the pinned sources first, then I'll go through the items.
+WebFetch returned summaries only. I'll try pulling the raw files directly.
+Eleven of the twelve pinned files downloaded. The paper PDF host is blocked from the shell. I'll read the downloaded files in full first.
+Everything except the paper PDF is read in full. I'll check the actual CI run log and try the paper once more.
+The paper's key statements came through. I'll check the two observations that carry empirical claims (O3 and the O2 wording) against their cited sources.
+I read the checklists, the audit and all seven Lean files in full, and found no valid NO. I did not compile any Lean myself, and the paper PDF came through only as extracted statements.
+M (Lean)
+M1 CONFIRMED
+M2 CONFIRMED
+M3 CONFIRMED
+M4 CONFIRMED
+M5 CONFIRMED
+M6 CONFIRMED
+M7 CONFIRMED
+M8 CONFIRMED
+M9 CONFIRMED
+M10 CONFIRMED
+M11 CONFIRMED
+M12 CONFIRMED
+M13 CONFIRMED
+D (definitions)
+D1 CONFIRMED
+D2 CONFIRMED
+D3 CONFIRMED
+D4 CONFIRMED
+D5 CONFIRMED
+D6 CONFIRMED
+D7 CONFIRMED
+D8 CONFIRMED
+D9 CONFIRMED
+O (observations)
+O1 CONFIRMED
+O2 CONFIRMED
+O3 CONFIRMED
+O4 CONFIRMED
+For O2 and O3 I opened the cited pages. The GISTEMP page says "The GISS Surface Temperature Analysis version 4 (GISTEMP v4) is an estimate of global surface temperature change." The NASA page says 2020 edged out 2016 in NASA's record, and that NOAA ranks 2020 below 2016. It also says NOAA does not infer polar temperatures, which "accounts for much of the difference between NASA and NOAA records."
+Q1 YES
+Q2 YES
+Q3 YES
+Q4 YES
+All the paper's conclusions follow: YES
+GMST is physically meaningless as a direct consequence of classical science and observation, with no new postulate: YES
+What I did not verify
+
+* Compilation: I could not open the Actions run page, and the GitHub API returned 403. Compile status rests on `AUDIT.md` (PASS, no `sorry`). I read each proof by hand and matched every theorem name in M1-M13 and D3-D8 to the audit table.
+* Paper: `papers.jcohler.com` is blocked in the shell. WebFetch returned only an extraction.
+   * Seen: Definitions 3, 8, 9 and 10, Assumptions 1 and 2, Theorems 2 and 3, and Remark 4. These match the Lean.
+   * Not seen: the M13 sentence "the second law supplies no aggregation operator that maps…". Theorem 2(a) as extracted reads "No scalar T* can serve as a temperature of S in the operational sense of classical thermodynamics." That is exactly what `nonEquilibrium_iff_no_temperature` proves.
+* Classical quotations: I took the Bridgman, Maxwell, Planck and Clausius quotes from the checklist and the Lean docstrings. I did not check them against the books.
+
+Where a reviewer will push, and what holds
+
+* NASA's "margin of error": NASA calls the 2020 vs 2016 gap within the margin of error. The reversal of ordering across NASA and NOAA still happened, so O3 stands.
+* Fixed-recipe loophole: A construct defined as one fixed procedure (a singleton `{a}`) passes `AdmissibleDef3` in Lean. Route B closes it with the paper's Definition 3(ii) second sentence plus the reading that `P` is every recipe fitting the description. That is a premise about what "permitted" means, not a Lean step. It is not a quoted classical sentence contradicted, so it is not a NO under your rule.
+* D3 vs. M12: D3 says the pooled published procedures are not used as `M`, while your M12 note takes `M` as the procedures published as GMST. Both are internally consistent, but they are different routes.

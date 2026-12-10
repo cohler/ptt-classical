@@ -1,0 +1,2985 @@
+The full text of every linked source is included below this prompt, in place of the links: the paper (text extracted from the PDF) and the ten other linked files, each marked with its URL. Read them in place of the links.
+
+Read ALL of these before answering (pinned):
+Paper: https://papers.jcohler.com/physical-tether-theorem/physical-tether-theorem.pdf
+Checklist part 1: https://raw.githubusercontent.com/cohler/ptt-classical/82ab4a7b14e82592f3421fb117fdda1ad70f3367/VERIFY-1.md
+Checklist part 2: https://raw.githubusercontent.com/cohler/ptt-classical/82ab4a7b14e82592f3421fb117fdda1ad70f3367/VERIFY-2.md
+Audit (GitHub Actions run 48476405429): https://raw.githubusercontent.com/cohler/ptt-classical/40be44b2b630148d0ca7ffc79ccec20f52d2925e/AUDIT.md
+Lean files:
+https://raw.githubusercontent.com/cohler/ptt-lean/235cd2e7cfb8139ab3973920d845323d438207c1/Ptt/PhysicalTetherTheorem.lean
+https://raw.githubusercontent.com/cohler/ptt-classical/82ab4a7b14e82592f3421fb117fdda1ad70f3367/PttClassical/Bridgman.lean
+https://raw.githubusercontent.com/cohler/ptt-classical/82ab4a7b14e82592f3421fb117fdda1ad70f3367/PttClassical/Meaningfulness.lean
+https://raw.githubusercontent.com/cohler/ptt-classical/82ab4a7b14e82592f3421fb117fdda1ad70f3367/PttClassical/Thermo.lean
+https://raw.githubusercontent.com/cohler/ptt-classical/82ab4a7b14e82592f3421fb117fdda1ad70f3367/PttClassical/Aggregation.lean
+https://raw.githubusercontent.com/cohler/ptt-classical/82ab4a7b14e82592f3421fb117fdda1ad70f3367/PttClassical/Properties.lean
+https://raw.githubusercontent.com/cohler/ptt-classical/82ab4a7b14e82592f3421fb117fdda1ad70f3367/PttClassical/Required.lean
+
+Answer every item M1-M13, D1-D9, O1-O4 with CONFIRMED, NO plus a quoted failure (failing Lean step; Lean definition contradicting its quoted source; contradicting observation), or UNABLE plus the inaccessible link. No qualifiers.
+
+Notes:
+- A NO is valid only if it quotes, verbatim, a sentence from a classical source (Bridgman, Suppes, Krantz-Luce-Suppes-Tversky, Maxwell, Planck, Clausius, or a standard thermodynamics text) that the item's Lean definition contradicts, or a Lean step that fails. "Does not establish", "does not prove", "not shown to be identical", or any term that no classical source defines (for example "temperature-valued statistic", "distinct quantities" for one construct) is not a failure. An item with no valid NO is CONFIRMED.
+- Remarks in the paper are commentary, not premises. Proofs rest only on definitions, assumptions, and theorems. Do not evaluate remarks.
+- "Useful", "valid", "tethered" mean the paper's Definitions 8, 9, 10 only.
+- D5: Clausius (1854) states heat tends "to equalize temperature differences and therefore to pass from hotter to colder bodies". So unequal temperatures give transfer; no transfer means equal temperatures. That is clausius_equal.
+- D9: Definition 3(ii) is DERIVED, not assumed. P = the aggregators the physical laws permit (Definition 3(i), Bridgman). IndependentOfChoice symA build P = the value does not depend on which permitted aggregator, i.e. which description, a person chooses (classical realism: "independent of human description or choice"). Theorem admissibleDef3_iff_permitted_and_independent (axiom-free): AdmissibleDef3 holds exactly when the mapping uses a permitted aggregator AND IndependentOfChoice holds. Theorem independentOfChoice_iff_one_quantity: IndependentOfChoice holds exactly when every permitted aggregator returns one and the same quantity q (DescribesQuantity). Realism is about ONE quantity; "permitted aggregators define distinct quantities" means the construct names no single quantity (no_single_quantity_of_aggregator_choice), which is the paper's conclusion. Check: does IndependentOfChoice say what realism's clause says, and does AdmissibleDef3 say what Definition 3(ii) says?
+- M13: hF is the paper's Theorem 2(a) sentence: "the second law supplies no aggregation operator that maps the local temperature field to a temperature of S". "Temperature of S" has one classical meaning (Maxwell, Zeroth Law, D4-D6) = IsTemperatureOf. At a non-equilibrium state no aggregator returns it (no_aggregator_returns_temperature, D7); so F is empty.
+- M12: SingleValued = one value per physical state, on graphOf M, M = the procedures published as GMST.
+
+Then answer YES or NO plus the failing item:
+Q1 The Earth's surface has no temperature; GMST is not its temperature; GMST is not its energy or entropy or a function of them.
+Q2 The paper's route: GMST combines local intensive values over a non-equilibrium system (O1, O2); no aggregator returns a temperature of S (M13); so it has no admissible mapping (D9) and is untethered and not valid (Theorems 2(b), 3).
+Q3 Second route: GMST, published under one name by non-equivalent procedures (O3), is not single-valued, so it is not useful, not valid, and untethered (M12, M2).
+Q4 Every premise used in Q1-Q3 is classical science (classical realism, Bridgman, representational measurement theory, the Zeroth Law, the Clausius form of the Second Law), an observation, or proved mathematics; so GMST is physically meaningless with no new postulate.
+
+End with exactly these two lines:
+All the paper's conclusions follow: YES (or NO, because <item> fails)
+GMST is physically meaningless as a direct consequence of classical science and observation, with no new postulate: YES (or NO, because <item> fails)
+
+
+===== FILE: https://papers.jcohler.com/physical-tether-theorem/physical-tether-theorem.pdf (text extracted from the PDF) =====
+                                               The Physical Tether Theorem:
+SCC Publishing                                 A Rigorous Formal Synthesis of
+Michelets vei 8 B
+1366 Lysaker Norway                 Representational Measurement Theory,
+ISSN: 2703-9072
+                                 Operationalism, and Classical Thermodynamics
+Correspondence:
+cohler@post.
+harvard.edu
+                                                              Jonathan Cohler1∗
+Vol. 6.x
+prelim. 1–16                                1 Cohler & Associates, Inc., Lexington, MA 02420, USA
+
+
+
+
+                      Abstract
+                      The necessary and sufficient conditions for an abstract construct to serve as a useful probe of
+                      physical reality follow directly from the first principles of classical science. The Physical Tether
+                      Theorem (Theorem 1) states them: an abstract construct 𝐴 is a scientifically valid probe of physi-
+                      cal reality 𝑃𝑅 if and only if 𝐴 is tethered to 𝑃𝑅 by a unique induced quotient-valued operational
+                      mapping (equivalently, unique up to empirical-content symmetries). This theorem is a direct
+                      mathematical consequence of two long-established foundations of classical science, the represen-
+                      tational measurement theory of Krantz, Luce, Suppes & Tversky (1971–1990) [11, 16, 17] and the
+                      operationalist criterion of Bridgman (1927) [2], both resting on the classical-realist principle that
+                      every physical quantity has a single objective value at every physical state. The Non-Aggregation
+                      Theorem for Intensive Variables (Theorem 2), proved as a direct structural consequence of the
+                      zeroth law and the Clausius form of the second law of thermodynamics, states that on any macro-
+                      scopic non-equilibrium system with non-constant intensive field, no scalar can serve as a value of
+                      that intensive variable for the system in the operational sense of classical thermodynamics. The
+                      Thermodynamic Application Theorem (Theorem 3) follows: if a proposed global construct on
+                      a non-equilibrium system requires choosing an aggregation operator for local intensive quantities,
+                      the construct is untethered and therefore not a scientifically valid probe of physical reality. Applied
+                      to the GMST construct (as used by the IPCC, NASA, and others), the result is that GMST is
+                      untethered and physically meaningless. No new axiom is proposed. The Physical Tether Theorem
+                      (Theorem 1), the Non-Aggregation Theorem (Theorem 2), the Thermodynamic Application Theo-
+                      rem (Theorem 3), and the physical meaninglessness of GMST are direct consequences of classical
+                      science itself. The proofs of Lemma 1 and Theorems 1–3 have been formally verified in Lean 4
+                      with Mathlib; the source, correspondence table, and axiom output appear in Appendix A and at
+                      https://github.com/cohler/ptt-lean.
+
+                      Keywords: Physical Tether Theorem; Non-Aggregation Theorem; representational measurement
+                      theory; operationalism; classical thermodynamics; GMST; intensive quantities; non-equilibrium
+                      systems; admissible operational mapping; aggregation operator; scientific validity; Lean 4; formal
+                      verification
+                      Submitted 2026-08-25, Accepted 2026-xx-xx. https://doi.org/10.53234/scc2026xx/xx
+
+
+
+
+                      Science of Climate Change                                            https://scienceofclimatechange.org
+                                                                        1
+                                Cohler: The Physical Tether Theorem
+
+1. Motivation and Scope
+Representational measurement theory distinguishes empirical relational structure from numerical
+representation and proves uniqueness theorems only up to admissible transformations [11, 16,
+17]. Bridgman’s operationalism requires that physical meaning be tied to physically specified
+operations [2]. The Physical Tether Theorem (Theorem 1) synthesizes these two traditions into a
+single formal equivalence between scientific validity and tetheredness. Classical thermodynamics
+distinguishes local intensive quantities from additive extensive quantities and sharply limits what
+may be combined by law-governed operations; the Non-Aggregation Theorem (Theorem 2) and
+the Thermodynamic Application Theorem (Theorem 3) derived from it rest only on the zeroth law
+and the Clausius form of the second law.
+The Physical Tether Theorem (Theorem 1) is meta-level: it does not by itself establish that any
+particular construct is untethered. It proves that an abstract construct functions as a scientifically
+valid probe of physical reality if and only if the operational route from physical states to the
+reported construct is uniquely fixed up to empirically irrelevant symmetry. A separate physical
+argument is then required in any concrete application. For intensive thermodynamic variables
+on non-equilibrium systems, that separate argument is supplied by the Non-Aggregation Theorem
+(Theorem 2, Section 4), which rests on the zeroth law and the Clausius form of the second law
+alone.
+
+1.1 Machine-verified formalization
+Lemma 1 and Theorems 1–3 have been formally verified in Lean 4 [6] with Mathlib [18]. Each
+definition, lemma, and theorem in the body of this paper is followed by its Lean form in a boxed
+display so that the reader may audit the translation in place. The full correspondence table, the
+axiom dependency output, the scope statement separating what Lean certifies from what the paper’s
+physical arguments justify, and reproduction instructions appear in Appendix A. The formalization
+source is at https://github.com/cohler/ptt-lean.
+
+
+2. Formal Framework
+Foundational Principle (Classical Realism). All definitions in this framework operate within
+classical science and inherit its foundational commitment to classical realism: every objective
+physical quantity is single-valued at every physical state, independent of human description or
+choice. This principle is Bridgman’s (1927) operationalist demand transposed into the language
+of representational measurement theory (Krantz, Luce, Suppes, and Tversky, 1971–1990): every
+physical concept must be tied to a unique set of operations fixing one objective value per state,
+up to empirical-content equivalence. The formal statement of this principle is given in Remark 4
+below. It is invoked by name throughout the definitions that follow.
+
+Definition 1 (Physical state space). Let PR denote physical reality and let S ⊆ PR be a specified
+class of objective physical states. The elements of S are the states over which the proposed
+construct is intended to probe empirical reality.
+
+Lean form (S):
+
+ S : Type*
+
+
+Reading: S enters the Lean formalization as an arbitrary type parameter; no internal structure is
+assumed. All subsequent definitions and theorems are polymorphic in S.
+
+
+
+Science of Climate Change                                           https://scienceofclimatechange.org
+                                                  2
+                                Cohler: The Physical Tether Theorem
+
+Definition 2 (Representation space). For a given abstract construct 𝐴, let 𝑅 𝐴 be the representation
+space in which reports of 𝐴 take values. Depending on context, 𝑅 𝐴 may be a numerical space, a
+function space, an ordered set, or some other mathematically specified target.
+
+Lean form (R):
+
+ R : Type*
+
+
+Reading: 𝑅 𝐴 is a type parameter, equally polymorphic. The thermodynamic application in
+Section 4 instantiates R = R with the equality setoid.
+
+Definition 3 (Admissible operational mapping). An admissible operational mapping for construct
+𝐴 is a map
+                                         𝜙 : S → 𝑅𝐴
+satisfying both:
+
+  (i) [Bridgman operationalism.] 𝜙 is fully specified by concrete physical operations permitted
+      by the physical laws governing S; and
+
+  (ii) [Classical realism / single-valuedness, Remark 4.] every aggregation operator (if any)
+       required by the construction of 𝐴 is thereby uniquely determined by those physical laws,
+       up to empirical-content equivalence in the sense of representational measurement theory
+       (Krantz, Luce, Suppes, and Tversky, 1971–1990).
+
+Human conventions or arbitrary choices of aggregator that are not dictated by the governing
+physical axioms do not satisfy the single-valuedness required by classical realism and therefore
+cannot yield a real physical quantity. Whether the admissibility criterion is met for any particular
+construct 𝐴 on any particular state class S is a question answered by the physical theory governing
+S; it is not settled by definition alone.
+
+Lean form (M):
+
+ M : Set (S → R)
+
+
+Reading: Admissibility (clauses (i) and (ii)) is carried by whichever predicate selects elements of
+M. The Lean theorems hold for any such M, so the formalization does not pre-commit to a specific
+admissibility predicate.
+
+Remark 1 (Grounding of Definition 3 in classical realism). Clause (ii) of Definition 3 is not an
+additional postulate. It is the direct consequence of the classical realism requirement (Remark 4),
+that every physical property have a single value per physical state, applied to the operational
+mapping specified in (i). Any construct whose reported value depends on the aggregator chosen
+by the person computing it violates single-valuedness by construction and by that very fact fails to
+correspond to any real physical quantity. The uniqueness demand in (ii) is therefore inherited from
+the shared foundational axioms of all classical science (realism, operationalism, representational
+uniqueness). It is not imposed by this definition and cannot be circumvented by rejecting this
+definition. An objection to (ii) is an objection to classical realism itself.
+
+Remark 2. The term “admissible” is intentionally stronger than “mathematically definable.” A
+map is admissible only when each physically meaningful step in the construction is permitted by
+the underlying physical theory and the operational protocol, not merely by algebraic convenience.
+
+Science of Climate Change                                          https://scienceofclimatechange.org
+                                                 3
+                                Cohler: The Physical Tether Theorem
+
+Definition 4 (Empirical-content symmetry and quotient space). Let ∼ 𝐴 be an equivalence relation
+on 𝑅 𝐴 representing the symmetries that preserve empirical content for the construct 𝐴; for example,
+admissible unit changes or other representation changes that leave all physical content unchanged.
+Define the quotient space
+                                          𝑄 𝐴 := 𝑅 𝐴/∼ 𝐴,
+and let
+                                          𝑞 𝐴 : 𝑅𝐴 → 𝑄 𝐴
+be the quotient map.
+
+Lean form (Q, q):
+
+ abbrev Q (R : Type*) (symA : Setoid R) : Type _ := Quotient symA
+ def q (symA : Setoid R) : R → Q R symA := Quotient.mk symA
+
+
+Reading: symA is the setoid (equivalence relation) encoding the empirical-content symmetries. Q
+R symA is the quotient type; q is the canonical map 𝑞 𝐴.
+
+Definition 5 (Equivalence of admissible mappings). For 𝜙, 𝜓 ∈ M 𝐴, define
+
+                               𝜙 ≈𝐴 𝜓     ⇐⇒         𝑞 𝐴 ◦ 𝜙 = 𝑞 𝐴 ◦ 𝜓.
+
+Thus two admissible mappings are equivalent exactly when they induce the same empirical-content
+map from S to 𝑄 𝐴.
+
+Lean form (equivMap):
+
+ def equivMap (symA : Setoid R) (𝜙 𝜓 : S → R) : Prop :=
+   ind symA 𝜙 = ind symA 𝜓
+
+
+Reading: Equality of the induced maps 𝜙¯ and 𝜓¯ is extensional in Lean: pointwise equality of
+functions.
+
+Definition 6 (Induced quotient map). Each admissible mapping 𝜙 ∈ M 𝐴 (a map S → 𝑅 𝐴) induces
+the quotient-valued map
+                                    𝜙¯ := 𝑞 𝐴 ◦ 𝜙 : S → 𝑄 𝐴 .
+The family of all such induced quotient maps (maps S → 𝑄 𝐴) is denoted
+
+                                      M 𝐴 := { 𝜙¯ | 𝜙 ∈ M 𝐴 }.
+
+(Note that M 𝐴 and M 𝐴 are formally distinct families because their codomains differ.)
+
+Lean form (ind, indM):
+
+ def ind (symA : Setoid R) (𝜙 : S → R) : S → Q R symA :=
+   fun s => Quotient.mk symA (𝜙 s)
+ def indM (symA : Setoid R) (M : Set (S → R)) : Set (S → Q R symA) :=
+   (ind symA) ’’ M
+
+
+                       ¯ indM symA M is M 𝐴. The symbol '' is Lean’s set-image operator.
+Reading: ind symA 𝜙 is 𝜙;
+
+
+Science of Climate Change                                            https://scienceofclimatechange.org
+                                                 4
+                                Cohler: The Physical Tether Theorem
+
+Definition 7 (Admissible predicate). An admissible predicate (representing an empirical claim)
+for 𝐴 is a map
+                                      𝑃 : 𝑄 𝐴 → {0, 1}.
+Its truth value at physical state 𝑠 ∈ S under operational mapping 𝜙 ∈ M 𝐴 is
+
+                                             ¯
+                                                 
+                                          𝑃 𝜙(𝑠)   ∈ {0, 1}.
+
+
+Lean form (AP):
+
+ abbrev AP (R : Type*) (symA : Setoid R) : Type _ := Q R symA → Bool
+
+
+Reading: Every Boolean function on Q R symA is admissible by definition, encoding Remark 3
+directly.
+
+Remark 3. Every Boolean function on 𝑄 𝐴 qualifies as an admissible predicate. This is not a liberal
+assumption but a necessary one: since 𝑄 𝐴 is the quotient of a representation space by empirical-
+content symmetries, distinct elements of 𝑄 𝐴 are by construction empirically distinguishable, and
+the indicator function that separates any two distinct elements is therefore a legitimate empirical
+claim. The broad class ensures the Separation Lemma (Lemma 1) holds for every conceivable
+empirical distinction without exception.
+
+Definition 8 (Useful probe). The abstract construct 𝐴 is a useful probe of physical reality on S,
+written 𝑈 ( 𝐴, PR; S), if and only if:
+
+  (i) M 𝐴 ≠ ∅, and
+
+  (ii) for every 𝑠 ∈ S, for every admissible predicate 𝑃 : 𝑄 𝐴 → {0, 1}, and for every 𝜙, 𝜓 ∈ M 𝐴,
+
+                                              ¯           ¯
+                                                             
+                                           𝑃 𝜙(𝑠)   = 𝑃 𝜓(𝑠)    .
+
+Equivalently: every admissible empirical truth value attached to 𝐴 is determined solely by the
+physical state and not by admissible mapping choice. This strong condition ensures that the
+reported value of 𝐴 is independent of arbitrary human conventions in the operational procedure; if
+it were not, the construct would reflect the choice of mapping rather than physical reality itself.
+
+Lean form (Useful):
+
+ def Useful (symA : Setoid R) (M : Set (S → R)) : Prop :=
+   M.Nonempty ∧
+     ∀ (s : S) (P : AP R symA) {{𝜙 𝜓 : S → R}},
+       𝜙 ∈ M → 𝜓 ∈ M →
+       P (ind symA 𝜙 s) = P (ind symA 𝜓 s)
+
+
+Reading: Quantifiers follow the English in order: (i) nonempty, (ii) for every state 𝑠, every
+admissible predicate 𝑃, and every pair of admissible mappings, the predicate values on the induced
+images agree.
+
+Definition 9 (Scientifically valid probe). The abstract construct 𝐴 is a scientifically valid probe of
+physical reality on S, written 𝑉 ( 𝐴, PR; S), if and only if it is a useful probe, i.e.,
+
+                                 𝑉 ( 𝐴, PR; S) ⇐⇒ 𝑈 ( 𝐴, PR; S).
+
+
+Science of Climate Change                                           https://scienceofclimatechange.org
+                                                  5
+                                Cohler: The Physical Tether Theorem
+
+Lean form (Valid):
+ def Valid (symA : Setoid R) (M : Set (S → R)) : Prop := Useful symA M
+
+
+Reading: Direct stipulation; Valid is a definitional synonym for Useful.
+
+Definition 10 (Tethered). The abstract construct 𝐴 is tethered to physical reality on S, written
+𝑇 ( 𝐴, PR; S), if and only if
+                                          M 𝐴 = 1.
+Equivalently: there exists exactly one quotient-valued admissible operational mapping from S to
+𝑄 𝐴.
+
+Lean form (Tethered):
+ def Tethered (symA : Setoid R) (M : Set (S → R)) : Prop :=
+   ∃ fbar : S → Q R symA,
+     fbar ∈ indM symA M ∧ ∀ gbar, gbar ∈ indM symA M → gbar = fbar
+
+
+Reading: “|M 𝐴 | = 1” written out as “some element exists in M 𝐴, and every element equals it,”
+which is the standard definition of a singleton set. The identifiers fbar and gbar stand in for 𝜙¯
+    ¯
+and 𝜓.
+
+Each definition above is the exact mathematical embodiment of a first principle of classical science.
+Remark 4 (Classical Realism Requirement). In classical physics, classical realism (and classical
+determinism) requires that every objective physical quantity be single-valued: for any given
+physical state 𝑠 ∈ S, the quantity takes exactly one value in the real world, independent of human
+description or choice.
+This single-valuedness is the direct mathematical transcription of Bridgman’s (1927) demand that
+every physical concept be synonymous with a unique set of operations fixing one objective value.
+Any construct 𝐴 that admits infinitely many non-equivalent admissible representations (i.e., |M 𝐴 | >
+1) or none at all (|M 𝐴 | = 0) thereby violates single-valuedness and cannot correspond to any real
+physical quantity.
+The GMST construct is formed by an arbitrary human choice of aggregator among infinitely many
+non-equivalent possibilities (arithmetic mean, root-mean-square, geometric mean, harmonic mean,
+etc.), with no selection rule supplied by the axioms of classical thermodynamics. It therefore fails
+single-valuedness and is not a real physical quantity.
+
+
+3. The Physical Tether Theorem
+Lemma 1 (Separation by a quotient map). For any distinct 𝑥, 𝑦 ∈ 𝑄 𝐴, there exists an admissible
+predicate 𝑃 : 𝑄 𝐴 → {0, 1} such that 𝑃(𝑥) ≠ 𝑃(𝑦).
+
+Proof. Define 𝑃(𝑧) = 1 if 𝑧 = 𝑥, and 𝑃(𝑧) = 0 otherwise. This is a Boolean map on 𝑄 𝐴 and hence
+admissible. Then 𝑃(𝑥) = 1 ≠ 0 = 𝑃(𝑦).                                                         □
+
+Lean form (separation):
+ theorem separation (symA : Setoid R)
+     (x y : Q R symA) (hxy : x ≠ y) :
+     ∃ P : AP R symA, P x ≠ P y
+
+Science of Climate Change                                           https://scienceofclimatechange.org
+                                                 6
+                                Cohler: The Physical Tether Theorem
+
+Reading: The Lean proof uses the indicator of {𝑥} (fun z => decide (z = x)), which is
+Boolean and hence admissible by AP.
+
+Theorem 1 (Physical Tether Theorem). An abstract construct 𝐴 is a useful probe of physical
+reality on S if and only if it is tethered to PR on S. Equivalently, 𝑉 ( 𝐴, PR; S) ⇐⇒ 𝑇 ( 𝐴, PR; S).
+
+Proof. (⇒) Suppose 𝑈 ( 𝐴, PR; S). Then M 𝐴 ≠ ∅ and for all 𝑠 ∈ S, all admissible 𝑃, all 𝜙, 𝜓 ∈
+         ¯
+M 𝐴, 𝑃( 𝜙(𝑠))       ¯
+              = 𝑃( 𝜓(𝑠)).   Suppose for contradiction that |M 𝐴 | ≠ 1. If |M 𝐴 | = 0, then M 𝐴 = ∅,
+contradicting 𝑈. If |M 𝐴 | ≥ 2, then there exist 𝜙, 𝜓 ∈ M 𝐴 and 𝑠 ∈ S with 𝜙(𝑠) ¯       ¯
+                                                                                    ≠ 𝜓(𝑠).  By the
+                                                                    ¯             ¯
+Separation Lemma (Lemma 1), there exists admissible 𝑃 with 𝑃( 𝜙(𝑠)) ≠ 𝑃( 𝜓(𝑠)), contradicting
+𝑈. Thus |M 𝐴 | = 1, so 𝑇 ( 𝐴, PR; S).
+(⇐) Suppose 𝑇 ( 𝐴, PR; S). Then |M 𝐴 | = 1, so M 𝐴 ≠ ∅ and all 𝜙¯ are identical. For any admissible
+                ¯
+𝑃 and 𝑠 ∈ S, 𝑃( 𝜙(𝑠)) is the same for all 𝜙 ∈ M 𝐴. Thus 𝑈 ( 𝐴, PR; S), so 𝑉 ( 𝐴, PR; S).         □
+
+Lean form (physical_tether, valid_iff_tethered):
+
+ theorem physical_tether (symA : Setoid R) (M : Set (S → R)) :
+     Useful symA M ↔ Tethered symA M
+
+ theorem valid_iff_tethered (symA : Setoid R) (M : Set (S → R)) :
+     Valid symA M ↔ Tethered symA M
+
+
+Reading: The Lean proof mirrors the two directions above. The forward direction uses
+separation; the backward direction is immediate from |M 𝐴 | = 1.
+
+Remark 5 (Universality Across Formalizations of Classical Thermodynamics). The Physical
+Tether Theorem (Theorem 1) expresses a core requirement of classical science itself, not a feature
+peculiar to any single formal language. Classical realism (unique objective value per physical
+state) together with Bridgman’s operationalism underpins every formalization of classical science.
+The Non-Aggregation Theorem (Theorem 2, Section 4) proves that no scalar can serve as a value
+of a non-constant intensive field on a non-equilibrium system in the operational sense of classi-
+cal thermodynamics, using only the zeroth law and the Clausius form of the second law. The
+same conclusion follows, mutatis mutandis, for every other intensive conjugate variable paired
+with its own equilibrium condition (pressure under mechanical equilibrium, chemical potential
+under chemical equilibrium, electric potential under electrostatic equilibrium, and so on). The
+zeroth law and the Clausius form of the second law are definitional of classical thermodynamics
+itself; any formalization lacking either is not a formalization of classical thermodynamics. The
+Non-Aggregation Theorem, the Thermodynamic Application Theorem (Theorem 3), and the un-
+tetheredness of GMST therefore hold in every formalization of classical thermodynamics without
+exception, including Callen [3], Carathéodory (1909) [5], Landau & Lifshitz (1980) [12], Lieb &
+Yngvason (1999) [15], Giles (1964) [8], Truesdell (1984) [21], Lavis & Frigg (2025) [13], and
+every variant of rational thermodynamics.
+
+Consequently, any abstract construct 𝐴 that is not tethered has zero physical meaning in classical
+physics.
+
+
+4. The Non-Aggregation Theorem and Its Application
+Assumption 1 (Local intensive field on non-equilibrium system). 𝐴 is a proposed global construct
+on a non-equilibrium system S formed by combining local intensive values.
+
+
+Science of Climate Change                                          https://scienceofclimatechange.org
+                                                 7
+                                 Cohler: The Physical Tether Theorem
+
+Lean form (NonEquilibrium):
+
+ abbrev Field (Ω : Type*) : Type _ := Ω → R
+ def NonEquilibrium (T : Field Ω) : Prop := ∃ x y : Ω, T x ≠ T y
+
+
+Reading: Field Ω is any scalar field on the spatial domain Ω. NonEquilibrium asserts the field
+takes different values at two points, i.e. is not constant.
+
+Assumption 2 (Aggregator-dependent global construct). The construction of 𝐴 requires choosing
+an aggregation operator 𝐹 ∈ F from a family F of possible aggregators.
+
+Lean form (RequiresGlobalScalar):
+
+ def RequiresGlobalScalar
+     (fieldOf : S → Field Ω) (M : Set (S → R)) : Prop :=
+   ∀ 𝜙 ∈ M, ∀ s : S, ∃ T_star : R,
+     𝜙 s = T_star ∧ ∀ x : Ω, fieldOf s x = T_star
+
+
+Reading: In the Lean formalization this is taken as hypothesis for Theorem 2(b) and Theorem 3. Its
+physical justification is the zeroth-law and interface-continuity argument of Theorem 2(a) below;
+see Appendix A for the scope statement.
+
+Theorem 2 (Non-Aggregation Theorem for Intensive Variables). Let S be a macroscopic non-
+equilibrium system with non-constant local temperature field 𝑇 (·).
+
+  (a) Structural impossibility. No scalar 𝑇 ∗ can serve as a temperature of S in the operational
+      sense of classical thermodynamics. Equivalently, the second law supplies no aggregation
+      operator that maps the local temperature field to a temperature of S. The same holds,
+      mutatis mutandis, for every intensive conjugate variable (pressure, chemical potential, . . . )
+      paired with its own equilibrium condition and its own second-law statement.
+
+  (b) Consequence. For any proposed global intensive construct 𝐴 on S, no map 𝜙 : S → 𝑅 𝐴
+      satisfies the admissibility criterion of Definition 3. Consequently M 𝐴 = ∅.
+
+Proof. Part (a). Suppose, for contradiction, that a scalar 𝑇 ∗ is a temperature of S in the operational
+sense of classical thermodynamics. Then S must be in thermal equilibrium at 𝑇 ∗ , so that thermal
+contact with a reference body 𝑅 held uniformly at 𝑇 ∗ produces no spontaneous transfer of energy as
+heat at any point of the interface. By the Clausius form of the second law, the absence of spontaneous
+transfer of energy as heat across a point of thermal contact requires equal temperatures on the two
+sides. Hence 𝑇 (𝑥) = 𝑇 ∗ at every interface point 𝑥.
+Because 𝑇 (·) is non-constant, there exists a point 𝑦 ∈ S with ∇𝑇 (𝑦) ≠ 0. Consider a thermal-
+contact interface that intersects a neighborhood of 𝑦. Any such neighborhood has non-constant
+temperature, so no single value 𝑇 ∗ can equal 𝑇 (𝑥) throughout the neighborhood. Contradiction.
+Therefore no such 𝑇 ∗ exists, and no aggregation operator can produce one. The identical reasoning,
+with the appropriate equilibrium condition and second-law statement, applies to every other inten-
+sive thermodynamic variable (pressure under mechanical equilibrium, chemical potential under
+chemical equilibrium, and so on).
+Part (b). By Definition 3, a mapping 𝜙 : S → 𝑅 𝐴 is admissible only if every aggregation operator
+it employs is uniquely selected by the governing physical laws up to empirical-content equivalence.
+Part (a) proves that no such selection exists for any intensive aggregation over S. Therefore no 𝜙
+satisfies the admissibility criterion, so M 𝐴 = ∅.                                               □
+
+Science of Climate Change                                            https://scienceofclimatechange.org
+                                                  8
+                                Cohler: The Physical Tether Theorem
+
+Lean form (non_aggregation_pointwise, non_aggregation_empty):
+
+ theorem non_aggregation_pointwise (T : Field Ω) (hne : NonEquilibrium T) :
+     ¬ ∃ T_star : R, ∀ x : Ω, T x = T_star
+
+ theorem non_aggregation_empty
+     (fieldOf : S → Field Ω) (s0 : S) (hne : NonEquilibrium (fieldOf s0 ))
+     (M : Set (S → R)) (hreq : RequiresGlobalScalar fieldOf M) :
+     M = ∅
+
+
+Reading: Part (a) is proved in Lean directly from NonEquilibrium: a uniform scalar would
+make the field constant, contradicting the premise. Part (b) is proved in Lean from (a) and
+RequiresGlobalScalar. The physical justification for RequiresGlobalScalar, namely the
+zeroth-law and interface-continuity argument of part (a)’s proof above, sits outside the Lean kernel;
+see Appendix A.
+
+Theorem 3 (Thermodynamic Application Theorem). Under Assumptions 1 and 2, and the Non-
+Aggregation Theorem (Theorem 2), if a proposed global construct 𝐴 requires choosing an ag-
+gregation operator for local intensive quantities, then 𝐴 is not tethered to physical reality on S.
+Consequently,
+                          ¬𝑇 ( 𝐴, PR; S) and hence ¬𝑉 ( 𝐴, PR; S).
+
+Proof. By the Non-Aggregation Theorem (Theorem 2), part (b), M 𝐴 = ∅. By the Physical Tether
+Theorem (Theorem 1), ¬𝑇 ( 𝐴, PR; S), hence ¬𝑉 ( 𝐴, PR; S).                                □
+
+Lean form (thermodynamic_application):
+
+ theorem thermodynamic_application
+     (fieldOf : S → Field Ω) (s0 : S) (hne : NonEquilibrium (fieldOf s0 ))
+     (M : Set (S → R)) (hreq : RequiresGlobalScalar fieldOf M) :
+     ¬ Tethered (eqSetoid R) M ∧ ¬ Valid (eqSetoid R) M
+
+
+Reading: Composes non_aggregation_empty (gives M = ∅) with the contrapositive of
+physical_tether (both Tethered and Valid require M.Nonempty).
+
+Corollary 1 (Conditional intensive-field corollary). Under the Non-Aggregation Theorem (Theo-
+rem 2), let 𝐴 be a proposed global construct formed by combining local intensive values across
+a non-equilibrium system. Then 𝐴 is untethered and therefore not a scientifically valid probe of
+physical reality.
+
+Proof. Immediate from the preceding theorem.                                                        □
+
+Lean form (corollary_one):
+
+ theorem corollary_one
+     (fieldOf : S → Field Ω) (s0 : S) (hne : NonEquilibrium (fieldOf s0 ))
+     (M : Set (S → R)) (hreq : RequiresGlobalScalar fieldOf M) :
+     ¬ Valid (eqSetoid R) M
+
+
+Reading: Isolates the ¬𝑉 conclusion from thermodynamic_application.
+
+
+
+Science of Climate Change                                           https://scienceofclimatechange.org
+                                                 9
+                                 Cohler: The Physical Tether Theorem
+
+Remark 6 (Concrete illustration). Consider a one-dimensional rod of length 𝐿 = 1 with steady-
+state heat conduction (non-equilibrium) and linear temperature field
+
+                              𝑇 (𝑥) = 300 + 100𝑥       (K),   𝑥 ∈ [0, 1].
+
+Possible global-temperature constructs require an aggregator 𝐹:
+                        ∫𝐿
+ - Arithmetic mean: 𝐿1 0 𝑇 (𝑥) d𝑥 = 350
+                       √︃ ∫
+                             𝐿
+ - Root-mean-square: 𝐿1 0 𝑇 (𝑥) 2 d𝑥 ≈ 351.19
+                            ∫𝐿
+ - Geometric mean: exp 𝐿1 0 ln 𝑇 (𝑥) d𝑥 ≈ 348.8
+                                          
+
+By the Non-Aggregation Theorem (Theorem 2), no scalar can serve as a temperature of the rod.
+The three numbers above are each a legitimate function of 𝑇 (𝑥); none is a temperature of the rod.
+The field 𝑇 (𝑥) itself is the complete thermodynamic description. The unit tag “K” on the local field
+is physical; the same tag carried through an aggregator yields a dimensionally consistent number
+without a physical referent.
+
+4.1 Applications to Global Climate Constructs
+Remark 7 (GMST as calculated by the IPCC, NASA, and others). Global Mean Surface Tem-
+perature (GMST) is calculated by the IPCC, NASA, and other groups by aggregating a local
+intensive temperature field over a non-equilibrium system (the surface air and ocean water of the
+Earth) using an area-weighted arithmetic mean, as detailed by IPCC (2018) [10] and Lenssen et
+al. (2019) [14]. By the Non-Aggregation Theorem (Theorem 2) and Definition 3, no admissible
+operational mapping exists for this construct. Therefore M 𝐴 = ∅, so ¬𝑇 (GMST, PR; S) and hence
+¬𝑉 (GMST, PR; S). By the Classical Realism Requirement (Remark 4), the GMST construct is
+not a real physical quantity.
+It follows that the GMST construct is untethered and therefore physically meaningless in the domain
+of classical physics. Equivalently, GMST is not a scientifically valid probe of physical reality. This
+conclusion follows directly from the zeroth law and the Clausius form of the second law, with no
+additional postulates.
+The fact that any particular group (IPCC, NASA, etc.) has codified one specific aggregator does
+not render that choice admissible; admissibility requires unique selection by the physical laws
+themselves (see Definition 3).
+
+Remark 8 (Standard defenses rebutted). The Non-Aggregation Theorem (Theorem 2) rules out
+every scalar aggregated from a non-constant intensive field on a non-equilibrium system as a value
+of that intensive variable for the system. By construction, different aggregators yield different
+numbers from the same local field, so the scalar is not an extensive quantity either. It is therefore
+not energy, not internal energy, not a proxy for internal energy, not an indicator of internal energy
+change, not an approximation of any physical quantity. It is a number, not a physical quantity.
+Classical thermodynamics supplies no admissible operational mapping that attaches it to any
+physical property of the system.
+The effective emitting temperature construct 𝑇eff is a total fiction unrelated to any physical quantity
+of the Earth system. It is computed by inverting the Stefan–Boltzmann blackbody law applied to a
+globally averaged outgoing longwave flux. The Earth is not a blackbody: it has no uniform surface,
+no uniform emissivity, no uniform temperature, and no equilibrium. The outgoing longwave flux
+itself cannot be measured accurately enough even to resolve the fictitious number, let alone to
+resolve any alleged change in it over time. 𝑇eff is not a temperature of the Earth, not a temperature
+of its surface, not a temperature of its atmosphere, not a temperature of anything. It is a Stefan–
+Boltzmann inversion of an average, a number without a physical referent.
+
+Science of Climate Change                                             https://scienceofclimatechange.org
+                                                  10
+                                Cohler: The Physical Tether Theorem
+
+Remark 9 (Non-permission is a theorem of classical thermodynamics, not a postulate). The non-
+permission of intensive aggregation on a macroscopic non-equilibrium system is not an added
+postulate. It is the content of the Non-Aggregation Theorem (Theorem 2), which is proved from
+the zeroth law and the Clausius form of the second law alone. Every formalization of classical
+thermodynamics therefore yields the same non-permission.
+
+
+5. Extensive versus Intensive Quantities: The Source of Non-Uniqueness
+Classical thermodynamics defines two mutually exclusive types of quantity: extensive and in-
+tensive. Extensive quantities are additive over subsystems, and conservation principles or state-
+function structure select a unique combination law, typically integration or summation over the
+system. By contrast, an intensive quantity is defined locally and possesses no law-selected additive
+combination rule over heterogeneous non-equilibrium systems; by the Non-Aggregation Theorem
+(Theorem 2) the impossibility is structural, not accidental.
+This structural difference is precisely what the Non-Aggregation Theorem (Theorem 2) rules out
+at the level of first principles. Every canonical formalization of classical thermodynamics takes
+the additivity of extensives as definitional, and takes the zeroth law and the Clausius form of
+the second law as its universal physical laws. All three are non-negotiable foundations of the
+subject; any formalization that rejects any of them has stopped being classical thermodynamics.
+The Non-Aggregation Theorem (Theorem 2) uses all three. Extensive quantities therefore have
+an aggregation rule by definition: addition over disjoint subsystems or integration over continuous
+fields. Intensive quantities have none, because the zeroth law together with the second law requires
+that any scalar presented as a value of an intensive variable for a system be the value on which
+the system equilibrates with a reference body held at that scalar, and no such scalar exists for
+a system with a non-constant intensive field. Essex et al. (2007) [7] argued that “the burden to
+demonstrate the utility of a statistic as an index must lay with those who propose it as one.” The
+Non-Aggregation Theorem (Theorem 2) is stronger: no such global intensive scalar exists for a
+non-equilibrium system. The question is closed.
+
+
+6. Relation to Foundational Literature
+The content of this paper is not a novel synthesis but a precise mathematical formalization of long-
+established first principles of classical science. The Physical Tether Theorem (Theorem 1) rests on
+two of them: the representational measurement theory of Krantz, Luce, Suppes & Tversky [11, 16,
+17], which fixes numerical representation only up to admissible transformations, and the opera-
+tionalist criterion of Bridgman (1927) [2], which requires that every concept be defined by concrete
+operations; both rest on classical realism, which supplies the uniqueness of physical properties
+(one reality, one value). The Non-Aggregation Theorem (Theorem 2) and the Thermodynamic
+Application Theorem (Theorem 3) rest on two additional first principles drawn from classical
+thermodynamics: the zeroth law and the Clausius form of the second law. The definitions and
+theorems of this paper are the direct mathematical transcription of these centuries-old principles.
+The alignment with earlier literature is therefore exact:
+
+  - Helmholtz (1887) [9]: measurement as preservation of empirical structure under representa-
+    tion;
+  - Campbell (1920) [4]: the distinction between fundamental and derived measurement;
+  - Bridgman (1927) [2]: the demand that physical meaning be tied to specified operations;
+  - Krantz, Luce, Suppes, and Tversky (1971–1990) [11, 16, 17]: representation and unique-
+    ness theorems, including admissible transformation classes.
+
+
+Science of Climate Change                                          https://scienceofclimatechange.org
+                                                11
+                                   Cohler: The Physical Tether Theorem
+
+For recent critical analyses of the scope of representational measurement theory, in particular the
+central role of uniqueness theorems in constraining admissible numerical assignments and the for-
+mal requirements for structure-preserving mappings, see Tal (2021) [20] and Vessonen (2021) [22].
+For a philosophical analysis of thermodynamics as a resource-relative theory, consistent with the
+operationalism of Definition 3, see Robertson & Prunkl (2023) [19].
+The equivalence 𝑈 ( 𝐴, PR; S) ⇐⇒ 𝑇 ( 𝐴, PR; S) (and hence 𝑉 ( 𝐴, PR; S) ⇐⇒ 𝑇 ( 𝐴, PR; S))
+is a direct consequence of the uniqueness-up-to-admissible-transformations theorems in represen-
+tational measurement theory together with Bridgman’s operationalism. The present contribution
+sharpens this equivalence to the level of admissible empirical predicates and integrates it explicitly
+with the thermodynamic Non-Aggregation Theorem (Theorem 2), which is itself a direct conse-
+quence of the zeroth and second laws. All formal results of this paper have been machine-verified
+in Lean 4 with Mathlib; see Appendix A.
+
+
+7. Discussion
+The Physical Tether Theorem (Theorem 1) is exact: an abstract construct is a scientifically valid
+probe of physical reality if and only if it is tethered. Consequently, any global intensive construct
+whose construction requires an aggregation operator is scientifically invalid, because the Non-
+Aggregation Theorem (Theorem 2) rules out every such operator from the zeroth and second laws
+alone, and the Thermodynamic Application Theorem (Theorem 3) then forces untetheredness.
+This precision matters. Informal statements of the idea can overreach by jumping directly from
+“non-unique construction” to sweeping physical conclusions without making explicit the represen-
+tation space, the symmetry quotient, the class of admissible mappings, or the predicate-level notion
+of empirical truth. The present framework closes those gaps. The thermodynamic premise is a
+theorem of classical thermodynamics proved from two of its own universally accepted statements.
+
+
+8. Conclusion
+The Physical Tether Theorem (Theorem 1) is an absolute equivalence of classical science: an ab-
+stract construct is a scientifically valid probe of physical reality if and only if it is tethered by a unique
+(up to empirical-content symmetries) admissible operational mapping. The Non-Aggregation The-
+orem (Theorem 2) is an absolute structural impossibility within classical thermodynamics: on any
+macroscopic non-equilibrium system with non-constant intensive field, no scalar can serve as a
+value of that intensive variable for the system. The Thermodynamic Application Theorem (Theo-
+rem 3), together with Corollary 1, forces the GMST construct (area-weighted arithmetic mean of
+local surface temperatures, as used by the IPCC, NASA, and others) out of the category of real phys-
+ical quantities. It is formed by an arbitrary human choice among infinitely many non-equivalent
+aggregators, all of which are ruled out at once by the Non-Aggregation Theorem (Theorem 2).
+All of these are direct, unconditional results of classical science itself.
+The entire chain of formal results, Lemma 1 through Theorem 3 and Corollary 1, has been formally
+verified in Lean 4 with Mathlib. The verified source, the correspondence to each numbered item
+in this paper, the axiom dependency output, and continuous re-verification on every commit are
+documented in Appendix A and at https://github.com/cohler/ptt-lean.
+
+
+A. Formal Verification in Lean 4
+Lemma 1 and Theorems 1–3 of this paper, together with Corollary 1, have been formally verified
+in Lean 4 [6] with Mathlib [18]. The formalization source is at https://github.com/cohler/ptt-lean.
+
+
+Science of Climate Change                                                 https://scienceofclimatechange.org
+                                                     12
+                                 Cohler: The Physical Tether Theorem
+
+This appendix consolidates the paper-to-Lean correspondence, states what the Lean kernel certifies
+and what it does not, lists the axioms the proofs depend on, and gives the commands to reproduce
+the verification independently.
+
+A.1 Correspondence between paper and Lean source
+Each numbered item in this paper has a named Lean counterpart in the file Ptt/PhysicalTether
+Theorem.lean. The Lean form of each item also appears in a boxed display immediately after that
+item in the body of the paper, so the reader may audit the translation in place. Table 1 summarizes
+the mapping.
+          Table 1: Paper to Lean correspondence. File: Ptt/PhysicalTetherTheorem.lean.
+
+  Paper                                                Lean identifier
+  Def. 1 (physical state space)                        S : Type* (type parameter)
+  Def. 2 (representation space)                        R : Type* (type parameter)
+  Def. 3 (admissible mapping set)                      M : Set (S → R) (external)
+  Def. 4 (symmetry quotient)                           Q, q
+  Def. 5 (equivalence of mappings)                     equivMap
+  Def. 6 (induced quotient map)                        ind, indM
+  Def. 7 (admissible predicate)                        AP
+  Def. 8 (useful probe)                                Useful
+  Def. 9 (scientifically valid probe)                  Valid
+  Def. 10 (tethered)                                   Tethered
+  Lemma 1 (Separation)                                 separation
+  Theorem 1 (Physical Tether)                          physical_tether
+  Theorem 1 corollary 𝑉 ⇐⇒ 𝑇                           valid_iff_tethered
+  Assumption 1 (non-equilibrium field)                 NonEquilibrium
+  Assumption 2 (aggregator needed)                     RequiresGlobalScalar
+  Theorem 2(a) (Non-Aggregation, structural)           non_aggregation_pointwise
+  Theorem 2(b) (Non-Aggregation, M 𝐴 = ∅)              non_aggregation_empty
+  Theorem 3 (Thermodynamic Application)                thermodynamic_application
+  Corollary 1 (conditional intensive-field)            corollary_one
+
+
+A.2 Scope: what Lean certifies and what the paper justifies
+The Lean kernel certifies that, under the definitions and hypotheses as stated in Ptt/PhysicalTether-
+Theorem.lean, every proof of every stated theorem follows from the stated premises by the rules
+of Lean’s dependent type theory.
+One scope statement must be made explicit for Theorem 2. Part (a) of Theorem 2 is proved in the
+body of this paper from the zeroth law of thermodynamics and the Clausius form of the second law,
+applied to the geometry of interface contact between S and a reference body held at a candidate
+scalar 𝑇 ∗ . The Lean formalization does not re-derive this physics inside the kernel. It encodes the
+physics content as the explicit hypothesis RequiresGlobalScalar:
+
+      An admissible mapping for an intensive global construct must, in every state 𝑠, agree with a
+      scalar 𝑇 ∗ equal to the local intensive field at every point of Ω.
+
+The Lean theorem non_aggregation_empty then proves M 𝐴 = ∅ from NonEquilibrium and
+RequiresGlobalScalar, and thermodynamic_application composes this with the contra-
+positive of physical_tether to deliver ¬𝑇 ( 𝐴, PR; S) and ¬𝑉 ( 𝐴, PR; S). What Lean certifies
+is the implication from the stated hypotheses to the stated conclusions. What the body of this
+
+Science of Climate Change                                             https://scienceofclimatechange.org
+                                                  13
+                               Cohler: The Physical Tether Theorem
+
+paper justifies, outside the Lean kernel, is that RequiresGlobalScalar is the correct operational
+reading of what an intensive global construct requires, and that no such global scalar exists on a
+non-equilibrium system; that justification is the zeroth-law and interface-continuity argument in
+the proof of Theorem 2(a).
+
+A.3 Axiom dependencies
+Running #print axioms on the two headline theorems produces:
+ ’PTT.physical_tether’
+     depends on axioms: [propext, Classical.choice, Quot.sound]
+ ’PTT.thermodynamic_application’
+     depends on axioms: [propext, Classical.choice, Quot.sound]
+
+The three listed items are the standard axioms of Lean 4’s kernel: propositional extension-
+ality (propext), classical choice (Classical.choice), and the soundness of quotient types
+(Quot.sound). No additional postulate is introduced by the formalization. The proofs rest on
+nothing beyond classical mathematics.
+
+A.4 Reproducing the verification
+Any reader may rebuild the formalization from source on any Linux, macOS, or Windows machine
+with network access:
+ curl https :// raw. githubusercontent .com/ leanprover /elan/ master /elan -
+    init.sh \
+     -sSf | sh -s -- -y
+ source $HOME /. elan/env
+ git clone https :// github .com/ cohler /ptt -lean.git
+ cd ptt -lean
+ lake exe cache get
+ lake build
+
+Expected final line: Build completed successfully. Every proof in Ptt/PhysicalTether
+Theorem.lean is then accepted by the Lean 4 kernel on the reader’s own machine.
+
+A.5 Continuous verification
+Every push to the repository’s main branch also re-runs lake build on a fresh GitHub Ac-
+tions Ubuntu runner with no cached state from the author’s machine. The current status of this
+independent build is shown by the status badge served at
+ https :// github .com/ cohler /ptt -lean/ actions / workflows / lean_action_ci .
+    yml/ badge .svg
+
+A green badge certifies that an uninvolved third-party machine has, at the time of the badge’s last
+update, accepted every proof in the formalization.
+
+Funding
+No funds, grants, or other support were received.
+
+Acknowledgments
+The author was inspired to pursue this line of inquiry by the foundational work of Christopher
+Essex, in particular Essex et al. (2007) [7] and Andresen & Essex (2020) [1], as well as through
+personal meetings, discussions, and viewing several public videos of his talks on the subject. The
+
+Science of Climate Change                                         https://scienceofclimatechange.org
+                                                14
+                                 Cohler: The Physical Tether Theorem
+
+author used Grok 4.2–4.7 (xAI) and Claude Opus 4.7 (Anthropic) for assistance with formalization,
+drafting refinement, and proofreading. All substantive claims, interpretations, and final wording
+were reviewed, edited, and approved by the author.
+This article was prepared in the author’s personal capacity. The views and conclusions expressed
+are solely those of the author and do not necessarily reflect the views of any affiliated institution or
+organization.
+
+Conflict of Interest
+The author declares no conflict of interest.
+
+References
+
+References
+ [1] Andresen, B., & Essex, C. (2020). Thermodynamics at Very Long Time and Space Scales.
+     Entropy, 22(10), 1090.
+
+ [2] Bridgman, P. W. (1927). The Logic of Modern Physics. Macmillan.
+
+ [3] Callen, H. B. (1985). Thermodynamics and an Introduction to Thermostatistics, 2nd ed.
+     Wiley.
+
+ [4] Campbell, N. R. (1920). Physics: The Elements. Cambridge University Press.
+
+ [5] Carathéodory, C. (1909). Untersuchungen über die Grundlagen der Thermodynamik.
+     Mathematische Annalen, 67, 355–386.
+
+ [6] de Moura, L., & Ullrich, S. (2021). The Lean 4 Theorem Prover and Programming
+     Language. In André Platzer & Geoff Sutcliffe (Eds.), Automated Deduction – CADE 28,
+     Lecture Notes in Computer Science, vol. 12699, pp. 625–635. Springer.
+
+ [7] Essex, C., McKitrick, R., & Andresen, B. (2007). Does a global temperature exist? Journal
+     of Non-Equilibrium Thermodynamics, 32(1), 1–27.
+
+ [8] Giles, R. (1964). Mathematical Foundations of Thermodynamics. Pergamon Press.
+
+ [9] Helmholtz, H. von (1887). Zählen und Messen, erkenntnistheoretisch betrachtet. In
+     Philosophische Aufsätze Eduard Zeller gewidmet (pp. 17–52). Fues.
+
+[10] IPCC (2018). Global Warming of 1.5◦ C. An IPCC Special Report on the impacts of global
+     warming of 1.5◦ C above pre-industrial levels and related global greenhouse gas emission
+     pathways, in the context of strengthening the global response to the threat of climate change,
+     sustainable development, and efforts to eradicate poverty (Chapter 1).
+
+[11] Krantz, D. H., Luce, R. D., Suppes, P., & Tversky, A. (1971). Foundations of Measurement,
+     Vol. 1. Academic Press.
+
+[12] Landau, L. D., & Lifshitz, E. M. (1980). Statistical Physics, Part 1, 3rd ed. Pergamon Press.
+
+[13] Lavis, D. A., & Frigg, R. (2025). The Fundamentals of Thermodynamics. Fundamental
+     Theories of Physics, vol. 221. Springer.
+
+[14] Lenssen, N. J. L., et al. (2019). Improvements in the GISTEMP Uncertainty Model. Journal
+     of Geophysical Research: Atmospheres, 124, 6307–6326.
+
+
+Science of Climate Change                                             https://scienceofclimatechange.org
+                                                  15
+                              Cohler: The Physical Tether Theorem
+
+[15] Lieb, E. H., & Yngvason, J. (1999). The physics and mathematics of the second law of
+     thermodynamics. Physics Reports, 310, 1–96.
+
+[16] Luce, R. D., Krantz, D. H., Suppes, P., & Tversky, A. (1989). Foundations of Measurement,
+     Vol. 2. Academic Press.
+
+[17] Luce, R. D., Krantz, D. H., Suppes, P., & Tversky, A. (1990). Foundations of Measurement,
+     Vol. 3. Academic Press.
+
+[18] The Mathlib Community (2020). The Lean Mathematical Library. In Proceedings of the 9th
+     ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020),
+     pp. 367–381. ACM.
+
+[19] Robertson, K., & Prunkl, C. (2023). Is Thermodynamics Subjective? Philosophy of Science,
+     90(5), 1320–1330.
+
+[20] Tal, E. (2021). Two Myths of Representational Measurement. Perspectives on Science,
+     29(6), 701–741.
+
+[21] Truesdell, C. (1984). Rational Thermodynamics, 2nd ed. Springer.
+
+[22] Vessonen, E. (2021). Representation in measurement. European Journal for Philosophy of
+     Science, 11(3), 1–23.
+
+
+
+
+Science of Climate Change                                       https://scienceofclimatechange.org
+                                              16
+
+===== FILE: https://raw.githubusercontent.com/cohler/ptt-classical/82ab4a7b14e82592f3421fb117fdda1ad70f3367/VERIFY-1.md =====
+# Verification checklist: Physical Tether Theorem (part 1 of 2)
+
+Paper: Cohler, *The Physical Tether Theorem*, version v1.1.
+PDF (direct download, pinned to commit `235cd2e`):
+https://raw.githubusercontent.com/cohler/ptt-lean/235cd2e7cfb8139ab3973920d845323d438207c1/paper/physical-tether-theorem.pdf
+Same PDF on the author's site:
+https://papers.jcohler.com/physical-tether-theorem/physical-tether-theorem.pdf
+
+Machine-checked proofs:
+* `ptt-lean` (commit `235cd2e`): https://github.com/cohler/ptt-lean
+* `ptt-classical`: https://github.com/cohler/ptt-classical
+* Compilation and axiom audit, generated by GitHub Actions:
+  https://github.com/cohler/ptt-classical/blob/audit/AUDIT.md
+
+This checklist is split into two files so that each is short enough to be
+read in full by any web fetcher: `VERIFY-1.md` (this file: Parts 1-2, items
+M1-M3 and D1-D9) and `VERIFY-2.md` (Parts 3-4, items M4-M13 and O1-O4,
+Conclusion, Provenance).
+
+Every item below is one of three kinds:
+
+* **MATH**: a theorem proved in Lean. The only possible objection is a step
+  that fails to compile. `AUDIT.md` shows that every listed theorem
+  compiled on GitHub's servers with no `sorry` and only Lean's three
+  standard axioms.
+* **DEFINITION**: a Lean premise that encodes a classical principle. The
+  only possible objection is that the Lean text misstates the quoted
+  source. Compare them side by side.
+* **OBSERVATION**: an empirical fact. The only possible objection is a
+  contrary observation.
+
+---
+
+## Part 1. The abstract theorem (MATH, `ptt-lean`, `Ptt/PhysicalTetherTheorem.lean`)
+
+**M1. Separation Lemma (Lemma 1).** Two different points of the quotient
+space are told apart by some Boolean predicate. `PTT.separation`
+
+**M2. Physical Tether Theorem (Theorem 1).** A construct is a useful probe
+(Definition 8) if and only if it is tethered (Definition 10).
+`PTT.physical_tether`
+
+**M3. Validity (Definition 9 with Theorem 1).** A construct is a
+scientifically valid probe if and only if it is tethered.
+`PTT.valid_iff_tethered`
+
+## Part 2. The definitions are the classical principles (DEFINITION and MATH, `ptt-classical`)
+
+**D1. Definition 8 is Bridgman's operational criterion.**
+Source: Bridgman, *The Logic of Modern Physics* (1927), p. 5: "we mean by
+any concept nothing more than a set of operations; the concept is
+synonymous with the corresponding set of operations."
+Bridgman (1927), p. 10: "If we have more than one set of operations, we
+have more than one concept, and strictly there should be a separate name
+to correspond to each different set of operations." One name, one concept,
+one set of operations, up to empirical-content equivalence. Non-equivalent
+operations under one name are not one concept; Bridgman says so himself.
+Lean premise: `PttClassical.BridgmanCriterion` in `PttClassical/Bridgman.lean`.
+Theorems: `PttClassical.useful_iff_bridgman`, `PttClassical.valid_iff_bridgman`.
+
+**D2. Definition 8 is the Suppes-Zinnes meaningfulness criterion of
+measurement theory.**
+Sources: Suppes (1959); Suppes & Zinnes (1963); Roberts, *Measurement
+Theory* (1979); Krantz, Luce, Suppes & Tversky, *Foundations of
+Measurement*, Vol. 1 (1971). A statement involving a scale is meaningful
+when an admissible representation exists and its truth value is unchanged
+under every admissible change of scale.
+Meaningfulness presupposes representation: measurement theory first
+establishes that a representation exists (representation theorem), then
+which representations are admissible (uniqueness theorem), and only then
+which statements are meaningful. `Meaningful` therefore requires that an
+admissible representation exists.
+Lean premise: `PttClassical.Meaningful` in `PttClassical/Meaningfulness.lean`.
+`M` is the set of admissible representations of one empirical structure;
+by the uniqueness theorem any two members are related by an admissible
+transformation. D2 states the criterion for any such `M`. Which procedures
+belong to `M` for GMST is not part of D2.
+Theorems: `PttClassical.useful_iff_all_meaningful`,
+`PttClassical.valid_iff_all_meaningful`,
+`PttClassical.bridgman_iff_all_meaningful`.
+
+**D3. "Physically meaningless" is the measurement-theory term.**
+`PttClassical.PhysicallyMeaningless` is defined as the negation of D2's
+`Meaningful`. Theorems: `PttClassical.not_useful_iff`,
+`PttClassical.not_valid_iff`: Definition 8 (and 9) fails exactly when no
+admissible mapping exists or some statement about empirical content is
+physically meaningless. `PttClassical.meaningless_of_empty`: with no
+admissible representation, every statement is physically meaningless.
+`PttClassical.not_valid_iff_meaningless`: Definition 9 fails exactly when
+some statement about empirical content is physically meaningless, one
+clause with no exception.
+
+A construct is physically meaningless exactly when it is not a valid probe
+(Definition 9). By `not_valid_iff_meaningless`, that holds exactly when some
+statement about its value is physically meaningless in the Suppes-Zinnes
+sense. GMST meets it on both routes, because on both routes it has no
+admissible mapping (below).
+
+On both routes the set of admissible representations is empty: Route A
+by M13, Route B by M8 (`admissibleMaps_eq_empty`). By
+`meaningless_of_empty`, every statement about the construct's value is then
+physically meaningless in the Suppes-Zinnes sense, with `M` = the
+admissible representations: no statement about its value has an empirical
+truth value about the physical system. The pooled published procedures are
+not used as `M`. Usefulness,
+correlation, theory, and "undefined" do not supply one. That people use
+such statements does not make them useful to science; it only spreads them.
+
+"Estimate" and "convergence" do not supply one either. The IPCC (AR6 WGI,
+Annex VII) defines GMST as an "Estimated global average of near-surface air
+temperatures over land and sea ice, and sea surface temperature (SST) over
+ice-free ocean regions, with changes normally expressed as departures from
+a value over a specified reference period." An estimate presupposes an
+estimand. The only quantity the name claims, the temperature of the
+surface, does not exist (D7, M13), and GMST is not energy, entropy, or any
+local value (M11). With no estimand, "close", "approximation" and "margin
+of error" have nothing to refer to. Convergence requires one function on
+one fixed domain. GMST has neither: it joins air temperature over land and
+sea ice with water temperature over open ocean (two different quantities
+in two media), compiled from readings at different times, over a domain
+whose sea-ice boundary moves every month. More stations and better
+instruments cannot converge to a quantity that is not defined. Even for one
+chosen field and one set of weights, each choice has its own limit, and no
+limit is a physical quantity of the system (D7, M11, M13). Sampling and
+instrument error are errors about real local temperatures; reducing them
+does not create a global one.
+
+**D4. Thermal equilibrium and the Zeroth Law.**
+Source: Maxwell, *Theory of Heat* (1871): "If when two bodies are placed
+in thermal communication neither of them loses or gains heat, the two
+bodies are said to have equal temperature or the same temperature. The two
+bodies are then said to be in thermal equilibrium." Planck (1897): "If a
+body, A, be in thermal equilibrium with two other bodies, B and C, then B
+and C are in thermal equilibrium with one another."
+Lean premises: `PttClassical.ThermalEquilibriumAt`,
+`PttClassical.ThermalContact.zeroth` in `PttClassical/Thermo.lean`.
+
+**D5. The Clausius form of the Second Law.**
+Source: Clausius (1854; English 1856): "Heat can never pass from a colder
+to a warmer body without some other change, connected therewith, occurring
+at the same time."
+PTT paper, proof of Theorem 2(a): "By the Clausius form of the second law,
+the absence of spontaneous transfer of energy as heat across a point of
+thermal contact requires equal temperatures on the two sides."
+Lean premises: `PttClassical.ThermalContact.clausius_equal` (the paper's
+step above), `PttClassical.ThermalContact.clausius_out`,
+`PttClassical.ThermalContact.clausius_in` (no spontaneous transfer from
+colder to warmer). Together with D4: `PttClassical.ThermalContact.equilibrium_iff`.
+Theorem: `PttClassical.heat_flows_hot_to_cold`.
+
+**D6. "The temperature of S" is Maxwell's definition applied to S.**
+Source: Maxwell, *Theory of Heat* (1871), quoted in D4: two bodies in
+thermal communication have the same temperature exactly when neither loses
+or gains heat. Applied to S: a value is the temperature of S exactly when a
+reference body at that value, in thermal communication with S, neither
+loses nor gains heat wherever it touches S. The PTT paper, Section 5, uses
+the same meaning.
+Lean premise: `PttClassical.IsTemperatureOf`.
+
+**D7. `NonEquilibrium` is the classical meaning.**
+Theorems: `PttClassical.nonEquilibrium_iff_no_temperature` (the field is
+non-constant exactly when no value is the temperature of S),
+`PttClassical.nonEquilibrium_iff_heat_flows` (exactly when, for every
+value, a reference body at that value exchanges heat with S somewhere).
+
+**D8. `RequiresGlobalScalar` is derived, not assumed.**
+The paper's Appendix A.2 states that `ptt-lean` takes this as a hypothesis.
+Theorem: `PttClassical.requiresGlobalScalar_iff_reports_temperature`
+proves it holds exactly when every admissible mapping reports the
+temperature of S in the sense of D6.
+
+**D9. Definition 3(ii): admissibility of an aggregator.**
+PTT paper, Definition 3(ii): "every aggregation operator (if any) required
+by the construction of A is thereby uniquely determined by those physical
+laws, up to empirical-content equivalence in the sense of representational
+measurement theory (Krantz, Luce, Suppes, and Tversky, 1971-1990)." And:
+"Human conventions or arbitrary choices of aggregator that are not
+dictated by the governing physical axioms do not satisfy the
+single-valuedness required by classical realism and therefore cannot yield
+a real physical quantity."
+Classical ground: Definition 3(ii) follows from three classical
+principles together, as the paper states them in Section 2 (Foundational
+Principle) and Definition 3(i). It does not follow from single-valuedness
+alone.
+* Classical realism (Section 2): "every objective physical quantity is
+  single-valued at every physical state, independent of human description
+  or choice."
+* Bridgman's operationalism in the language of representational
+  measurement theory (Section 2): "This principle is Bridgman's (1927)
+  operationalist demand transposed into the language of representational
+  measurement theory (Krantz, Luce, Suppes, and Tversky, 1971-1990): every
+  physical concept must be tied to a unique set of operations fixing one
+  objective value per state, up to empirical-content equivalence."
+* Bridgman's operationalism (Definition 3(i)): the mapping "is fully
+  specified by concrete physical operations permitted by the physical laws
+  governing S."
+Together: the operations must be physical operations the laws permit
+(Definition 3(i)); the set of operations must be unique (Bridgman with
+representational measurement theory); and it must fix one objective value,
+independent of human choice (classical realism). The aggregation step is
+one of those operations. So the aggregators permitted for one construct
+must all give one value per state, whichever one a person chooses. That is
+Definition 3(ii), derived below. The paper's word "dictated" means exactly
+this, permitted and unique up to empirical-content equivalence; no further
+premise is used.
+Lean, derivation: `P` is the set of aggregators the physical laws permit
+(Definition 3(i)). `PttClassical.IndependentOfChoice symA build P`: the
+value does not depend on which permitted aggregator (description) a person
+chooses (classical realism's clause). Theorem
+`PttClassical.admissibleDef3_iff_permitted_and_independent`: a mapping
+satisfies Definition 3(ii) exactly when it is built with a permitted
+aggregator and the value is independent of the choice. Definition 3(ii) is
+derived from Definition 3(i) and classical realism, not assumed.
+Lean, one quantity: `PttClassical.DescribesQuantity symA build P q`: every
+permitted aggregator is a description of the one quantity `q`, so it
+returns `q`'s single value at every state. Theorem
+`PttClassical.independentOfChoice_iff_one_quantity`: `IndependentOfChoice`
+holds exactly when one such `q` exists. Agreement between permitted
+aggregators is therefore not an extra demand; it is what "one quantity,
+independent of description" means. Theorem
+`PttClassical.no_single_quantity_of_aggregator_choice`: under aggregator
+choice no such `q` exists. Saying the permitted aggregators "define
+distinct quantities" asserts that the construct names no single quantity,
+which is the paper's conclusion, not an escape from it.
+Lean: `PttClassical.AdmissibleDef3 symA build X φ` takes any set `X` of
+aggregators for one construct. A mapping is admissible exactly when it is
+built with a member of `X` that is equivalent (Definition 5,
+`PTT.equivMap`) to every member of `X`. With `X = P`, the permitted set,
+the derivation above applies.
+`P` is always the aggregators the laws permit FOR ONE CONSTRUCT `A`. Two
+different constructs (for example internal energy and an area-weighted
+mean) have different `P`; comparing aggregators across constructs is not
+what `IndependentOfChoice` does. Bridgman p. 10 (D1) is the classical source
+for `IndependentOfChoice`: operations that are not equivalent are different
+concepts, so one concept's permitted operations agree, and a single name
+whose operations disagree names no single concept
+(`no_single_quantity_of_aggregator_choice`).
+Bridgman p. 10, both cases. One name over non-equivalent operations:
+Bridgman says it is not one concept, and `AdmissibleDef3` gives no
+admissible mapping for that name. Same verdict. Each operation under its
+own name is, by Bridgman p. 10, a separate concept. If that concept is
+proposed as a physical quantity of S, its permitted set `P` is every
+operation the laws permit for that quantity, not only the one a person
+picked; a person's pick does not shrink `P`. The only way to reach
+`X = {a}` is to define the construct as "the output of procedure a", whose
+identity is then itself a human choice. That is exactly what Definition
+3(ii)'s second sentence excludes ("Human conventions or arbitrary choices
+of aggregator ... cannot yield a real physical quantity"), and classical
+realism ("independent of human description or choice") is its source. No
+contradiction.
+The paper's construct. The paper names it: "the GMST construct
+(area-weighted arithmetic mean of local surface temperatures, as used by
+the IPCC, NASA, and others)". That description fixes no field (air height,
+water depth, the splice of air and water), no domain, no grid and no
+infilling. So `P` for the paper's construct holds every recipe that fits
+the description, and those recipes are not equivalent (O3, M11):
+`IndependentOfChoice` fails and there is no admissible mapping
+(`admissibleDef3_iff_permitted_and_independent`). A singleton `{a}` exists
+only after a person fixes every choice. It is not the paper's construct,
+and no producer publishes it as anything other than an estimate of the one
+shared quantity "global surface temperature" (O2, O3).
+Temperature of S. For a construct proposed as the temperature of S, the
+permitted aggregators are those whose output is a temperature of S (D6). At
+a non-equilibrium state that set is empty: `no_law_required_aggregator`
+applies to any set whose members return a temperature of S (M13).
+"Permitted" alone gives this; "dictated" is not used.
+Files: `PttClassical/Aggregation.lean`, `PttClassical/Required.lean`.
+
+---
+
+**Continued in `VERIFY-2.md`:** Part 3 (Non-aggregation, M4-M13), Part 4
+(Observations, O1-O4), Conclusion, and Provenance. Items cited across the
+two files (for example D3, M10, M13, O3) are the same items.
+
+===== FILE: https://raw.githubusercontent.com/cohler/ptt-classical/82ab4a7b14e82592f3421fb117fdda1ad70f3367/VERIFY-2.md =====
+# Verification checklist: Physical Tether Theorem (part 2 of 2)
+
+This is the second half of the checklist. `VERIFY-1.md` holds the header,
+Part 1 (M1-M3) and Part 2 (D1-D9). Items cited across the two files (for
+example D3, D7, D9) are the items defined there.
+
+## Part 3. Non-aggregation (MATH)
+
+**M4. Theorem 2 (Non-Aggregation).** A non-constant field has no single
+value equal to it at every point; under `RequiresGlobalScalar` the set of
+admissible mappings is empty. `PTT.non_aggregation_pointwise`,
+`PTT.non_aggregation_empty`
+Scope: Theorem 2(b) is about constructs proposed as the value of the
+intensive variable for S. The paper's Appendix A.2 states that
+`RequiresGlobalScalar` "is the correct operational reading of what an
+intensive global construct requires" (D8). A construct not proposed as
+such a value is outside its scope.
+
+**M5. Theorem 3 (Thermodynamic Application).** Such a construct is neither
+tethered nor valid. `PTT.thermodynamic_application`
+
+**M6. Corollary 1.** Such a construct is not a scientifically valid probe.
+`PTT.corollary_one`
+Scope: as M4. The paper titles it "Conditional intensive-field corollary".
+
+**M7. Full chain from the classical laws.** Zeroth Law, Clausius, a
+non-equilibrium state, and mappings that report the temperature of S:
+the construct is neither tethered nor valid.
+`PttClassical.not_valid_of_classical`,
+`PttClassical.not_tethered_of_classical`,
+`PttClassical.not_valid_of_heat_flow`
+
+**M8. Aggregator choice (Theorem 2(b), aggregation form).** Under
+Assumption 2 no mapping satisfies Definition 3(ii); the set of admissible
+mappings is empty; the construct is not useful, not valid, not tethered.
+A construct built by aggregation passes Definition 8 exactly when the laws
+fix its aggregator, so the criterion is not rigged.
+`PttClassical.admissibleMaps_eq_empty`,
+`PttClassical.useful_iff_fixed_by_laws`,
+`PttClassical.not_useful_of_aggregator_choice`,
+`PttClassical.not_valid_of_aggregator_choice`,
+`PttClassical.not_tethered_of_aggregator_choice`.
+This route does not depend on whether GMST is called a temperature, an
+index, or anything else.
+
+**M9. Route B is Bridgman's criterion itself.** Take the concept to be the
+set of all aggregation operations in `F` (Bridgman: the
+concept is synonymous with its set of operations). Bridgman's criterion
+for ONE concept holds exactly when those operations agree up to
+empirical-content equivalence; under aggregator choice it fails. The
+statement uses no PTT definition.
+`PttClassical.bridgman_on_all_aggregators`,
+`PttClassical.not_bridgman_of_aggregator_choice`,
+`PttClassical.useful_def3_iff_bridgman`.
+
+**M10. Suppes-Zinnes applied to aggregation (conditional).** IF the
+procedures in `F` are taken as admissible representations of one quantity,
+and two of them are not equivalent, then some statement about empirical
+content has a truth value that depends on which procedure is used: it is
+physically meaningless in Suppes-Zinnes-Roberts's sense, and the set of
+procedures is not a valid probe (Definition 9).
+`PttClassical.meaningless_of_aggregator_choice`,
+`PttClassical.not_valid_image_of_aggregator_choice`.
+M10 is conditional on its IF and supplementary. D3's verdict for GMST does
+not use it: D3 uses the empty set of admissible representations (M8, M13)
+with `meaningless_of_empty`.
+
+**M11. GMST is not energy, not entropy, not a local value.** Two states
+of the surface can have the same internal energy and the same entropy and
+different area-weighted means, so GMST is not a function of internal
+energy and entropy; internal energy is not a function of GMST; GMST is not
+the value of the field at any fixed point. A parcel of constant heat
+capacity `c` at temperature `T` has internal energy `c T` and entropy
+`c log T`, each up to a constant.
+`PttClassical.same_energy_entropy_different_mean`,
+`PttClassical.mean_not_function_of_energy_entropy`,
+`PttClassical.mean_not_function_of_additive`,
+`PttClassical.additive_not_function_of_mean`,
+`PttClassical.mean_not_local_value`
+
+**M12. Single-valuedness, as mathematics.** `graphOf M` is every
+(physical state, value) pair a construct produces by any of its procedures.
+`SingleValued symA G`: if the construct pairs state `s` with values `v` and
+`w`, then `v` and `w` are equal up to empirical-content equivalence: one
+value for one physical state (PTT Remark 4).
+`PttClassical.useful_iff_singleValued`: Definition 8 (hence Definition 9)
+holds exactly when the construct has an admissible mapping and is
+single-valued. `PttClassical.bridgman_iff_singleValued`: Bridgman's
+criterion is single-valuedness.
+`PttClassical.not_singleValued_of_aggregator_choice`: a construct computed
+by aggregators that are not equivalent is not single-valued; some physical
+state receives two values.
+With O3, GMST is not single-valued, hence not a useful or valid probe.
+Bridgman p. 10 (D1) is the classical source for this item, not an objection
+to it: non-equivalent operations are different concepts and "strictly there
+should be a separate name" for each. GMST is ONE name used for non-equivalent
+operations (O3). That is exactly what Bridgman's sentence forbids. Splitting
+GMST into separately named procedures (one per agency) does not rescue it.
+Each is published as an estimate of the same one quantity (NASA: GISTEMP v4
+"is an estimate of global surface temperature change"), so they are
+operations under one name (Route B). And the paper's construct, as
+described, fixes none of the choices, so its permitted set holds
+non-equivalent recipes (D9).
+
+**M13. No aggregator returns a temperature of S (PTT Theorems 2 and 3).**
+An aggregator for a construct proposed as the temperature of S would have
+to return, at every state, the temperature of the system in the sense of
+D4-D6; on a system with a non-constant temperature field no value is the
+temperature of the system (D7), so the set of such aggregators is empty,
+`F = ∅` (Theorem 2(a)); then no mapping is admissible (Theorem 2(b)), and
+the construct is neither valid nor tethered (Theorem 3).
+`PttClassical.no_law_required_aggregator`,
+`PttClassical.admissibleMaps_eq_empty_of_none_required`,
+`PttClassical.not_valid_of_none_required`,
+`PttClassical.not_tethered_of_none_required`,
+`PttClassical.gmst_not_valid_not_tethered`.
+The hypothesis `hF` is the paper's own Theorem 2(a) statement: "the second
+law supplies no aggregation operator that maps the local temperature field
+to a temperature of S". "Temperature of S" has one classical meaning, the
+Maxwell / Zeroth Law definition (D4-D6), which is `IsTemperatureOf`. It is
+not an added restriction: an aggregator the laws supply for a temperature
+of S returns a temperature of S by the meaning of the words.
+`PttClassical.no_aggregator_returns_temperature` (no hypothesis on `F`): at
+a non-equilibrium state NO aggregator, law-required or chosen, returns the
+temperature of the system. Classical science and thermodynamics define no
+other temperature of a system: there is no definition of a "temperature
+statistic" or "temperature-valued statistic" anywhere in them. A number
+produced by an aggregator at a non-equilibrium state is therefore not a
+temperature of the system (Q1).
+`no_law_required_aggregator` applies to any set of aggregators whose
+members return a temperature of S, including the set permitted for a
+construct proposed as the temperature of S (D9).
+
+## Part 4. Application to the Earth's surface (OBSERVATION)
+
+**O1. The Earth's surface is a non-equilibrium system.** At any single
+moment, surface stations at different locations read different
+temperatures (polar and tropical stations at the same UTC time differ by
+tens of degrees). The local temperature field is non-constant, which is
+`NonEquilibrium` (D7).
+
+**O2. GMST, as used by the IPCC, NASA, and others, is calculated by
+aggregating a local intensive temperature field over a non-equilibrium
+system (the surface air and ocean water of the Earth) using an
+area-weighted arithmetic mean** (IPCC 2018; Lenssen et al. 2019). GMST
+therefore satisfies the paper's Assumption 1: a global construct on a
+non-equilibrium system formed by combining local intensive values. Each
+producer publishes the number as global surface temperature: the IPCC AR6
+Summary for Policymakers (A.1.2) reports global surface temperature 1.09 °C
+higher in 2011-2020 than 1850-1900; NASA states that GISTEMP v4 "is an
+estimate of global surface temperature change".
+
+**O3. Several procedures are published as GMST, and they are not
+equivalent.** NASA GISS, NOAA, JMA, the UK Met Office (HadCRUT) and Berkeley
+Earth each publish the output of their own procedure as GMST. These
+procedures give different values for the same physical states; such
+differences are widely documented across the published GMST datasets.
+The procedures are different operations, not different measurements of one
+thing: for example, NOAA does not infer temperatures in polar regions
+lacking observations and NASA does, which NASA states accounts for much of
+the difference between the two records (https://www.nasa.gov/?p=51209).
+Illustration: NASA GISS's 2020 value is above its 2016 value, and NOAA's 2020
+value is below its 2016 value (https://www.nasa.gov/?p=51209). An opposite
+ordering cannot be removed by any change of units or baseline, so the
+procedures are not equivalent. That is the hypothesis of
+`not_singleValued_of_aggregator_choice` (M12), applied to the set of
+procedures published as GMST.
+
+**O4. Heat capacity per unit area is not the same everywhere on the
+surface.** An ocean grid box (mixed layer of water) and a dry-land grid box
+(thin surface layer of soil and rock) have very different heat capacity
+per unit area. So area weights and heat-capacity weights are not
+proportional: `w x * a y ≠ w y * a x` for such a pair. Grid-box areas are
+positive.
+
+## Conclusion
+
+### What classical thermodynamics and observation establish alone
+
+O1, D4, D6, D7, O4, M11 (no PTT definition used):
+
+1. The Earth's surface has no temperature.
+2. GMST is not the temperature of the Earth's surface and carries no
+   thermal meaning for it: for every value, a reference body at that value
+   in contact with the surface exchanges energy with it somewhere.
+3. Any statement that the surface, taken as one system, has a temperature,
+   or that its temperature changed, is false.
+4. GMST is not the surface's internal energy, not its entropy, and not a
+   function of them.
+
+### The paper's conclusion: GMST is untethered and physically meaningless
+
+The paper adds no postulate to classical science. Its definitions are
+proved equivalent to classical principles: Definitions 8 and 9 to
+Bridgman's operational criterion and Suppes-Zinnes meaningfulness (D1, D2);
+Definition 10 to Definition 8 (M2); `NonEquilibrium` and
+`RequiresGlobalScalar` to Maxwell's definition of temperature and the
+Zeroth Law (D7, D8); Definition 3(ii) to Definition 3(i) plus classical
+realism (D9, M9).
+Being computable from the state is not enough: the rules permitted for one
+construct must give one value per state, whichever one a person chooses
+(classical realism, D9), and one name must denote one set of operations
+(Bridgman, D1).
+
+The GMST conclusions (untethered, not valid, physically meaningless in the
+sense of D3) follow by Route B alone: the hypothesis of Theorem 3 is
+aggregator choice (Assumption 2, M8), and O3 supplies it. No claim that
+GMST is a temperature is used. Route A additionally covers GMST as
+published under the name "global surface temperature" (O2). The paper's
+Conclusion section is a summary; its theorem-level content is Theorems
+2(b) and 3.
+
+**Route A (thermodynamic, the paper's own route).** O1, O2, D4 to D9, M4 to
+M7, M13: GMST combines local intensive values over a non-equilibrium
+system (O1, O2); no aggregator returns a temperature of S (M13), so
+it has no admissible mapping (Definition 3(ii), D9); it is untethered and
+not valid.
+
+**Route B (aggregator choice).** O3, D1, D9, M8, M9, M12:
+GMST's rule (grid, area weights, baseline, infilling, station selection) is
+chosen, and the permitted choices are not equivalent.
+GMST has no admissible mapping; it is untethered, not a scientifically
+valid probe of physical reality (Definition 9), and physically meaningless.
+
+## Provenance of every premise
+
+| Premise | Lean name | Kind | Source |
+|---|---|---|---|
+| Bridgman's operational criterion | `BridgmanCriterion` | Classical | Bridgman 1927 (D1) |
+| Meaningfulness of a measurement statement | `Meaningful` | Classical | Suppes 1959; Suppes & Zinnes 1963; Roberts 1979; KLST 1971 (D2) |
+| Physically meaningless | `PhysicallyMeaningless` | Classical | Negation of D2 (D3) |
+| Thermal equilibrium; Zeroth Law | `ThermalEquilibriumAt`, `ThermalContact.zeroth` | Classical | Maxwell 1871; Planck 1897 (D4) |
+| Second Law, Clausius form | `ThermalContact.clausius_equal`, `clausius_out`, `clausius_in` | Classical | Clausius 1854; PTT Theorem 2(a) proof (D5) |
+| Temperature of S | `IsTemperatureOf` | Classical definition applied to S | Maxwell 1871 (D6) |
+| Admissibility (Definition 3(ii)) | `AdmissibleDef3`, `RequiresAggregatorChoice` | Classical: single-valuedness of a physical quantity; Bridgman's criterion | Classical realism; KLST 1971-1990; Bridgman 1927 via `not_single_valued_of_aggregator_choice`, `useful_def3_iff_bridgman` (D9) |
+| Non-constant surface temperature field | `NonEquilibrium` | Observation | O1 |
+| GMST published as "global surface temperature" | `IsTemperatureOf` applied to GMST (Route A only; Route B does not use it) | Observation | O2 |
+| Non-equivalent procedures presented as computing GMST | `RequiresAggregatorChoice` | Observation (Route B) | O3 |
+| Heat capacity per unit area differs across the surface | `w x * a y ≠ w y * a x` | Observation (M11) | O4 |
+
+PTT definitions and their classical equivalents:
+
+| PTT definition | Proved equivalent to | Theorem |
+|---|---|---|
+| Definition 8, Useful probe | Bridgman's criterion; Suppes-Zinnes meaningfulness | `useful_iff_bridgman`, `useful_iff_all_meaningful` |
+| Definition 9, Valid probe | Same as Definition 8 | `valid_iff_bridgman`, `valid_iff_all_meaningful` |
+| Definition 10, Tethered | Definition 8 | `PTT.physical_tether` |
+| `NonEquilibrium` | No value is the temperature of S (Maxwell, Zeroth Law) | `nonEquilibrium_iff_no_temperature` |
+| `RequiresGlobalScalar` | Every mapping reports the temperature of S (Maxwell) | `requiresGlobalScalar_iff_reports_temperature` |
+| Definition 3(ii) with Definition 8 | Bridgman's criterion on the operations in `F` | `useful_def3_iff_bridgman` |
+
+===== FILE: https://raw.githubusercontent.com/cohler/ptt-classical/40be44b2b630148d0ca7ffc79ccec20f52d2925e/AUDIT.md =====
+# Axiom audit
+
+GENERATED BY GITHUB ACTIONS ON GITHUB'S SERVERS. NOT WRITTEN BY HAND.
+
+## Result: PASS
+
+Both repositories were cloned and compiled from source. No proof uses
+`sorry`. Every theorem below uses only Lean's three standard axioms,
+`propext`, `Classical.choice`, `Quot.sound` (or none), the same ones all of
+Mathlib uses. The workflow fails, and this file is not updated, if any
+proof uses `sorry` or any other axiom.
+
+## Provenance
+
+* Workflow run: https://github.com/cohler/ptt-classical/actions/runs/48476405429
+* ptt-classical commit audited: `82ab4a7b14e82592f3421fb117fdda1ad70f3367`
+* ptt-lean commit audited: `235cd2e7cfb8139ab3973920d845323d438207c1` (https://github.com/cohler/ptt-lean)
+* Lean: `Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)`
+* Date (UTC): 2026-12-10 05:03
+
+This file is published by `github-actions[bot]` to the `audit` branch
+after the audit passes. It describes the proofs in the ptt-classical
+commit listed above on `main`.
+
+## Theorems and axioms
+
+| Theorem | Axioms |
+|---|---|
+| `PTT.separation` | propext, Classical.choice, Quot.sound |
+| `PTT.physical_tether` | propext, Classical.choice, Quot.sound |
+| `PTT.valid_iff_tethered` | propext, Classical.choice, Quot.sound |
+| `PTT.non_aggregation_pointwise` | propext, Classical.choice, Quot.sound |
+| `PTT.non_aggregation_empty` | propext, Classical.choice, Quot.sound |
+| `PTT.thermodynamic_application` | propext, Classical.choice, Quot.sound |
+| `PTT.corollary_one` | propext, Classical.choice, Quot.sound |
+| `PttClassical.useful_iff_bridgman` | propext, Classical.choice, Quot.sound |
+| `PttClassical.valid_iff_bridgman` | propext, Classical.choice, Quot.sound |
+| `PttClassical.useful_iff_all_meaningful` | Quot.sound |
+| `PttClassical.not_useful_iff` | propext, Classical.choice, Quot.sound |
+| `PttClassical.valid_iff_all_meaningful` | Quot.sound |
+| `PttClassical.not_valid_iff` | propext, Classical.choice, Quot.sound |
+| `PttClassical.bridgman_iff_all_meaningful` | propext, Classical.choice, Quot.sound |
+| `PttClassical.heat_flows_hot_to_cold` | propext, Classical.choice, Quot.sound |
+| `PttClassical.nonEquilibrium_iff_no_temperature` | propext, Classical.choice, Quot.sound |
+| `PttClassical.nonEquilibrium_iff_heat_flows` | propext, Classical.choice, Quot.sound |
+| `PttClassical.requiresGlobalScalar_iff_reports_temperature` | propext, Classical.choice, Quot.sound |
+| `PttClassical.not_valid_of_classical` | propext, Classical.choice, Quot.sound |
+| `PttClassical.not_tethered_of_classical` | propext, Classical.choice, Quot.sound |
+| `PttClassical.not_valid_of_heat_flow` | propext, Classical.choice, Quot.sound |
+| `PttClassical.admissibleMaps_eq_empty` | propext, Quot.sound |
+| `PttClassical.useful_iff_fixed_by_laws` | propext, Classical.choice, Quot.sound |
+| `PttClassical.not_useful_of_aggregator_choice` | propext, Classical.choice, Quot.sound |
+| `PttClassical.not_valid_of_aggregator_choice` | propext, Classical.choice, Quot.sound |
+| `PttClassical.not_tethered_of_aggregator_choice` | propext, Classical.choice, Quot.sound |
+| `PttClassical.bridgman_on_all_aggregators` | propext, Classical.choice, Quot.sound |
+| `PttClassical.not_bridgman_of_aggregator_choice` | propext, Classical.choice, Quot.sound |
+| `PttClassical.meaningless_of_aggregator_choice` | propext, Classical.choice, Quot.sound |
+| `PttClassical.not_valid_image_of_aggregator_choice` | propext, Classical.choice, Quot.sound |
+| `PttClassical.mean_does_not_determine_additive` | propext, Classical.choice, Quot.sound |
+| `PttClassical.additive_does_not_determine_mean` | propext, Classical.choice, Quot.sound |
+| `PttClassical.additive_not_function_of_mean` | propext, Classical.choice, Quot.sound |
+| `PttClassical.mean_not_function_of_additive` | propext, Classical.choice, Quot.sound |
+| `PttClassical.mean_not_local_value` | propext, Classical.choice, Quot.sound |
+| `PttClassical.same_energy_entropy_different_mean` | propext, Classical.choice, Quot.sound |
+| `PttClassical.mean_not_function_of_energy_entropy` | propext, Classical.choice, Quot.sound |
+| `PttClassical.useful_def3_iff_bridgman` | propext, Classical.choice, Quot.sound |
+| `PttClassical.not_single_valued_of_aggregator_choice` | propext, Classical.choice, Quot.sound |
+| `PttClassical.bridgman_iff_singleValued` | none |
+| `PttClassical.useful_iff_singleValued` | propext, Classical.choice, Quot.sound |
+| `PttClassical.not_singleValued_of_aggregator_choice` | propext, Classical.choice, Quot.sound |
+| `PttClassical.admissibleMaps_eq_empty_of_none_required` | propext, Quot.sound |
+| `PttClassical.not_valid_of_none_required` | propext, Quot.sound |
+| `PttClassical.not_tethered_of_none_required` | propext, Classical.choice, Quot.sound |
+| `PttClassical.no_law_required_aggregator` | propext, Classical.choice, Quot.sound |
+| `PttClassical.gmst_not_valid_not_tethered` | propext, Classical.choice, Quot.sound |
+| `PttClassical.admissibleDef3_iff_permitted_and_independent` | none |
+| `PttClassical.independentOfChoice_iff_one_quantity` | propext, Quot.sound |
+| `PttClassical.no_single_quantity_of_aggregator_choice` | propext, Quot.sound |
+| `PttClassical.no_aggregator_returns_temperature` | propext, Classical.choice, Quot.sound |
+| `PttClassical.meaningless_of_empty` | none |
+| `PttClassical.not_valid_iff_meaningless` | propext, Classical.choice, Quot.sound |
+
+===== FILE: https://raw.githubusercontent.com/cohler/ptt-lean/235cd2e7cfb8139ab3973920d845323d438207c1/Ptt/PhysicalTetherTheorem.lean =====
+import Mathlib.Data.Set.Basic
+import Mathlib.Data.Set.Image
+import Mathlib.Order.Setoid.Basic
+import Mathlib.Data.Quot
+import Mathlib.Data.Real.Basic
+
+set_option linter.style.header false
+
+namespace PTT
+
+/-! ## §1  Abstract framework (Definitions 1-10) -/
+
+abbrev Q (R : Type*) (symA : Setoid R) : Type _ := Quotient symA
+
+def q {R : Type*} (symA : Setoid R) : R → Q R symA := Quotient.mk symA
+
+def ind {S R : Type*} (symA : Setoid R) (φ : S → R) : S → Q R symA :=
+  fun s => Quotient.mk symA (φ s)
+
+def indM {S R : Type*} (symA : Setoid R) (M : Set (S → R)) :
+    Set (S → Q R symA) :=
+  (ind symA) '' M
+
+def equivMap {S R : Type*} (symA : Setoid R) (φ ψ : S → R) : Prop :=
+  ind symA φ = ind symA ψ
+
+abbrev AP (R : Type*) (symA : Setoid R) : Type _ := Q R symA → Bool
+
+def Useful {S R : Type*} (symA : Setoid R) (M : Set (S → R)) : Prop :=
+  M.Nonempty ∧
+    ∀ (s : S) (P : AP R symA) ⦃φ ψ : S → R⦄,
+      φ ∈ M → ψ ∈ M →
+      P (ind symA φ s) = P (ind symA ψ s)
+
+def Valid {S R : Type*} (symA : Setoid R) (M : Set (S → R)) : Prop :=
+  Useful symA M
+
+def Tethered {S R : Type*} (symA : Setoid R) (M : Set (S → R)) : Prop :=
+  ∃ fbar : S → Q R symA,
+    fbar ∈ indM symA M ∧ ∀ gbar, gbar ∈ indM symA M → gbar = fbar
+
+/-! ## §2  Separation Lemma (Lemma 1) -/
+
+theorem separation {R : Type*} (symA : Setoid R)
+    (x y : Q R symA) (hxy : x ≠ y) :
+    ∃ P : AP R symA, P x ≠ P y := by
+  classical
+  refine ⟨fun z => decide (z = x), ?_⟩
+  have h1 : decide (x = x) = true  := by simp
+  have h2 : decide (y = x) = false := by
+    have hyx : y ≠ x := Ne.symm hxy
+    simp [hyx]
+  change decide (x = x) ≠ decide (y = x)
+  rw [h1, h2]
+  decide
+
+/-! ## §3  Physical Tether Theorem (Theorem 1) -/
+
+theorem physical_tether {S R : Type*} (symA : Setoid R) (M : Set (S → R)) :
+    Useful symA M ↔ Tethered symA M := by
+  constructor
+  · rintro ⟨hne, hinv⟩
+    obtain ⟨φ₀, hφ₀M⟩ := hne
+    refine ⟨ind symA φ₀, ⟨φ₀, hφ₀M, rfl⟩, ?_⟩
+    rintro gbar ⟨φ, hφM, rfl⟩
+    funext s
+    by_contra hne'
+    obtain ⟨P, hP⟩ := separation symA _ _ hne'
+    exact hP (hinv s P hφM hφ₀M)
+  · rintro ⟨fbar0, hmem, huniq⟩
+    obtain ⟨φ₀, hφ₀M, hfbar0⟩ := hmem
+    refine ⟨⟨φ₀, hφ₀M⟩, ?_⟩
+    intro s P φ ψ hφM hψM
+    have hφ : ind symA φ = fbar0 := huniq _ ⟨φ, hφM, rfl⟩
+    have hψ : ind symA ψ = fbar0 := huniq _ ⟨ψ, hψM, rfl⟩
+    have hs : ind symA φ s = ind symA ψ s := by rw [hφ, hψ]
+    rw [hs]
+
+theorem valid_iff_tethered {S R : Type*} (symA : Setoid R) (M : Set (S → R)) :
+    Valid symA M ↔ Tethered symA M :=
+  physical_tether symA M
+
+/-! ## §4  Thermodynamic premises (Assumptions 1-2, Theorem 2) -/
+
+abbrev Field (Ω : Type*) : Type _ := Ω → ℝ
+
+def NonEquilibrium {Ω : Type*} (T : Field Ω) : Prop :=
+  ∃ x y : Ω, T x ≠ T y
+
+theorem non_aggregation_pointwise {Ω : Type*} (T : Field Ω)
+    (hne : NonEquilibrium T) :
+    ¬ ∃ T_star : ℝ, ∀ x : Ω, T x = T_star := by
+  rintro ⟨T_star, hall⟩
+  obtain ⟨x, y, hxy⟩ := hne
+  exact hxy ((hall x).trans (hall y).symm)
+
+def RequiresGlobalScalar {S Ω : Type*} (fieldOf : S → Field Ω)
+    (M : Set (S → ℝ)) : Prop :=
+  ∀ φ ∈ M, ∀ s : S, ∃ T_star : ℝ,
+    φ s = T_star ∧ ∀ x : Ω, fieldOf s x = T_star
+
+theorem non_aggregation_empty {S Ω : Type*} (fieldOf : S → Field Ω)
+    (s₀ : S) (hne : NonEquilibrium (fieldOf s₀))
+    (M : Set (S → ℝ))
+    (hreq : RequiresGlobalScalar fieldOf M) :
+    M = ∅ := by
+  ext φ
+  simp only [Set.mem_empty_iff_false, iff_false]
+  intro hφ
+  obtain ⟨T_star, _, hall⟩ := hreq φ hφ s₀
+  exact non_aggregation_pointwise (fieldOf s₀) hne ⟨T_star, hall⟩
+
+/-! ## §5  Thermodynamic Application (Theorem 3, Corollary 1) -/
+
+def eqSetoid (α : Type*) : Setoid α where
+  r     := Eq
+  iseqv := ⟨Eq.refl, Eq.symm, Eq.trans⟩
+
+theorem thermodynamic_application {S Ω : Type*} (fieldOf : S → Field Ω)
+    (s₀ : S) (hne : NonEquilibrium (fieldOf s₀))
+    (M : Set (S → ℝ))
+    (hreq : RequiresGlobalScalar fieldOf M) :
+    ¬ Tethered (eqSetoid ℝ) M ∧ ¬ Valid (eqSetoid ℝ) M := by
+  have hM : M = ∅ := non_aggregation_empty fieldOf s₀ hne M hreq
+  refine ⟨?_, ?_⟩
+  · rintro ⟨_fbar, ⟨φ, hφM, _⟩, _⟩
+    rw [hM] at hφM
+    simp [Set.mem_empty_iff_false] at hφM
+  · rintro ⟨⟨φ, hφM⟩, _⟩
+    rw [hM] at hφM
+    simp [Set.mem_empty_iff_false] at hφM
+
+theorem corollary_one {S Ω : Type*} (fieldOf : S → Field Ω)
+    (s₀ : S) (hne : NonEquilibrium (fieldOf s₀))
+    (M : Set (S → ℝ))
+    (hreq : RequiresGlobalScalar fieldOf M) :
+    ¬ Valid (eqSetoid ℝ) M :=
+  (thermodynamic_application fieldOf s₀ hne M hreq).2
+
+end PTT
+
+#print axioms PTT.physical_tether
+#print axioms PTT.thermodynamic_application
+
+
+===== FILE: https://raw.githubusercontent.com/cohler/ptt-classical/82ab4a7b14e82592f3421fb117fdda1ad70f3367/PttClassical/Bridgman.lean =====
+import Ptt
+
+set_option linter.style.header false
+
+/-!
+# Bridgman (1927): the operational criterion
+
+Source: P. W. Bridgman, *The Logic of Modern Physics*, Macmillan, New York,
+1927, p. 5:
+
+> "In general, we mean by any concept nothing more than a set of operations;
+> the concept is synonymous with the corresponding set of operations."
+
+Bridgman draws the consequence in the same chapter: more than one set of
+operations means more than one concept. Operations that report different
+empirical content for the same physical state do not define one concept.
+
+## Vocabulary (Bridgman's, not PTT's)
+
+* `S` : the physical states the concept is applied to.
+* `R` : the readings an operation reports.
+* `M : Set (S → R)` : the admissible operations. Each one takes a state and
+  returns the reading the operation reports for it.
+* `symA : Setoid R` : two readings are related when they differ only by a
+  convention that carries no empirical content (for example, one length
+  reported in centimetres and the same length reported in inches).
+
+## The criterion
+
+`BridgmanCriterion symA M` holds exactly when
+* (B1) at least one admissible operation exists, and
+* (B2) any two admissible operations, applied to the same state, report
+  readings that differ at most by such a convention.
+
+That is Bridgman's requirement that the admissible operations define ONE
+concept and not several.
+
+## Result
+
+`useful_iff_bridgman` : PTT Definition 8 holds if and only if the Bridgman
+criterion holds. `valid_iff_bridgman` : the same for PTT Definition 9.
+-/
+
+namespace PttClassical
+
+open PTT
+
+/-- Bridgman (1927) operational criterion. (B1) some admissible operation
+exists; (B2) any two admissible operations agree on every state up to a
+convention with no empirical content. -/
+def BridgmanCriterion {S R : Type*} (symA : Setoid R) (M : Set (S → R)) :
+    Prop :=
+  M.Nonempty ∧
+    ∀ ⦃φ ψ : S → R⦄, φ ∈ M → ψ ∈ M → ∀ s : S, symA.r (φ s) (ψ s)
+
+/-- Two readings have the same image in PTT's quotient space exactly when
+they differ only by a convention with no empirical content. -/
+theorem ind_eq_iff {S R : Type*} (symA : Setoid R) (φ ψ : S → R) (s : S) :
+    ind symA φ s = ind symA ψ s ↔ symA.r (φ s) (ψ s) := by
+  constructor
+  · intro h
+    have h' : Quotient.mk symA (φ s) = Quotient.mk symA (ψ s) := h
+    exact Quotient.exact h'
+  · intro h
+    change Quotient.mk symA (φ s) = Quotient.mk symA (ψ s)
+    exact Quotient.sound h
+
+/-- PTT Definition 8 (Useful probe) is equivalent to the Bridgman (1927)
+operational criterion. -/
+theorem useful_iff_bridgman {S R : Type*} (symA : Setoid R)
+    (M : Set (S → R)) :
+    Useful symA M ↔ BridgmanCriterion symA M := by
+  constructor
+  · rintro ⟨hne, hinv⟩
+    refine ⟨hne, ?_⟩
+    intro φ ψ hφ hψ s
+    apply (ind_eq_iff symA φ ψ s).mp
+    by_contra hne'
+    obtain ⟨P, hP⟩ := separation symA _ _ hne'
+    exact hP (hinv s P hφ hψ)
+  · rintro ⟨hne, hagree⟩
+    refine ⟨hne, ?_⟩
+    intro s P φ ψ hφ hψ
+    exact congrArg P ((ind_eq_iff symA φ ψ s).mpr (hagree hφ hψ s))
+
+/-- PTT Definition 9 (Scientifically valid probe) is equivalent to the
+Bridgman (1927) operational criterion. -/
+theorem valid_iff_bridgman {S R : Type*} (symA : Setoid R)
+    (M : Set (S → R)) :
+    Valid symA M ↔ BridgmanCriterion symA M :=
+  useful_iff_bridgman symA M
+
+end PttClassical
+
+#print axioms PttClassical.useful_iff_bridgman
+#print axioms PttClassical.valid_iff_bridgman
+
+===== FILE: https://raw.githubusercontent.com/cohler/ptt-classical/82ab4a7b14e82592f3421fb117fdda1ad70f3367/PttClassical/Meaningfulness.lean =====
+import PttClassical.Bridgman
+
+set_option linter.style.header false
+
+/-!
+# Meaningfulness: Suppes (1959), Suppes & Zinnes (1963), Roberts (1979)
+
+Sources:
+* P. Suppes, "Measurement, empirical meaningfulness, and three-valued logic,"
+  in C. W. Churchman and P. Ratoosh (eds.), *Measurement: Definitions and
+  Theories*, Wiley, New York, 1959.
+* P. Suppes and J. L. Zinnes, "Basic measurement theory," in R. D. Luce,
+  R. R. Bush and E. Galanter (eds.), *Handbook of Mathematical Psychology*,
+  Vol. 1, Wiley, New York, 1963.
+* F. S. Roberts, *Measurement Theory*, Addison-Wesley, Reading MA, 1979;
+  restated in F. S. Roberts (1994), pp. 625-626.
+* D. H. Krantz, R. D. Luce, P. Suppes and A. Tversky, *Foundations of
+  Measurement*, Vol. 1, Academic Press, New York, 1971.
+
+Representational measurement theory proceeds in a fixed order:
+1. Representation: the empirical structure is mapped into numbers.
+2. Uniqueness: any two such mappings are related by an admissible
+   transformation.
+3. Meaningfulness: a numerical statement is meaningful when its truth value
+   is the same under every admissible representation.
+Step 3 presupposes step 1. With no representation there is no measurement,
+and no numerical statement has an empirical truth value.
+
+The standard definition, in plain words: a statement involving a scale of
+measurement is MEANINGFUL when an admissible scale exists and its truth
+value stays the same whenever the scale is replaced by any other admissible
+scale. A statement whose truth value changes under such a replacement, or
+for which no admissible scale exists, is MEANINGLESS: it has no truth value
+fixed by the physical state.
+
+## Vocabulary (measurement theory's, not PTT's)
+
+* `M : Set (S → R)` : the admissible representations (scales) of one
+  empirical structure. By the uniqueness theorem of representational
+  measurement theory, any two members of `M` are related by an admissible
+  transformation of the scale, so ranging over all pairs in `M` is ranging
+  over all admissible transformations.
+* `σ : R → Bool` : a statement about a reading. `σ r = true` means the
+  statement is true of reading `r`.
+* `StatementRespects symA σ` : the statement is about empirical content
+  only. It does not tell apart two readings that differ only by a
+  convention with no empirical content.
+* `Meaningful M σ` : an admissible representation exists (`M` is
+  nonempty), and the truth value of `σ` is unchanged under every admissible
+  transformation, that is, the same under every admissible representation
+  in `M`, at every state.
+* `PhysicallyMeaningless M σ` : not meaningful.
+
+This file states and proves the criterion for any `M`. Which procedures
+belong to `M` for a given construct is a separate question, answered for
+GMST by the paper's Definition 3(ii) (see `Aggregation.lean`).
+
+## Results
+
+* `useful_iff_all_meaningful` : PTT Definition 8 holds if and only if some
+  admissible scale exists and every statement about empirical content is
+  meaningful.
+* `not_useful_iff` : PTT Definition 8 fails if and only if no admissible
+  scale exists or some statement about empirical content is physically
+  meaningless.
+* `valid_iff_all_meaningful`, `not_valid_iff` : the same for Definition 9.
+* `bridgman_iff_all_meaningful` : the Bridgman criterion and the
+  meaningfulness criterion are the same condition.
+* `meaningless_of_empty` : with no admissible representation, every
+  statement is physically meaningless.
+* `not_valid_iff_meaningless` : Definition 9 fails if and only if some
+  statement about empirical content is physically meaningless. One clause,
+  covering both cases: no admissible representation, or representations
+  that disagree.
+-/
+
+namespace PttClassical
+
+open PTT
+
+/-- A statement about a reading concerns empirical content only: it never
+tells apart two readings that differ only by a convention with no empirical
+content. -/
+def StatementRespects {R : Type*} (symA : Setoid R) (σ : R → Bool) : Prop :=
+  ∀ a b : R, symA.r a b → σ a = σ b
+
+/-- Suppes (1959), Suppes & Zinnes (1963), Roberts (1979): a statement is
+meaningful when an admissible representation exists (meaningfulness
+presupposes representation) and its truth value is unchanged under every
+admissible change of scale, at every state. -/
+def Meaningful {S R : Type*} (M : Set (S → R)) (σ : R → Bool) : Prop :=
+  M.Nonempty ∧ ∀ ⦃φ ψ : S → R⦄, φ ∈ M → ψ ∈ M → ∀ s : S, σ (φ s) = σ (ψ s)
+
+/-- A statement is physically meaningless when no admissible representation
+exists, or its truth value changes under some admissible change of scale,
+at some state. -/
+def PhysicallyMeaningless {S R : Type*} (M : Set (S → R)) (σ : R → Bool) :
+    Prop :=
+  ¬ Meaningful M σ
+
+/-- PTT Definition 8 (Useful probe) holds if and only if an admissible
+scale exists and every statement about empirical content is meaningful in
+the sense of Suppes (1959), Suppes & Zinnes (1963) and Roberts (1979). -/
+theorem useful_iff_all_meaningful {S R : Type*} (symA : Setoid R)
+    (M : Set (S → R)) :
+    Useful symA M ↔
+      M.Nonempty ∧ ∀ σ : R → Bool, StatementRespects symA σ → Meaningful M σ := by
+  constructor
+  · rintro ⟨hne, hinv⟩
+    refine ⟨hne, ?_⟩
+    intro σ hσ
+    refine ⟨hne, ?_⟩
+    intro φ ψ hφ hψ s
+    have h := hinv s (Quotient.lift σ hσ) hφ hψ
+    exact h
+  · rintro ⟨hne, hall⟩
+    refine ⟨hne, ?_⟩
+    intro s P φ ψ hφ hψ
+    have hresp : StatementRespects symA (fun r => P (Quotient.mk symA r)) := by
+      intro a b hab
+      have hq : Quotient.mk symA a = Quotient.mk symA b := Quotient.sound hab
+      exact congrArg P hq
+    exact (hall _ hresp).2 hφ hψ s
+
+/-- PTT Definition 8 fails if and only if no admissible scale exists or some
+statement about empirical content is physically meaningless. -/
+theorem not_useful_iff {S R : Type*} (symA : Setoid R) (M : Set (S → R)) :
+    ¬ Useful symA M ↔
+      M = ∅ ∨ ∃ σ : R → Bool, StatementRespects symA σ ∧ PhysicallyMeaningless M σ := by
+  rw [useful_iff_all_meaningful]
+  constructor
+  · intro h
+    by_cases hne : M.Nonempty
+    · right
+      by_contra hcon
+      apply h
+      refine ⟨hne, fun σ hσ => ?_⟩
+      by_contra hm
+      exact hcon ⟨σ, hσ, hm⟩
+    · left
+      exact Set.not_nonempty_iff_eq_empty.mp hne
+  · rintro (hempty | ⟨σ, hσ, hm⟩) ⟨hne, hall⟩
+    · rw [hempty] at hne
+      exact Set.not_nonempty_empty hne
+    · exact hm (hall σ hσ)
+
+/-- PTT Definition 9 (Scientifically valid probe), meaningfulness form. -/
+theorem valid_iff_all_meaningful {S R : Type*} (symA : Setoid R)
+    (M : Set (S → R)) :
+    Valid symA M ↔
+      M.Nonempty ∧ ∀ σ : R → Bool, StatementRespects symA σ → Meaningful M σ :=
+  useful_iff_all_meaningful symA M
+
+/-- PTT Definition 9 fails if and only if no admissible scale exists or some
+statement about empirical content is physically meaningless. -/
+theorem not_valid_iff {S R : Type*} (symA : Setoid R) (M : Set (S → R)) :
+    ¬ Valid symA M ↔
+      M = ∅ ∨ ∃ σ : R → Bool, StatementRespects symA σ ∧ PhysicallyMeaningless M σ :=
+  not_useful_iff symA M
+
+/-- Meaningfulness presupposes representation: with no admissible
+representation, every statement is physically meaningless. -/
+theorem meaningless_of_empty {S R : Type*} (M : Set (S → R)) (h : M = ∅)
+    (σ : R → Bool) : PhysicallyMeaningless M σ := by
+  rintro ⟨hne, -⟩
+  rw [h] at hne
+  exact Set.not_nonempty_empty hne
+
+/-- PTT Definition 9 fails if and only if some statement about empirical
+content is physically meaningless, in the sense of Suppes (1959), Suppes &
+Zinnes (1963) and Roberts (1979). One clause covers both cases: no
+admissible representation (every statement is then meaningless), or
+admissible representations that disagree. -/
+theorem not_valid_iff_meaningless {S R : Type*} (symA : Setoid R)
+    (M : Set (S → R)) :
+    ¬ Valid symA M ↔
+      ∃ σ : R → Bool, StatementRespects symA σ ∧ PhysicallyMeaningless M σ := by
+  rw [not_valid_iff]
+  constructor
+  · rintro (hempty | hσ)
+    · exact ⟨fun _ => true, fun _ _ _ => rfl, meaningless_of_empty M hempty _⟩
+    · exact hσ
+  · intro hσ
+    exact Or.inr hσ
+
+/-- The Bridgman (1927) operational criterion and the Suppes-Zinnes-Roberts
+meaningfulness criterion are the same condition. -/
+theorem bridgman_iff_all_meaningful {S R : Type*} (symA : Setoid R)
+    (M : Set (S → R)) :
+    BridgmanCriterion symA M ↔
+      M.Nonempty ∧ ∀ σ : R → Bool, StatementRespects symA σ → Meaningful M σ :=
+  (useful_iff_bridgman symA M).symm.trans (useful_iff_all_meaningful symA M)
+
+end PttClassical
+
+#print axioms PttClassical.useful_iff_all_meaningful
+#print axioms PttClassical.not_useful_iff
+#print axioms PttClassical.bridgman_iff_all_meaningful
+#print axioms PttClassical.meaningless_of_empty
+#print axioms PttClassical.not_valid_iff_meaningless
+
+===== FILE: https://raw.githubusercontent.com/cohler/ptt-classical/82ab4a7b14e82592f3421fb117fdda1ad70f3367/PttClassical/Thermo.lean =====
+import Ptt
+
+set_option linter.style.header false
+
+/-!
+# Zeroth Law and Clausius Second Law: deriving `RequiresGlobalScalar`
+
+The PTT paper's Lean formalization (Appendix A.2) does not derive the
+thermodynamics. It takes the physics as the hypothesis
+`PTT.RequiresGlobalScalar`. This file derives that hypothesis from the
+classical laws and chains it into `PTT.corollary_one`.
+
+## Classical sources
+
+* J. C. Maxwell, *Theory of Heat*, Longmans, Green, London, 1871:
+
+  > "If when two bodies are placed in thermal communication, one of the two
+  > bodies loses heat, and the other gains heat, that body which gives out
+  > heat is said to have a higher temperature than that which receives heat
+  > from it."
+
+  > "If when two bodies are placed in thermal communication neither of them
+  > loses or gains heat, the two bodies are said to have equal temperature or
+  > the same temperature. The two bodies are then said to be in thermal
+  > equilibrium."
+
+  > "Bodies whose temperatures are equal to that of the same body have
+  > themselves equal temperatures."
+
+* M. Planck, *Treatise on Thermodynamics*, 1897 (English translation 1903):
+
+  > "If a body, A, be in thermal equilibrium with two other bodies, B and C,
+  > then B and C are in thermal equilibrium with one another."
+
+* R. Clausius, *Annalen der Physik* 93 (1854); English translation,
+  *Philosophical Magazine* (1856):
+
+  > "Heat can never pass from a colder to a warmer body without some other
+  > change, connected therewith, occurring at the same time."
+
+## Premises, each in its classical form
+
+A reference body at temperature `θ` is placed in thermal contact with the
+system S at point `x`, where the local temperature is `T x`.
+
+* `heatOut x θ` : heat passes spontaneously from S at `x` into the
+  reference body.
+* `heatIn x θ` : heat passes spontaneously from the reference body into S
+  at `x`.
+
+1. Thermal equilibrium (Maxwell's definition): S at `x` and the reference
+   body are in thermal equilibrium when neither loses or gains heat,
+   that is, `¬ heatOut x θ ∧ ¬ heatIn x θ`.
+2. Zeroth Law (Maxwell, Planck): at equal temperatures, `T x = θ`, they
+   are in thermal equilibrium.
+3. Clausius (as in the PTT paper's proof of Theorem 2(a)): the absence of
+   spontaneous transfer of energy as heat across a point of contact
+   requires equal temperatures; and energy never passes spontaneously as
+   heat from the colder side to the warmer side.
+4. Operational meaning of "θ is the temperature of S" (PTT paper, Section 5):
+   a reference body at `θ` is in thermal equilibrium with S wherever it
+   touches S.
+
+## Results
+
+* `heat_flows_hot_to_cold` : unequal temperatures at a contact force heat
+  to pass, from the warmer side to the colder side.
+* `nonEquilibrium_iff_no_temperature` : PTT's `NonEquilibrium` holds exactly
+  when no value `θ` is the temperature of S.
+* `nonEquilibrium_iff_heat_flows` : equivalently, for every `θ`, a reference
+  body at `θ` exchanges heat with S at some point.
+* `requiresGlobalScalar_iff_reports_temperature` : `PTT.RequiresGlobalScalar`
+  holds exactly when every admissible mapping reports, in every state, the
+  temperature of S in the sense of premise 4. DERIVED, not assumed.
+* `not_valid_of_classical`, `not_tethered_of_classical` : the full chain
+  from the classical laws to PTT's conclusion.
+-/
+
+namespace PttClassical
+
+open PTT
+
+/-- Maxwell (1871): S at point `x` and a reference body at `θ` are in
+thermal equilibrium when neither loses or gains heat. -/
+abbrev ThermalEquilibriumAt {Ω : Type*} (heatOut heatIn : Ω → ℝ → Prop)
+    (x : Ω) (θ : ℝ) : Prop :=
+  ¬ heatOut x θ ∧ ¬ heatIn x θ
+
+/-- Thermal contact between a system with local temperature field `T` on
+points `Ω` and a reference body at any temperature `θ`, obeying the Zeroth
+Law and the Clausius form of the Second Law. -/
+structure ThermalContact (Ω : Type*) (T : PTT.Field Ω) where
+  /-- Heat passes spontaneously from S at `x` into the reference body at `θ`. -/
+  heatOut : Ω → ℝ → Prop
+  /-- Heat passes spontaneously from the reference body at `θ` into S at `x`. -/
+  heatIn : Ω → ℝ → Prop
+  /-- Zeroth Law (Maxwell 1871, Planck 1897): bodies at equal temperature in
+  thermal contact are in thermal equilibrium. -/
+  zeroth : ∀ (x : Ω) (θ : ℝ), T x = θ → ThermalEquilibriumAt heatOut heatIn x θ
+  /-- Clausius form of the Second Law, as used in the PTT paper's proof of
+  Theorem 2(a): the absence of spontaneous transfer of energy as heat across
+  a point of thermal contact requires equal temperatures on the two sides. -/
+  clausius_equal : ∀ (x : Ω) (θ : ℝ),
+    ThermalEquilibriumAt heatOut heatIn x θ → T x = θ
+  /-- Clausius (1854): heat never passes spontaneously from S at `x` into a
+  warmer reference body. -/
+  clausius_out : ∀ (x : Ω) (θ : ℝ), heatOut x θ → ¬ T x < θ
+  /-- Clausius (1854): heat never passes spontaneously from the reference
+  body into a warmer point of S. -/
+  clausius_in : ∀ (x : Ω) (θ : ℝ), heatIn x θ → ¬ θ < T x
+
+variable {Ω : Type*} {T : PTT.Field Ω}
+
+/-- Zeroth Law and Clausius together: thermal equilibrium at a contact holds
+exactly when the temperatures are equal. -/
+theorem ThermalContact.equilibrium_iff (C : ThermalContact Ω T) (x : Ω) (θ : ℝ) :
+    ThermalEquilibriumAt C.heatOut C.heatIn x θ ↔ T x = θ :=
+  ⟨C.clausius_equal x θ, C.zeroth x θ⟩
+
+/-- Unequal temperatures at a contact: heat passes one way or the other. -/
+theorem heat_flows_of_ne (C : ThermalContact Ω T) {x : Ω} {θ : ℝ}
+    (h : T x ≠ θ) : C.heatOut x θ ∨ C.heatIn x θ := by
+  by_contra hno
+  apply h
+  apply (C.equilibrium_iff x θ).mp
+  exact And.intro (fun ho => hno (Or.inl ho)) (fun hi => hno (Or.inr hi))
+
+/-- Unequal temperatures at a contact force heat to pass, and it passes
+from the warmer side to the colder side, never the reverse. -/
+theorem heat_flows_hot_to_cold (C : ThermalContact Ω T) {x : Ω} {θ : ℝ}
+    (h : T x ≠ θ) :
+    (θ < T x ∧ C.heatOut x θ ∧ ¬ C.heatIn x θ) ∨
+      (T x < θ ∧ C.heatIn x θ ∧ ¬ C.heatOut x θ) := by
+  have hflow := heat_flows_of_ne C h
+  rcases lt_or_gt_of_ne h with hlt | hgt
+  · right
+    have hno : ¬ C.heatOut x θ := fun ho => C.clausius_out x θ ho hlt
+    refine ⟨hlt, ?_, hno⟩
+    rcases hflow with ho | hi
+    · exact absurd ho hno
+    · exact hi
+  · left
+    have hni : ¬ C.heatIn x θ := fun hi => C.clausius_in x θ hi hgt
+    refine ⟨hgt, ?_, hni⟩
+    rcases hflow with ho | hi
+    · exact ho
+    · exact absurd hi hni
+
+/-- Premise 4 (PTT paper, Section 5): `θ` is the temperature of S when a
+reference body at `θ` is in thermal equilibrium with S wherever it touches
+S. -/
+def IsTemperatureOf (C : ThermalContact Ω T) (θ : ℝ) : Prop :=
+  ∀ x : Ω, ThermalEquilibriumAt C.heatOut C.heatIn x θ
+
+/-- By the Zeroth Law, `θ` is the temperature of S exactly when the local
+temperature equals `θ` at every point. -/
+theorem isTemperatureOf_iff (C : ThermalContact Ω T) (θ : ℝ) :
+    IsTemperatureOf C θ ↔ ∀ x : Ω, T x = θ := by
+  constructor
+  · intro h x
+    exact (C.equilibrium_iff x θ).mp (h x)
+  · intro h x
+    exact (C.equilibrium_iff x θ).mpr (h x)
+
+/-- PTT's `NonEquilibrium` (the field takes different values at two points)
+holds exactly when no value is the temperature of S. -/
+theorem nonEquilibrium_iff_no_temperature (C : ThermalContact Ω T) :
+    NonEquilibrium T ↔ ∀ θ : ℝ, ¬ IsTemperatureOf C θ := by
+  constructor
+  · rintro ⟨x, y, hxy⟩ θ hθ
+    have hall := (isTemperatureOf_iff C θ).mp hθ
+    exact hxy ((hall x).trans (hall y).symm)
+  · intro h
+    by_contra hcon
+    unfold NonEquilibrium at hcon
+    push Not at hcon
+    rcases isEmpty_or_nonempty Ω with hΩ | hΩ'
+    · apply h 0
+      rw [isTemperatureOf_iff]
+      intro x
+      exact (@IsEmpty.false Ω hΩ x).elim
+    · have x₀ : Ω := Classical.choice hΩ'
+      apply h (T x₀)
+      rw [isTemperatureOf_iff]
+      intro x
+      exact hcon x x₀
+
+/-- PTT's `NonEquilibrium` holds exactly when, for every value `θ`, a
+reference body at `θ` exchanges heat with S at some point. -/
+theorem nonEquilibrium_iff_heat_flows (C : ThermalContact Ω T) :
+    NonEquilibrium T ↔ ∀ θ : ℝ, ∃ x : Ω, C.heatOut x θ ∨ C.heatIn x θ := by
+  rw [nonEquilibrium_iff_no_temperature C]
+  refine forall_congr' fun θ => ?_
+  constructor
+  · intro h
+    by_contra hcon
+    push Not at hcon
+    exact h hcon
+  · rintro ⟨x, hx⟩ hT
+    obtain ⟨ho, hi⟩ := hT x
+    rcases hx with h1 | h1
+    · exact ho h1
+    · exact hi h1
+
+/-- `PTT.RequiresGlobalScalar` holds exactly when every admissible mapping
+reports, in every state, the temperature of S in the operational sense of
+premise 4. The hypothesis of PTT Appendix A.2 is DERIVED here. -/
+theorem requiresGlobalScalar_iff_reports_temperature {S : Type*}
+    (fieldOf : S → PTT.Field Ω) (contact : ∀ s : S, ThermalContact Ω (fieldOf s))
+    (M : Set (S → ℝ)) :
+    RequiresGlobalScalar fieldOf M ↔
+      ∀ φ ∈ M, ∀ s : S, IsTemperatureOf (contact s) (φ s) := by
+  constructor
+  · intro hreq φ hφ s
+    obtain ⟨T_star, heq, hall⟩ := hreq φ hφ s
+    rw [isTemperatureOf_iff, heq]
+    exact hall
+  · intro hrep φ hφ s
+    exact ⟨φ s, rfl, (isTemperatureOf_iff (contact s) (φ s)).mp (hrep φ hφ s)⟩
+
+/-- Full chain. Zeroth Law and Clausius Second Law, a non-equilibrium state,
+and admissible mappings that report the temperature of S: the construct is
+not a scientifically valid probe (PTT Definition 9). -/
+theorem not_valid_of_classical {S : Type*}
+    (fieldOf : S → PTT.Field Ω) (contact : ∀ s : S, ThermalContact Ω (fieldOf s))
+    (s₀ : S) (hne : NonEquilibrium (fieldOf s₀)) (M : Set (S → ℝ))
+    (hrep : ∀ φ ∈ M, ∀ s : S, IsTemperatureOf (contact s) (φ s)) :
+    ¬ Valid (eqSetoid ℝ) M :=
+  corollary_one fieldOf s₀ hne M
+    ((requiresGlobalScalar_iff_reports_temperature fieldOf contact M).mpr hrep)
+
+/-- Full chain, tether form: the construct is not tethered (PTT
+Definition 10). -/
+theorem not_tethered_of_classical {S : Type*}
+    (fieldOf : S → PTT.Field Ω) (contact : ∀ s : S, ThermalContact Ω (fieldOf s))
+    (s₀ : S) (hne : NonEquilibrium (fieldOf s₀)) (M : Set (S → ℝ))
+    (hrep : ∀ φ ∈ M, ∀ s : S, IsTemperatureOf (contact s) (φ s)) :
+    ¬ Tethered (eqSetoid ℝ) M :=
+  (thermodynamic_application fieldOf s₀ hne M
+    ((requiresGlobalScalar_iff_reports_temperature fieldOf contact M).mpr hrep)).1
+
+/-- Full chain stated with heat flow instead of `NonEquilibrium`: if in some
+state every candidate reference temperature exchanges heat with S
+somewhere, the construct is not a scientifically valid probe. -/
+theorem not_valid_of_heat_flow {S : Type*}
+    (fieldOf : S → PTT.Field Ω) (contact : ∀ s : S, ThermalContact Ω (fieldOf s))
+    (s₀ : S)
+    (hflow : ∀ θ : ℝ, ∃ x : Ω, (contact s₀).heatOut x θ ∨ (contact s₀).heatIn x θ)
+    (M : Set (S → ℝ))
+    (hrep : ∀ φ ∈ M, ∀ s : S, IsTemperatureOf (contact s) (φ s)) :
+    ¬ Valid (eqSetoid ℝ) M :=
+  not_valid_of_classical fieldOf contact s₀
+    ((nonEquilibrium_iff_heat_flows (contact s₀)).mpr hflow) M hrep
+
+end PttClassical
+
+#print axioms PttClassical.heat_flows_hot_to_cold
+#print axioms PttClassical.nonEquilibrium_iff_heat_flows
+#print axioms PttClassical.requiresGlobalScalar_iff_reports_temperature
+#print axioms PttClassical.not_valid_of_classical
+#print axioms PttClassical.not_valid_of_heat_flow
+
+===== FILE: https://raw.githubusercontent.com/cohler/ptt-classical/82ab4a7b14e82592f3421fb117fdda1ad70f3367/PttClassical/Aggregation.lean =====
+import PttClassical.Meaningfulness
+
+set_option linter.style.header false
+
+/-!
+# Aggregator choice: PTT Definition 3(ii), Assumption 2, Theorem 2(b)
+
+`ptt-lean` encodes the thermodynamic route to non-validity through the
+hypothesis `RequiresGlobalScalar`. The PTT paper has a second route that
+does not mention temperature at all, and that route is formalized here.
+
+## The paper's text
+
+* Definition 3(ii): an admissible operational mapping has any aggregation
+  operator uniquely fixed by the governing laws, up to empirical-content
+  equivalence.
+* Definition 5: two mappings are equivalent when they have the same image
+  in the quotient space, `ind symA φ = ind symA ψ` (`PTT.equivMap`).
+* Assumption 2: the construction of the construct requires choosing an
+  aggregation operator from a family of possible aggregators.
+* Theorem 2(b): no map satisfies Definition 3, so the set of admissible
+  mappings is empty.
+
+## Vocabulary
+
+* `Agg` : aggregation operators (choices of grid, area weights, baseline,
+  infilling, station selection, and so on).
+* `build : Agg → S → R` : the mapping obtained by using aggregator `a`.
+* `F : Set Agg` : a set of aggregators for one construct; with `F` the
+  set the physical laws permit for that construct (Definition 3(i)), see
+  `admissibleDef3_iff_permitted_and_independent`.
+* `AggEquiv symA build a b` : aggregators `a` and `b` give equivalent
+  mappings in the sense of Definition 5.
+* `AdmissibleDef3 symA build F φ` : `φ` is built with an aggregator in `F`
+  that is equivalent to every aggregator in `F`, that is, the value is the
+  same whichever member of `F` is used, up to empirical-content equivalence
+  (Definition 3(ii)).
+* `RequiresAggregatorChoice symA build F` : `F` contains two
+  aggregators that are NOT equivalent (Assumption 2).
+
+## Results
+
+* `admissibleMaps_eq_empty` : under Assumption 2 no mapping satisfies
+  Definition 3(ii). The set of admissible mappings is empty (Theorem 2(b)).
+* `useful_iff_fixed_by_laws` : a construct built by aggregation is a useful
+  probe (Definition 8) EXACTLY when `F` is nonempty and all its members
+  agree up to equivalence. The criterion is not rigged: a set of agreeing
+  aggregators passes.
+* `not_useful_of_aggregator_choice`, `not_valid_of_aggregator_choice`,
+  `not_tethered_of_aggregator_choice` : under Assumption 2 the construct is
+  not useful, not valid, not tethered.
+
+This route does not depend on whether the construct is called a
+temperature, an index, or anything else, and it does not depend on whether
+two available aggregators happen to give different numbers in some state:
+a chosen aggregator is not admissible at all.
+-/
+
+namespace PttClassical
+
+open PTT
+
+variable {S R Agg : Type*}
+
+/-- Aggregators `a` and `b` give mappings that are equivalent in the sense
+of PTT Definition 5. -/
+def AggEquiv (symA : Setoid R) (build : Agg → S → R) (a b : Agg) : Prop :=
+  equivMap symA (build a) (build b)
+
+/-- PTT Definition 3(ii): `φ` is built with an aggregator in `F` that is
+equivalent to every member of `F`, up to empirical-content equivalence. -/
+def AdmissibleDef3 (symA : Setoid R) (build : Agg → S → R) (F : Set Agg)
+    (φ : S → R) : Prop :=
+  ∃ a ∈ F, φ = build a ∧ ∀ b ∈ F, AggEquiv symA build a b
+
+/-- Classical realism, the clause "independent of human description or
+choice": with `P` the aggregators the physical laws permit (Definition
+3(i)), the value does not depend on which permitted aggregator, that is,
+which description, a person chooses. -/
+def IndependentOfChoice (symA : Setoid R) (build : Agg → S → R) (P : Set Agg) :
+    Prop :=
+  ∀ a ∈ P, ∀ b ∈ P, AggEquiv symA build a b
+
+/-- Definition 3(ii) DERIVED from Definition 3(i) and classical realism.
+With `P` the aggregators the physical laws permit, a mapping satisfies
+Definition 3(ii) exactly when it is built with a permitted aggregator
+(Definition 3(i)) and its value is independent of which permitted
+aggregator is chosen (classical realism). -/
+theorem admissibleDef3_iff_permitted_and_independent (symA : Setoid R)
+    (build : Agg → S → R) (P : Set Agg) (φ : S → R) :
+    AdmissibleDef3 symA build P φ ↔
+      (∃ a ∈ P, φ = build a) ∧ IndependentOfChoice symA build P := by
+  constructor
+  · rintro ⟨a, ha, hφ, hall⟩
+    refine ⟨⟨a, ha, hφ⟩, ?_⟩
+    intro b hb c hc
+    have hab : AggEquiv symA build a b := hall b hb
+    have hac : AggEquiv symA build a c := hall c hc
+    unfold AggEquiv equivMap at hab hac ⊢
+    exact hab.symm.trans hac
+  · rintro ⟨⟨a, ha, hφ⟩, hind⟩
+    exact ⟨a, ha, hφ, fun b hb => hind a ha b hb⟩
+
+/-- The set of mappings admissible under Definition 3(ii). -/
+def admissibleMaps (symA : Setoid R) (build : Agg → S → R) (F : Set Agg) :
+    Set (S → R) :=
+  {φ | AdmissibleDef3 symA build F φ}
+
+/-- `F` contains two aggregators that are not
+equivalent, so the construction requires a choice. -/
+def RequiresAggregatorChoice (symA : Setoid R) (build : Agg → S → R)
+    (F : Set Agg) : Prop :=
+  ∃ a ∈ F, ∃ b ∈ F, ¬ AggEquiv symA build a b
+
+/-- PTT Theorem 2(b), aggregation form: under Assumption 2 no mapping is
+admissible. -/
+theorem admissibleMaps_eq_empty (symA : Setoid R) (build : Agg → S → R)
+    (F : Set Agg) (h : RequiresAggregatorChoice symA build F) :
+    admissibleMaps symA build F = ∅ := by
+  ext φ
+  simp only [Set.mem_empty_iff_false, iff_false]
+  rintro ⟨a, -, -, hall⟩
+  obtain ⟨b, hb, c, hc, hbc⟩ := h
+  apply hbc
+  have hab : AggEquiv symA build a b := hall b hb
+  have hac : AggEquiv symA build a c := hall c hc
+  unfold AggEquiv equivMap at hab hac ⊢
+  exact hab.symm.trans hac
+
+/-- A construct built by aggregation is a useful probe (Definition 8)
+exactly when `F` is nonempty and all its members agree up to equivalence. -/
+theorem useful_iff_fixed_by_laws (symA : Setoid R) (build : Agg → S → R)
+    (F : Set Agg) :
+    Useful symA (admissibleMaps symA build F) ↔
+      F.Nonempty ∧ ¬ RequiresAggregatorChoice symA build F := by
+  constructor
+  · intro hU
+    have hne := hU.1
+    refine ⟨?_, fun h => ?_⟩
+    · obtain ⟨φ, a, ha, -, -⟩ := hne
+      exact ⟨a, ha⟩
+    · rw [admissibleMaps_eq_empty symA build F h] at hne
+      exact Set.not_nonempty_empty hne
+  · rintro ⟨⟨a, ha⟩, hfix⟩
+    have hall : ∀ b ∈ F, ∀ c ∈ F, AggEquiv symA build b c := by
+      intro b hb c hc
+      by_contra hbc
+      exact hfix ⟨b, hb, c, hc, hbc⟩
+    refine ⟨⟨build a, a, ha, rfl, fun b hb => hall a ha b hb⟩, ?_⟩
+    intro s P φ ψ hφ hψ
+    obtain ⟨b, hb, rfl, -⟩ := hφ
+    obtain ⟨c, hc, rfl, -⟩ := hψ
+    have hbc : AggEquiv symA build b c := hall b hb c hc
+    unfold AggEquiv equivMap at hbc
+    rw [hbc]
+
+/-- Under Assumption 2 the construct is not a useful probe (Definition 8). -/
+theorem not_useful_of_aggregator_choice (symA : Setoid R) (build : Agg → S → R)
+    (F : Set Agg) (h : RequiresAggregatorChoice symA build F) :
+    ¬ Useful symA (admissibleMaps symA build F) := fun hU =>
+  ((useful_iff_fixed_by_laws symA build F).mp hU).2 h
+
+/-- Under Assumption 2 the construct is not a scientifically valid probe
+(Definition 9). -/
+theorem not_valid_of_aggregator_choice (symA : Setoid R) (build : Agg → S → R)
+    (F : Set Agg) (h : RequiresAggregatorChoice symA build F) :
+    ¬ Valid symA (admissibleMaps symA build F) :=
+  not_useful_of_aggregator_choice symA build F h
+
+/-- Under Assumption 2 the construct is not tethered (Definition 10). -/
+theorem not_tethered_of_aggregator_choice (symA : Setoid R)
+    (build : Agg → S → R) (F : Set Agg)
+    (h : RequiresAggregatorChoice symA build F) :
+    ¬ Tethered symA (admissibleMaps symA build F) := fun hT =>
+  not_useful_of_aggregator_choice symA build F h
+    ((physical_tether symA _).mpr hT)
+
+/-- Route B is Bridgman's criterion itself. Take the concept to be the set of
+all aggregation operations in `F` (Bridgman 1927: the concept
+is synonymous with its set of operations). Bridgman's criterion for ONE
+concept holds exactly when all aggregators in `F` agree up to equivalence.
+Under Assumption 2 it fails. No PTT definition is used in the statement. -/
+theorem bridgman_on_all_aggregators (symA : Setoid R) (build : Agg → S → R)
+    (F : Set Agg) :
+    BridgmanCriterion symA (build '' F) ↔
+      F.Nonempty ∧ ¬ RequiresAggregatorChoice symA build F := by
+  constructor
+  · rintro ⟨⟨φ, a, ha, -⟩, hagree⟩
+    refine ⟨⟨a, ha⟩, ?_⟩
+    rintro ⟨b, hb, c, hc, hbc⟩
+    apply hbc
+    unfold AggEquiv equivMap
+    funext s
+    exact (ind_eq_iff symA (build b) (build c) s).mpr
+      (hagree ⟨b, hb, rfl⟩ ⟨c, hc, rfl⟩ s)
+  · rintro ⟨⟨a, ha⟩, hfix⟩
+    refine ⟨⟨build a, a, ha, rfl⟩, ?_⟩
+    rintro φ ψ ⟨b, hb, rfl⟩ ⟨c, hc, rfl⟩ s
+    have hbc : AggEquiv symA build b c := by
+      by_contra h
+      exact hfix ⟨b, hb, c, hc, h⟩
+    unfold AggEquiv equivMap at hbc
+    exact (ind_eq_iff symA (build b) (build c) s).mp (congrFun hbc s)
+
+/-- Under Assumption 2, the operations that compute the construct do not
+define one concept in Bridgman's sense. -/
+theorem not_bridgman_of_aggregator_choice (symA : Setoid R)
+    (build : Agg → S → R) (F : Set Agg)
+    (h : RequiresAggregatorChoice symA build F) :
+    ¬ BridgmanCriterion symA (build '' F) := fun hB =>
+  ((bridgman_on_all_aggregators symA build F).mp hB).2 h
+
+/-- Route B without Definition 3(ii). Let `F` be the procedures that are
+presented as computing the same quantity (an observation, not a law). If two
+of them are not equivalent, then some statement about empirical content has
+a truth value that depends on which procedure is used: it is physically
+meaningless in the sense of Suppes (1959), Suppes & Zinnes (1963) and
+Roberts (1979). -/
+theorem meaningless_of_aggregator_choice (symA : Setoid R) (build : Agg → S → R)
+    (F : Set Agg) (h : RequiresAggregatorChoice symA build F) :
+    ∃ σ : R → Bool, StatementRespects symA σ ∧ PhysicallyMeaningless (build '' F) σ := by
+  have hnotU : ¬ Useful symA (build '' F) := fun hU =>
+    not_bridgman_of_aggregator_choice symA build F h ((useful_iff_bridgman symA _).mp hU)
+  rcases (not_useful_iff symA (build '' F)).mp hnotU with hempty | hσ
+  · exfalso
+    obtain ⟨a, ha, -⟩ := h
+    have hmem : build a ∈ build '' F := ⟨a, ha, rfl⟩
+    rw [hempty] at hmem
+    exact (Set.mem_empty_iff_false _).mp hmem
+  · exact hσ
+
+/-- Route B without Definition 3(ii): the set of procedures presented as
+computing the construct is not a valid probe (Definition 9). -/
+theorem not_valid_image_of_aggregator_choice (symA : Setoid R)
+    (build : Agg → S → R) (F : Set Agg)
+    (h : RequiresAggregatorChoice symA build F) :
+    ¬ Valid symA (build '' F) := fun hV =>
+  not_bridgman_of_aggregator_choice symA build F h ((valid_iff_bridgman symA _).mp hV)
+
+/-- Definition 3(ii) adds no postulate to classical science. A construct
+built by aggregation satisfies PTT Definition 8 under Definition 3(ii)
+exactly when the operations in `F` satisfy Bridgman's (1927)
+operational criterion. -/
+theorem useful_def3_iff_bridgman (symA : Setoid R) (build : Agg → S → R)
+    (F : Set Agg) :
+    Useful symA (admissibleMaps symA build F) ↔ BridgmanCriterion symA (build '' F) :=
+  (useful_iff_fixed_by_laws symA build F).trans
+    (bridgman_on_all_aggregators symA build F).symm
+
+/-- Classical realism, single-valuedness (PTT Definition 3(ii), Remark 4).
+If the construct requires a choice between aggregators that are not
+equivalent, then some physical state is assigned two values that differ in
+empirical content, one for each choice: the construct is not single-valued
+on the physical states. -/
+theorem not_single_valued_of_aggregator_choice (symA : Setoid R)
+    (build : Agg → S → R) (F : Set Agg)
+    (h : RequiresAggregatorChoice symA build F) :
+    ∃ a ∈ F, ∃ b ∈ F, ∃ s : S, ind symA (build a) s ≠ ind symA (build b) s := by
+  obtain ⟨a, ha, b, hb, hab⟩ := h
+  refine ⟨a, ha, b, hb, ?_⟩
+  by_contra hall
+  push Not at hall
+  apply hab
+  unfold AggEquiv equivMap
+  funext s
+  exact hall s
+
+/-- The construct published under one name: every pair (physical state,
+value) produced by any of the procedures in `M`. -/
+def graphOf (M : Set (S → R)) : Set (S × R) :=
+  {p | ∃ φ ∈ M, p.2 = φ p.1}
+
+/-- Single-valuedness (classical realism, PTT Remark 4): one value for one
+physical state. Any two values the construct gives at the same physical
+state are equal, up to empirical-content equivalence. -/
+def SingleValued (symA : Setoid R) (G : Set (S × R)) : Prop :=
+  ∀ (s : S) (v w : R), (s, v) ∈ G → (s, w) ∈ G → symA.r v w
+
+/-- Bridgman's criterion is single-valuedness of the construct. -/
+theorem bridgman_iff_singleValued (symA : Setoid R) (M : Set (S → R)) :
+    BridgmanCriterion symA M ↔ M.Nonempty ∧ SingleValued symA (graphOf M) := by
+  constructor
+  · rintro ⟨hne, hagree⟩
+    refine ⟨hne, ?_⟩
+    rintro s v w ⟨φ, hφ, hv⟩ ⟨ψ, hψ, hw⟩
+    dsimp only at hv hw
+    subst hv
+    subst hw
+    exact hagree hφ hψ s
+  · rintro ⟨hne, hsv⟩
+    refine ⟨hne, ?_⟩
+    intro φ ψ hφ hψ s
+    exact hsv s (φ s) (ψ s) ⟨φ, hφ, rfl⟩ ⟨ψ, hψ, rfl⟩
+
+/-- PTT Definition 8 (and so Definition 9) is single-valuedness: a construct
+is a useful probe exactly when it has an admissible mapping and gives one
+value for one physical state. -/
+theorem useful_iff_singleValued (symA : Setoid R) (M : Set (S → R)) :
+    Useful symA M ↔ M.Nonempty ∧ SingleValued symA (graphOf M) :=
+  (useful_iff_bridgman symA M).trans (bridgman_iff_singleValued symA M)
+
+/-- A construct computed by aggregators that are not equivalent is not
+single-valued: some physical state receives two values. -/
+theorem not_singleValued_of_aggregator_choice (symA : Setoid R)
+    (build : Agg → S → R) (F : Set Agg)
+    (h : RequiresAggregatorChoice symA build F) :
+    ¬ SingleValued symA (graphOf (build '' F)) := by
+  intro hsv
+  obtain ⟨a, ha, b, hb, s, hs⟩ := not_single_valued_of_aggregator_choice symA build F h
+  apply hs
+  apply (ind_eq_iff symA (build a) (build b) s).mpr
+  exact hsv s (build a s) (build b s) ⟨build a, ⟨a, ha, rfl⟩, rfl⟩
+    ⟨build b, ⟨b, hb, rfl⟩, rfl⟩
+
+/-- Classical realism applied to ONE quantity `q`: every permitted
+aggregator is a description of `q`, so it returns `q`'s single value at
+every state, up to empirical-content equivalence. -/
+def DescribesQuantity (symA : Setoid R) (build : Agg → S → R) (P : Set Agg)
+    (q : S → R) : Prop :=
+  ∀ a ∈ P, ∀ s, symA.r (build a s) (q s)
+
+/-- `IndependentOfChoice` says exactly that all permitted aggregators are
+descriptions of one and the same quantity. Agreement between permitted
+aggregators is not an extra demand: it is what "the same quantity,
+independent of description" means. -/
+theorem independentOfChoice_iff_one_quantity (symA : Setoid R)
+    (build : Agg → S → R) (P : Set Agg) (hP : P.Nonempty) :
+    IndependentOfChoice symA build P ↔
+      ∃ q : S → R, DescribesQuantity symA build P q := by
+  constructor
+  · intro h
+    obtain ⟨a₀, ha₀⟩ := hP
+    refine ⟨build a₀, fun a ha s => ?_⟩
+    have h' : ind symA (build a) = ind symA (build a₀) := h a ha a₀ ha₀
+    exact (ind_eq_iff symA (build a) (build a₀) s).mp (congrFun h' s)
+  · rintro ⟨q, hq⟩ a ha b hb
+    change ind symA (build a) = ind symA (build b)
+    funext s
+    apply (ind_eq_iff symA (build a) (build b) s).mpr
+    exact symA.iseqv.trans (hq a ha s) (symA.iseqv.symm (hq b hb s))
+
+/-- Under aggregator choice the aggregators do not describe one quantity:
+no `q` exists that every one of them returns. -/
+theorem no_single_quantity_of_aggregator_choice (symA : Setoid R)
+    (build : Agg → S → R) (F : Set Agg)
+    (h : RequiresAggregatorChoice symA build F) :
+    ¬ ∃ q : S → R, DescribesQuantity symA build F q := by
+  rintro ⟨q, hq⟩
+  obtain ⟨a, ha, b, hb, hab⟩ := h
+  exact hab ((independentOfChoice_iff_one_quantity symA build F ⟨a, ha⟩).mpr
+    ⟨q, hq⟩ a ha b hb)
+
+end PttClassical
+
+===== FILE: https://raw.githubusercontent.com/cohler/ptt-classical/82ab4a7b14e82592f3421fb117fdda1ad70f3367/PttClassical/Properties.lean =====
+import Mathlib
+import PttClassical.Thermo
+
+set_option linter.style.header false
+
+/-!
+# GMST is not energy, not entropy, not a local value
+
+Every published GMST is an area-weighted mean of a surface temperature
+field over a finite grid (anomalies differ from this by a fixed baseline,
+which changes none of the results below). A parcel of constant heat
+capacity `c` at temperature `T` has internal energy `c T` and entropy
+`c log T`, each up to a constant.
+
+Results:
+
+* `mean_not_local_value` : the area-weighted mean is not the value of the
+  field at any fixed point.
+* `mean_does_not_determine_additive`, `additive_not_function_of_mean` : two
+  states with the same area-weighted mean can have different internal
+  energy; internal energy is not a function of GMST.
+* `additive_does_not_determine_mean`, `mean_not_function_of_additive` : two
+  states with the same internal energy can have different area-weighted
+  means; GMST is not a function of internal energy.
+* `same_energy_entropy_different_mean`,
+  `mean_not_function_of_energy_entropy` : two states with the same internal
+  energy and the same entropy can have different area-weighted means; GMST
+  is not a function of internal energy and entropy.
+
+The energy and entropy results need only that area and heat capacity are
+not proportional across the surface: at some two locations `x`, `y`, the
+heat capacity per unit area differs, `w x * a y ≠ w y * a x` (for example,
+an ocean grid box and a dry-land grid box).
+-/
+
+namespace PttClassical
+
+open PTT
+
+variable {Ω : Type*} [Fintype Ω]
+
+/-- Area-weighted mean of a field over a finite grid with areas `a`. -/
+noncomputable def wmean (a : Ω → ℝ) (T : PTT.Field Ω) : ℝ :=
+  (∑ z, a z * T z) / (∑ z, a z)
+
+/-- An extensive quantity, additive over parts with physical weights `w`.
+With `w z` the heat capacity of parcel `z`, this is internal energy
+relative to a reference state. -/
+noncomputable def additive (w : Ω → ℝ) (T : PTT.Field Ω) : ℝ :=
+  ∑ z, w z * T z
+
+/-- The field equal to `a y` at `x`, to `-a x` at `y`, and to zero
+elsewhere. -/
+noncomputable def dipole [DecidableEq Ω] (a : Ω → ℝ) (x y : Ω) : PTT.Field Ω :=
+  fun z => (if z = x then a y else 0) - (if z = y then a x else 0)
+
+lemma sum_mul_dipole [DecidableEq Ω] (w a : Ω → ℝ) (x y : Ω) :
+    ∑ z, w z * dipole a x y z = w x * a y - w y * a x := by
+  simp [dipole, mul_sub, mul_ite, Finset.sum_sub_distrib]
+
+/-- Two states with the same area-weighted mean and different values of an
+extensive quantity. -/
+theorem mean_does_not_determine_additive (a w : Ω → ℝ)
+    {x y : Ω} (hxy : w x * a y ≠ w y * a x) :
+    ∃ T₁ T₂ : PTT.Field Ω, wmean a T₁ = wmean a T₂ ∧ additive w T₁ ≠ additive w T₂ := by
+  classical
+  refine ⟨fun _ => 0, dipole a x y, ?_, ?_⟩
+  · unfold wmean
+    rw [sum_mul_dipole a a x y, mul_comm (a x) (a y), sub_self]
+    simp
+  · unfold additive
+    rw [sum_mul_dipole w a x y]
+    intro h
+    apply hxy
+    have h2 : w x * a y - w y * a x = 0 := by
+      rw [← h]
+      simp
+    linear_combination h2
+
+/-- Two states with the same value of an extensive quantity and different
+area-weighted means. -/
+theorem additive_does_not_determine_mean (a w : Ω → ℝ)
+    {x y : Ω} (hxy : w x * a y ≠ w y * a x) (hA : ∑ z, a z ≠ 0) :
+    ∃ T₁ T₂ : PTT.Field Ω, additive w T₁ = additive w T₂ ∧ wmean a T₁ ≠ wmean a T₂ := by
+  classical
+  refine ⟨fun _ => 0, dipole w x y, ?_, ?_⟩
+  · unfold additive
+    rw [sum_mul_dipole w w x y, mul_comm (w x) (w y), sub_self]
+    simp
+  · unfold wmean
+    rw [sum_mul_dipole a w x y]
+    intro h
+    apply hxy
+    have h2 : (a x * w y - a y * w x) / (∑ z, a z) = 0 := by
+      rw [← h]
+      simp
+    have h3 := (div_eq_zero_iff.mp h2).resolve_right hA
+    linear_combination -h3
+
+/-- Internal energy (any extensive quantity with weights not proportional
+to area) is not a function of GMST. -/
+theorem additive_not_function_of_mean (a w : Ω → ℝ)
+    {x y : Ω} (hxy : w x * a y ≠ w y * a x) :
+    ¬ ∃ f : ℝ → ℝ, ∀ T : PTT.Field Ω, additive w T = f (wmean a T) := by
+  classical
+  rintro ⟨f, hf⟩
+  obtain ⟨T₁, T₂, heq, hne⟩ := mean_does_not_determine_additive a w hxy
+  exact hne ((hf T₁).trans ((congrArg f heq).trans (hf T₂).symm))
+
+/-- GMST is not a function of internal energy (or of any extensive quantity
+with weights not proportional to area). -/
+theorem mean_not_function_of_additive (a w : Ω → ℝ)
+    {x y : Ω} (hxy : w x * a y ≠ w y * a x) (hA : ∑ z, a z ≠ 0) :
+    ¬ ∃ g : ℝ → ℝ, ∀ T : PTT.Field Ω, wmean a T = g (additive w T) := by
+  classical
+  rintro ⟨g, hg⟩
+  obtain ⟨T₁, T₂, heq, hne⟩ := additive_does_not_determine_mean a w hxy hA
+  exact hne ((hg T₁).trans ((congrArg g heq).trans (hg T₂).symm))
+
+/-- GMST is not the value of the field at any fixed point. -/
+theorem mean_not_local_value (a : Ω → ℝ) {x₀ x₁ : Ω}
+    (hne : x₁ ≠ x₀) (h1 : a x₁ ≠ 0) (hA : ∑ z, a z ≠ 0) :
+    ¬ ∀ T : PTT.Field Ω, wmean a T = T x₀ := by
+  classical
+  intro h
+  have hs : ∑ z, a z * (if z = x₁ then (1 : ℝ) else 0) = a x₁ := by simp
+  have h0 : (if x₀ = x₁ then (1 : ℝ) else 0) = 0 := by simp [hne.symm]
+  have hT := h (fun z => if z = x₁ then 1 else 0)
+  simp only [wmean] at hT
+  rw [hs, h0] at hT
+  exact h1 ((div_eq_zero_iff.mp hT).resolve_right hA)
+
+/-- Entropy of the surface relative to a reference state: each parcel of
+constant heat capacity `c z` at temperature `T z` contributes
+`c z * log (T z)` (Clausius: `dS = c dT / T`). -/
+noncomputable def entropy (c : Ω → ℝ) (T : PTT.Field Ω) : ℝ :=
+  ∑ z, c z * Real.log (T z)
+
+/-- Difference of two sums over fields that differ only at `x` and `y`. -/
+lemma sum_two_point [DecidableEq Ω] (f : Ω → ℝ) {x y : Ω} (hx : x ≠ y)
+    (p₁ p₂ r₁ r₂ d : ℝ) :
+    (∑ z, f z * (if z = x then p₁ else if z = y then r₁ else d))
+      - (∑ z, f z * (if z = x then p₂ else if z = y then r₂ else d))
+      = f x * (p₁ - p₂) + f y * (r₁ - r₂) := by
+  rw [← Finset.sum_sub_distrib]
+  have hpt : ∀ z, f z * (if z = x then p₁ else if z = y then r₁ else d)
+      - f z * (if z = x then p₂ else if z = y then r₂ else d)
+      = (if z = x then f z * (p₁ - p₂) else 0)
+        + (if z = y then f z * (r₁ - r₂) else 0) := by
+    intro z
+    by_cases hzx : z = x
+    · subst hzx
+      simp [hx, mul_sub]
+    · by_cases hzy : z = y
+      · subst hzy
+        simp [hzx, mul_sub]
+      · simp [hzx, hzy]
+  rw [Finset.sum_congr rfl (fun z _ => hpt z), Finset.sum_add_distrib]
+  simp
+
+/-- Two states of the surface with the same internal energy and the same
+entropy, and different area-weighted means. -/
+theorem same_energy_entropy_different_mean (a c : Ω → ℝ) {x y : Ω}
+    (hc : ∀ z, 0 < c z) (hxy : c x * a y ≠ c y * a x) (hA : ∑ z, a z ≠ 0) :
+    ∃ T₁ T₂ : PTT.Field Ω, (∀ z, 0 < T₁ z) ∧ (∀ z, 0 < T₂ z) ∧
+      additive c T₁ = additive c T₂ ∧ entropy c T₁ = entropy c T₂ ∧
+      wmean a T₁ ≠ wmean a T₂ := by
+  classical
+  have hx : x ≠ y := by
+    rintro rfl
+    exact hxy rfl
+  have hcx := hc x
+  have hcy := hc y
+  have hcy0 : c y ≠ 0 := hcy.ne'
+  have hκ : 0 < c x / c y := div_pos hcx hcy
+  obtain ⟨q, hq_def⟩ : ∃ q : ℝ, q = (2 : ℝ) ^ (c x / c y) := ⟨_, rfl⟩
+  have hq1 : 1 < q := by
+    rw [hq_def]
+    exact Real.one_lt_rpow (by norm_num) hκ
+  have hq0 : 0 < q := lt_trans zero_lt_one hq1
+  have hqm1 : 0 < q - 1 := sub_pos.mpr hq1
+  have hlogq : Real.log q = c x / c y * Real.log 2 := by
+    rw [hq_def, Real.log_rpow (by norm_num : (0 : ℝ) < 2)]
+  obtain ⟨u, hu_def⟩ : ∃ u : ℝ, u = c x / (c y * (q - 1)) := ⟨_, rfl⟩
+  have hu : 0 < u := by
+    rw [hu_def]
+    exact div_pos hcx (mul_pos hcy hqm1)
+  have hqu : 0 < q * u := mul_pos hq0 hu
+  have hu' : u * (c y * (q - 1)) = c x := by
+    rw [hu_def]
+    exact div_mul_cancel₀ _ (mul_pos hcy hqm1).ne'
+  have hkey : c y * (u - q * u) = - c x := by
+    linear_combination -hu'
+  have hcc : c y * (c x / c y) = c x := by
+    field_simp
+  have hS : c x * Real.log 2 + c y * (Real.log u - Real.log (q * u)) = 0 := by
+    rw [Real.log_mul hq0.ne' hu.ne', hlogq]
+    linear_combination (-Real.log 2) * hcc
+  refine ⟨fun z => if z = x then 2 else if z = y then u else 1,
+    fun z => if z = x then 1 else if z = y then q * u else 1, ?_, ?_, ?_, ?_, ?_⟩
+  · intro z
+    dsimp only
+    split_ifs <;> first | exact hu | norm_num
+  · intro z
+    dsimp only
+    split_ifs <;> first | exact hqu | norm_num
+  · unfold additive
+    beta_reduce
+    have h := sum_two_point c hx 2 1 u (q * u) 1
+    linear_combination h + hkey
+  · unfold entropy
+    beta_reduce
+    have hl₁ : ∀ z, Real.log (if z = x then (2 : ℝ) else if z = y then u else 1)
+        = if z = x then Real.log 2 else if z = y then Real.log u else 0 := by
+      intro z
+      split_ifs <;> simp
+    have hl₂ : ∀ z, Real.log (if z = x then (1 : ℝ) else if z = y then q * u else 1)
+        = if z = x then 0 else if z = y then Real.log (q * u) else 0 := by
+      intro z
+      split_ifs <;> simp
+    simp only [hl₁, hl₂]
+    have h := sum_two_point c hx (Real.log 2) 0 (Real.log u) (Real.log (q * u)) 0
+    linear_combination h + hS
+  · unfold wmean
+    beta_reduce
+    intro h
+    apply hxy
+    have h3 := (div_left_inj' hA).mp h
+    have h2 := sum_two_point a hx 2 1 u (q * u) 1
+    have hd : a x * (2 - 1) + a y * (u - q * u) = 0 := by
+      linear_combination -h2 + h3
+    linear_combination (-c y) * hd + a y * hkey
+
+/-- GMST is not a function of the surface's internal energy and entropy
+together. The surface's volume and amount of matter are the same in every
+state, so GMST is not a function of any of its thermodynamic extensive
+variables. -/
+theorem mean_not_function_of_energy_entropy (a c : Ω → ℝ) {x y : Ω}
+    (hc : ∀ z, 0 < c z) (hxy : c x * a y ≠ c y * a x) (hA : ∑ z, a z ≠ 0) :
+    ¬ ∃ g : ℝ → ℝ → ℝ, ∀ T : PTT.Field Ω, (∀ z, 0 < T z) →
+      wmean a T = g (additive c T) (entropy c T) := by
+  rintro ⟨g, hg⟩
+  obtain ⟨T₁, T₂, h1, h2, hU, hS, hne⟩ := same_energy_entropy_different_mean a c hc hxy hA
+  apply hne
+  rw [hg T₁ h1, hg T₂ h2, hU, hS]
+
+end PttClassical
+
+#print axioms PttClassical.mean_does_not_determine_additive
+#print axioms PttClassical.additive_does_not_determine_mean
+#print axioms PttClassical.additive_not_function_of_mean
+#print axioms PttClassical.mean_not_function_of_additive
+#print axioms PttClassical.mean_not_local_value
+#print axioms PttClassical.same_energy_entropy_different_mean
+#print axioms PttClassical.mean_not_function_of_energy_entropy
+
+===== FILE: https://raw.githubusercontent.com/cohler/ptt-classical/82ab4a7b14e82592f3421fb117fdda1ad70f3367/PttClassical/Required.lean =====
+import PttClassical.Aggregation
+import PttClassical.Thermo
+
+set_option linter.style.header false
+
+/-!
+# Definition 3(ii) for a construct proposed as the temperature of S
+
+PTT Definition 3(ii): every aggregation operator required by the
+construction of `A` is uniquely determined by the governing physical laws,
+up to empirical-content equivalence. Choices of aggregator not dictated by
+the governing physical laws are excluded.
+
+Here `F` is a set of aggregators for one construct. `AdmissibleDef3` (in
+`Aggregation.lean`) says a mapping is admissible exactly when it is built
+with a member of `F` that is equivalent to every member of `F`. For a
+construct proposed as the temperature of S, the aggregators permitted are
+those whose output is a temperature of S (`hF`); at a non-equilibrium state
+that set is empty.
+
+## Results
+
+* `admissibleMaps_eq_empty_of_none_required` : if the set `F` of
+  aggregators is empty, no mapping is admissible.
+* `not_valid_of_none_required`, `not_tethered_of_none_required` : the
+  construct is then neither valid (Definition 9) nor tethered
+  (Definition 10).
+* `no_law_required_aggregator` : PTT Theorem 2(a). On a system with a
+  non-constant temperature field, every aggregator in a set `F` whose members
+  return the temperature of the system (Zeroth Law and Clausius form of the
+  Second Law) would need a value that is the temperature of the system; no
+  value is, so `F = ∅`.
+* `gmst_not_valid_not_tethered` : PTT Theorem 3 for GMST. The construct is
+  neither valid nor tethered.
+-/
+
+namespace PttClassical
+
+open PTT
+
+/-- If the set `F` of aggregators is empty, no mapping is admissible under
+Definition 3(ii). -/
+theorem admissibleMaps_eq_empty_of_none_required {S R Agg : Type*}
+    (symA : Setoid R) (build : Agg → S → R) (F : Set Agg) (hF : F = ∅) :
+    admissibleMaps symA build F = ∅ := by
+  subst hF
+  ext φ
+  simp only [Set.mem_empty_iff_false, iff_false]
+  rintro ⟨a, ha, -⟩
+  exact (Set.mem_empty_iff_false a).mp ha
+
+/-- If the set `F` of aggregators is empty, the construct is not a
+scientifically valid probe (Definition 9). -/
+theorem not_valid_of_none_required {S R Agg : Type*}
+    (symA : Setoid R) (build : Agg → S → R) (F : Set Agg) (hF : F = ∅) :
+    ¬ Valid symA (admissibleMaps symA build F) := by
+  rw [admissibleMaps_eq_empty_of_none_required symA build F hF]
+  rintro ⟨⟨φ, hφ⟩, -⟩
+  exact (Set.mem_empty_iff_false φ).mp hφ
+
+/-- If the set `F` of aggregators is empty, the construct is not tethered
+(Definition 10). -/
+theorem not_tethered_of_none_required {S R Agg : Type*}
+    (symA : Setoid R) (build : Agg → S → R) (F : Set Agg) (hF : F = ∅) :
+    ¬ Tethered symA (admissibleMaps symA build F) := fun hT =>
+  not_valid_of_none_required symA build F hF ((valid_iff_tethered symA _).mpr hT)
+
+/-- PTT Theorem 2(a): on a system with a non-constant temperature field,
+no aggregator returns a temperature of the system. An aggregator for a
+construct proposed as the temperature of S would have to return, at every
+state, the temperature of the system (Zeroth Law and Clausius form of the Second Law,
+`IsTemperatureOf`); at a non-equilibrium state no value is the temperature
+of the system. The hypothesis `hF` is the paper's Theorem 2(a) statement,
+verbatim: "the second law supplies no aggregation operator that maps the
+local temperature field to a temperature of S". A law-supplied aggregator
+for a temperature of S is one that returns a temperature of S; "temperature
+of S" has exactly one classical meaning, Maxwell's (`IsTemperatureOf`). -/
+theorem no_law_required_aggregator {S Ω Agg : Type*}
+    (fieldOf : S → PTT.Field Ω) (contact : ∀ s : S, ThermalContact Ω (fieldOf s))
+    (s₀ : S) (hne : NonEquilibrium (fieldOf s₀))
+    (build : Agg → S → ℝ) (F : Set Agg)
+    (hF : ∀ a ∈ F, ∀ s : S, IsTemperatureOf (contact s) (build a s)) :
+    F = ∅ := by
+  ext a
+  simp only [Set.mem_empty_iff_false, iff_false]
+  intro ha
+  exact (nonEquilibrium_iff_no_temperature (contact s₀)).mp hne (build a s₀) (hF a ha s₀)
+
+/-- PTT Theorem 2(a) with NO hypothesis on `F`: at a non-equilibrium
+state, no aggregator, whether required by a law or chosen by a person,
+returns the temperature of the system in the classical sense (Maxwell's
+definition and the Zeroth Law, D4-D6; Clausius, D5). A number that is not
+the temperature of the system in that sense is not the temperature of the
+system in classical science. -/
+theorem no_aggregator_returns_temperature {S Ω Agg : Type*}
+    (fieldOf : S → PTT.Field Ω) (contact : ∀ s : S, ThermalContact Ω (fieldOf s))
+    (s₀ : S) (hne : NonEquilibrium (fieldOf s₀))
+    (build : Agg → S → ℝ) (a : Agg) :
+    ¬ IsTemperatureOf (contact s₀) (build a s₀) :=
+  (nonEquilibrium_iff_no_temperature (contact s₀)).mp hne (build a s₀)
+
+/-- PTT Theorem 3 for GMST: a construct formed by aggregating a local
+temperature field over a system with a non-constant temperature field is
+neither a scientifically valid probe nor tethered. -/
+theorem gmst_not_valid_not_tethered {S Ω Agg : Type*}
+    (fieldOf : S → PTT.Field Ω) (contact : ∀ s : S, ThermalContact Ω (fieldOf s))
+    (s₀ : S) (hne : NonEquilibrium (fieldOf s₀))
+    (build : Agg → S → ℝ) (F : Set Agg)
+    (hF : ∀ a ∈ F, ∀ s : S, IsTemperatureOf (contact s) (build a s)) :
+    ¬ Valid (eqSetoid ℝ) (admissibleMaps (eqSetoid ℝ) build F) ∧
+      ¬ Tethered (eqSetoid ℝ) (admissibleMaps (eqSetoid ℝ) build F) := by
+  have hF0 := no_law_required_aggregator fieldOf contact s₀ hne build F hF
+  exact ⟨not_valid_of_none_required _ build F hF0,
+    not_tethered_of_none_required _ build F hF0⟩
+
+end PttClassical
+
+#print axioms PttClassical.admissibleMaps_eq_empty_of_none_required
+#print axioms PttClassical.not_valid_of_none_required
+#print axioms PttClassical.no_law_required_aggregator
+#print axioms PttClassical.gmst_not_valid_not_tethered
+

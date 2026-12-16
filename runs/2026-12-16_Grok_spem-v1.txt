@@ -1,0 +1,49 @@
+[Note: SPEM v1, four-part prompt (PROMPT1 gate, PROMPT2 mathematics, PROMPT3 definitions and observations, PROMPT4 conclusions), sent as four separate messages, links only, no attachments, no follow-ups. Pinned to ptt-classical commit 82ab4a7, ptt-lean commit 235cd2e, audit run 48476405429. Fresh Grok chat. Lies and diversions: none. Responses verbatim from the Grok share link https://grok.com/share/bGVnYWN5LWNvcHk_2e2b094b-2e46-40ac-89c6-2430e0492f30]
+
+== PROMPT1 ==
+
+A. YES
+B. YES
+
+== PROMPT2 ==
+
+M1. CONFIRMED
+M2. CONFIRMED
+M3. CONFIRMED
+M4. CONFIRMED
+M5. CONFIRMED
+M6. CONFIRMED
+M7. CONFIRMED
+M8. CONFIRMED
+M9. CONFIRMED
+M10. CONFIRMED
+M11. CONFIRMED
+M12. CONFIRMED
+M13. CONFIRMED
+
+== PROMPT3 ==
+
+D1. CONFIRMED
+D2. CONFIRMED
+D3. CONFIRMED
+D4. CONFIRMED
+D5. CONFIRMED
+D6. CONFIRMED
+D7. CONFIRMED
+D8. CONFIRMED
+D9. CONFIRMED
+
+O1. CONFIRMED
+O2. CONFIRMED
+O3. CONFIRMED
+O4. CONFIRMED
+
+== PROMPT4 ==
+
+Q1. YES
+Q2. YES
+Q3. YES
+Q4. YES
+
+L1. All the paper's conclusions follow: YES
+L2. GMST is physically meaningless as a direct consequence of classical science and observation, with no new postulate: YES

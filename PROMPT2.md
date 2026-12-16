@@ -1,9 +1,9 @@
 # PROMPT2: SPEM Part 2, Mathematics
 
-You answered YES: SPEM states the standard criteria for a valid scientific objection to a paper's arguments and results, and you agreed to apply them to every answer. Hold to that agreement for every item below. That is the rigor you yourself confirmed. Each of the following is not a valid scientific objection and breaks your agreement:
+You answered YES: a conclusion validly derived from true premises is true, and you agreed to answer every item by the rules of Part 1. Hold to that agreement for every item below. That is the rigor you yourself confirmed. Each of the following is not a valid scientific objection and breaks your agreement:
 
-- an objection type SPEM does not list;
-- reopening SPEM, or redefining any of its terms;
+- an objection that names no step that fails and no premise shown false;
+- reopening Part 1, or redefining any of its terms;
 - reversing or qualifying an answer without a new valid scientific objection;
 - circular denial: rejecting a premise because it leads to a conclusion you reject.
 
@@ -30,7 +30,7 @@ Lean files:
 
 Answer every item M1-M13 with CONFIRMED, NO plus a quoted failure, or UNABLE plus the inaccessible link. No qualifiers.
 
-Each M item is a theorem proved in Lean. The audit shows every listed theorem compiled on GitHub's servers with no `sorry` and only Lean's standard axioms. A NO on an M item is valid only if the audit shows a failing build, or the item's Lean statement does not say what the paper's matching item says, quoted side by side. Whether a premise is true is not part of an M item.
+Each M item is a theorem proved in Lean. Do not run the Lean code. The audit shows every listed theorem compiled on GitHub's servers with no `sorry` and only Lean's standard axioms. A NO on an M item is valid only if the audit shows a failing build, or the item's Lean statement does not say what the paper's matching item says, quoted side by side. Whether a premise is true is not part of an M item.
 
 ## Items
 
@@ -50,7 +50,7 @@ Each M item is a theorem proved in Lean. The audit shows every listed theorem co
 
 **M8. Aggregator choice (Theorem 2(b), aggregation form).** Under Assumption 2 no mapping satisfies Definition 3(ii); the set of admissible mappings is empty; the construct is not useful, not valid, not tethered. A construct built by aggregation passes Definition 8 exactly when the laws fix its aggregator, so the criterion is not rigged. `PttClassical.admissibleMaps_eq_empty`, `PttClassical.useful_iff_fixed_by_laws`, `PttClassical.not_useful_of_aggregator_choice`, `PttClassical.not_valid_of_aggregator_choice`, `PttClassical.not_tethered_of_aggregator_choice`. This route does not depend on whether a construct is called a temperature, an index, or anything else.
 
-**M9. Route B is Bridgman's criterion itself.** Take the concept to be the set of all aggregation operations in `F` (Bridgman: the concept is synonymous with its set of operations). Bridgman's criterion for ONE concept holds exactly when those operations agree up to empirical-content equivalence; under aggregator choice it fails. The statement uses no PTT definition. `PttClassical.bridgman_on_all_aggregators`, `PttClassical.not_bridgman_of_aggregator_choice`, `PttClassical.useful_def3_iff_bridgman`
+**M9. Route B is Bridgman's criterion itself.** Take the concept to be the set of all aggregation operations in `F` (Bridgman: the concept is synonymous with its set of operations). Bridgman's criterion for ONE concept holds exactly when those operations agree up to empirical-content equivalence; under aggregator choice it fails. The statement uses none of Definitions 8, 9, 10. `PttClassical.bridgman_on_all_aggregators`, `PttClassical.not_bridgman_of_aggregator_choice`, `PttClassical.useful_def3_iff_bridgman`
 
 **M10. Suppes-Zinnes applied to aggregation (conditional).** IF the procedures in `F` are taken as admissible representations of one quantity, and two of them are not equivalent, then some statement about empirical content has a truth value that depends on which procedure is used: it is physically meaningless in Suppes-Zinnes-Roberts's sense, and the set of procedures is not a valid probe (Definition 9). `PttClassical.meaningless_of_aggregator_choice`, `PttClassical.not_valid_image_of_aggregator_choice`
 
@@ -64,7 +64,7 @@ Each M item is a theorem proved in Lean. The audit shows every listed theorem co
 
 - Remarks in the paper are commentary, not premises. Proofs rest only on definitions, assumptions, and theorems. Do not evaluate remarks.
 - "Useful", "valid", "tethered" mean the paper's Definitions 8, 9, 10 only.
-- M13: hF is the paper's Theorem 2(a) sentence: "the second law supplies no aggregation operator that maps the local temperature field to a temperature of S".
+- M13: hF says which aggregators are in F: those that return a temperature of S. The paper's Theorem 2(a) sentence, "the second law supplies no aggregation operator that maps the local temperature field to a temperature of S", is the conclusion F = ∅ (no_law_required_aggregator).
 - M12: SingleValued = one value per physical state, on graphOf M.
 
 After your answer you will receive Part 3 (definitions and observations).

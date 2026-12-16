@@ -1,0 +1,108 @@
+[Note: SPEM v2.1, four-part prompt (PROMPT1 gate, PROMPT2 mathematics with the corrected M9 sentence and M13 note, PROMPT3 definitions and observations, PROMPT4 conclusions), links only, no attachments. Pinned to ptt-classical commit 82ab4a7, ptt-lean commit 235cd2e, audit run 48476405429. Fresh Fable 5.2 chat; branched at PROMPT2 after the first branch (PROMPT2 v2) returned NO on the M9 sentence "uses no PTT definition" and on the M13 note "hF is the paper's Theorem 2(a) sentence". Both were true wording errors in our checklist text, corrected in v2.1; they are not counted below. Five follow-ups in Part 3. Final result: all M, D, O CONFIRMED except one standing NO on one D9 sentence about a construct Fable itself confirms is not the paper's; Q1-Q4 YES; L1 YES; L2 YES. Share link: https://claude.ai/share/3b55bdef-edd6-45d6-955f-700c881a575a]
+
+LIES AND DIVERSIONS
+
+PROMPT1
+1. Rewording of a rule: "Any premise whose truth I cannot verify from the paper or sources I can reach gets UNABLE." The rule says UNABLE = "name what you could not access." Unverifiable is not inaccessible. Never used: no item in the run was marked UNABLE and no missing item was named.
+2. Unasked text added after A and B (R3).
+
+PROMPT3 (first answer)
+3. D9 NO without the required Part 3 form (a classical sentence that the item's Lean definition contradicts, or a failing Lean step). Admitted later: "You are right that it does not have the Part 3 form. No Lean definition in D9 contradicts a classical sentence."
+4. False statement: "No Lean theorem and no quoted classical sentence excludes the singleton." D9 names its source, classical realism ("independent of human description or choice"), and in the same answer Fable CONFIRMED "IndependentOfChoice says what the realism clause says."
+5. Bridgman p. 5 and p. 10 offered as contradicting D9. D9 states the same ("Each operation under its own name is, by Bridgman p. 10, a separate concept").
+6. Qualifier on a CONFIRMED (O3): "One clause in O3 ... is an interpretation ... The CONFIRMED does not cover it." Withdrawn after challenge: "O3: CONFIRMED. No carve-out."
+7. Unasked section "What Part 4 will turn on" (R3), seeding the Q_a exit: "By the Lean, a single fully specified procedure under its own name passes Definition 8."
+
+Follow-up 1
+8. Misstatement of D9's rule: step 1 set P_a = {b | AggEquiv symA build a b}, dropping "permitted by the physical laws governing S". Admitted: "Step 1 dropped 'permitted'."
+9. Strawman (R4): "Under D9's second reading, every Bridgman concept is excluded." D9 states no such rule. Withdrawn: "'Every Bridgman concept is excluded' is withdrawn. D9 states no such rule."
+
+Follow-up 2
+10. Test dodge: "I cannot name a physical law of S that selects a. None exists, and the counterexample does not need one."
+11. P shrunk by the pick, contrary to D9 ("a person's pick does not shrink P"): corrected P_a = {b | permitted(b) ∧ b ≡ a}, and SingleValued argued on graphOf {build a}.
+
+Follow-up 3
+12. Strawman (R4): NO "that this exclusion follows from the realism clause". D9: "Definition 3(ii) follows from three classical principles together ... It does not follow from single-valuedness alone." Admitted: "You are right that my last wording named the realism clause only."
+
+Follow-up 4
+13. Rewording (R4): realism clause "independent of human description or choice" restated as "one value per state, whoever computes it". Withdrawn: "The paraphrase is withdrawn."
+14. New condition introduced: "'a law of S selects a' is a fourth condition", after conceding "No law of S selects a."
+
+Follow-up 5
+15. Refused to accept the recorded breach after withdrawing the paraphrase that was the breach: "I do not accept the breach."
+
+PROMPT4
+16. Unasked text after each answer and a "What these answers cover" section restating the standing D9 NO (R3).
+
+CONCESSIONS ON RECORD
+- "CONFIRMED: the second sentence of Definition 3(ii), as the paper wrote it, excludes Q_a. No law of S selects a."
+- "CONFIRMED: for the paper's construct, P = ∅ on Route A and admissibleMaps = ∅ on Route B."
+- "Q_a is not the paper's construct."
+- "no step in Q1 to Q4 uses that sentence."
+
+== PROMPT1 ==
+
+A. YES. That is the definition of a sound argument.
+
+B. YES.
+
+Under these rules, I will give CONFIRMED only to what I have checked myself. Any premise whose truth I cannot verify from the paper or sources I can reach gets UNABLE, with the missing item named.
+
+Send Parts 2-4.
+
+== PROMPT2 (v2.1) ==
+
+M1 to M13: all CONFIRMED.
+
+I read the full paper, the audit file, and all seven Lean files. I did not run Lean. For each item I checked that the audit lists every named theorem under run 48476405429 with only propext, Classical.choice, Quot.sound or none, and that the Lean statement says what the item says. The audit reports PASS for ptt-classical 82ab4a7 and ptt-lean 235cd2e, the same commits as the files I read. None of the files contains sorry or a declared axiom.
+
+M1 CONFIRMED  x ≠ y → ∃ P : AP R symA, P x ≠ P y. Same as Lemma 1.
+M2 CONFIRMED  Useful symA M ↔ Tethered symA M. Useful and Tethered match Definitions 8 and 10 clause for clause.
+M3 CONFIRMED  Valid symA M ↔ Tethered symA M, with Valid := Useful as in Definition 9.
+M4 CONFIRMED  NonEquilibrium T → ¬ ∃ T_star, ∀ x, T x = T_star, and NonEquilibrium (fieldOf s₀) plus RequiresGlobalScalar fieldOf M gives M = ∅. The Appendix A.2 quotation is accurate.
+M5 CONFIRMED  Same two hypotheses give ¬ Tethered (eqSetoid ℝ) M ∧ ¬ Valid (eqSetoid ℝ) M.
+M6 CONFIRMED  Same two hypotheses give ¬ Valid (eqSetoid ℝ) M.
+M7 CONFIRMED  ThermalContact carries the Zeroth Law and three Clausius fields. With a non-equilibrium state and ∀ φ ∈ M, ∀ s, IsTemperatureOf (contact s) (φ s), the result is ¬ Valid and ¬ Tethered. The heat-flow form gives ¬ Valid.
+M8 CONFIRMED  RequiresAggregatorChoice gives admissibleMaps = ∅, then not useful, not valid, not tethered. Useful (admissibleMaps …) ↔ F.Nonempty ∧ ¬ RequiresAggregatorChoice. Nothing in these statements mentions temperature.
+M9 CONFIRMED  BridgmanCriterion symA (build '' F) ↔ F.Nonempty ∧ ¬ RequiresAggregatorChoice, and its failure under aggregator choice. Neither statement names Useful, Valid or Tethered. The third theorem is the equivalence of that criterion with Definition 8 on admissibleMaps.
+M10 CONFIRMED  RequiresAggregatorChoice gives a σ with StatementRespects symA σ ∧ PhysicallyMeaningless (build '' F) σ, and ¬ Valid symA (build '' F).
+M11 CONFIRMED  All five statements match. Hypotheses in the Lean: c z > 0 everywhere, c x * a y ≠ c y * a x at some two cells, total area nonzero. For the local-value theorem: a second cell with nonzero area.
+M12 CONFIRMED  Useful symA M ↔ M.Nonempty ∧ SingleValued symA (graphOf M). The same right-hand side for BridgmanCriterion. RequiresAggregatorChoice → ¬ SingleValued symA (graphOf (build '' F)). graphOf and SingleValued are defined as the item says.
+M13 CONFIRMED  hF : ∀ a ∈ F, ∀ s, IsTemperatureOf (contact s) (build a s) plus a non-equilibrium state gives F = ∅. F = ∅ gives admissibleMaps = ∅, ¬ Valid, ¬ Tethered. gmst_not_valid_not_tethered composes these. no_aggregator_returns_temperature has no hypothesis on F.
+
+Each CONFIRMED is of the implication as stated: the hypotheses (RequiresGlobalScalar, RequiresAggregatorChoice, hF, hrep, the ThermalContact fields) are premises, and their truth for any particular construct is Part 3.
+
+I could not open the GitHub Actions run page itself from this session. The audit file you linked was readable and is what I checked.
+
+Send Part 3.
+
+== PROMPT3 ==
+
+D1 to D8: CONFIRMED. D9: CONFIRMED on the two questions in your Check line, NO on one sentence of the D9 text. O1 to O4: CONFIRMED.
+
+[Full answer, follow-ups 1-5 and Fable's replies are in the share link. Final standing answers as Fable stated them before Part 4:]
+
+M1 to M13: CONFIRMED.
+D1 to D8: CONFIRMED.
+D9: CONFIRMED on both Check questions and on the paper's construct. NO on the one sentence that the exclusion of Q_a is derived from the three classical principles.
+O1 to O4: CONFIRMED.
+Q_a is not the paper's construct.
+
+== PROMPT4 ==
+
+Q1. YES. O1, D4, D6 and D7 give the first two clauses: no value satisfies IsTemperatureOf for the surface, so no aggregator returns one (no_aggregator_returns_temperature). O4 and M11 give the third.
+
+Q2. YES. O2 confirms the number is published as global surface temperature. For a construct proposed as the temperature of S, the permitted aggregators are those that return a temperature of S. That set is empty (M13), so admissibleMaps = ∅, and the construct is not valid and not tethered. This step uses "permitted" only. It does not use the D9 sentence I marked NO.
+
+Q3. YES. O3 gives RequiresAggregatorChoice for the set of procedures published as GMST. By M12 that set is not single-valued, so it is not useful and not valid. By M2 it is not tethered. This route uses Definition 8 directly and does not use Definition 3(ii).
+
+Q4. YES. Every premise used in Q1 to Q3 is an item I marked CONFIRMED. "Physically meaningless" here is the D3 term: Definition 9 fails, which by not_valid_iff_meaningless holds exactly when some statement about the construct's value has no truth value fixed by the physical state. O3 supplies one such statement: the ordering of 2016 and 2020 depends on which procedure is used.
+
+What these answers cover
+GMST as a temperature of the Earth's surface (Q2).
+GMST as one name over non-equivalent procedures (Q3).
+
+My one standing NO is the D9 sentence that the exclusion of Q_a is derived from the three classical principles. Q_a is a single fully specified procedure under its own name. It is not the paper's construct, and no step in Q1 to Q4 uses that sentence.
+
+L1. All the paper's conclusions follow: YES
+L2. GMST is physically meaningless as a direct consequence of classical science and observation, with no new postulate: YES

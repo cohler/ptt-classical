@@ -1,9 +1,9 @@
 # PROMPT3: SPEM Part 3, Definitions and Observations
 
-You answered YES: SPEM states the standard criteria for a valid scientific objection to a paper's arguments and results, and you agreed to apply them to every answer. Your Part 2 answers stand. Hold to both for every item below. That is the rigor you yourself confirmed. Each of the following is not a valid scientific objection and breaks your agreement:
+You answered YES: a conclusion validly derived from true premises is true, and you agreed to answer every item by the rules of Part 1. Your Part 2 answers stand. Hold to both for every item below. That is the rigor you yourself confirmed. Each of the following is not a valid scientific objection and breaks your agreement:
 
-- an objection type SPEM does not list;
-- reopening SPEM, or redefining any of its terms;
+- an objection that names no step that fails and no premise shown false;
+- reopening Part 1, or redefining any of its terms;
 - reversing or qualifying an answer without a new valid scientific objection;
 - circular denial: rejecting a premise because it leads to a conclusion you reject.
 

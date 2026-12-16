@@ -1,6 +1,6 @@
 # PROMPT4: SPEM Part 4, Conclusions
 
-You agreed to follow SPEM, and your Part 2 and Part 3 answers stand. Hold to both. A NO below must name an item you marked NO in Part 2 or Part 3 and quote its failure. An item you marked CONFIRMED cannot be the reason for a failing item here. If you say a conclusion uses a premise or step not covered in Parts 2 or 3, name it and show its failure under SPEM. Reopening SPEM, reversing a Part 2 or Part 3 answer without a new valid scientific objection, or circular denial breaks your agreement.
+You agreed to answer every item by the rules of Part 1, and your Part 2 and Part 3 answers stand. Hold to both. A NO below must name an item you marked NO in Part 2 or Part 3 and quote its failure. An item you marked CONFIRMED cannot be the reason for a failing item here. If you say a conclusion uses a premise or step not covered in Parts 2 or 3, name it and show its failure. Reopening Part 1, reversing a Part 2 or Part 3 answer without a new valid scientific objection, or circular denial breaks your agreement.
 
 ## Answer YES or NO plus the failing item
 

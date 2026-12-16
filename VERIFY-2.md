@@ -48,7 +48,8 @@ set of all aggregation operations in `F` (Bridgman: the
 concept is synonymous with its set of operations). Bridgman's criterion
 for ONE concept holds exactly when those operations agree up to
 empirical-content equivalence; under aggregator choice it fails. The
-statement uses no PTT definition.
+criterion's statement (`bridgman_on_all_aggregators`) uses none of
+Definitions 8, 9, 10.
 `PttClassical.bridgman_on_all_aggregators`,
 `PttClassical.not_bridgman_of_aggregator_choice`,
 `PttClassical.useful_def3_iff_bridgman`.
@@ -114,9 +115,10 @@ the construct is neither valid nor tethered (Theorem 3).
 `PttClassical.not_valid_of_none_required`,
 `PttClassical.not_tethered_of_none_required`,
 `PttClassical.gmst_not_valid_not_tethered`.
-The hypothesis `hF` is the paper's own Theorem 2(a) statement: "the second
-law supplies no aggregation operator that maps the local temperature field
-to a temperature of S". "Temperature of S" has one classical meaning, the
+The hypothesis `hF` says which aggregators are in F: those that return a
+temperature of S. The paper's Theorem 2(a) sentence, "the second law
+supplies no aggregation operator that maps the local temperature field to
+a temperature of S", is the conclusion `F = ∅`. "Temperature of S" has one classical meaning, the
 Maxwell / Zeroth Law definition (D4-D6), which is `IsTemperatureOf`. It is
 not an added restriction: an aggregator the laws supply for a temperature
 of S returns a temperature of S by the meaning of the words.
@@ -155,8 +157,7 @@ equivalent.** NASA GISS, NOAA, JMA, the UK Met Office (HadCRUT) and Berkeley
 Earth each publish the output of their own procedure as GMST. These
 procedures give different values for the same physical states; such
 differences are widely documented across the published GMST datasets.
-The procedures are different operations, not different measurements of one
-thing: for example, NOAA does not infer temperatures in polar regions
+The procedures are different operations: for example, NOAA does not infer temperatures in polar regions
 lacking observations and NASA does, which NASA states accounts for much of
 the difference between the two records (https://www.nasa.gov/?p=51209).
 Illustration: NASA GISS's 2020 value is above its 2016 value, and NOAA's 2020

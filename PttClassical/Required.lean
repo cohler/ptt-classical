@@ -70,9 +70,10 @@ no aggregator returns a temperature of the system. An aggregator for a
 construct proposed as the temperature of S would have to return, at every
 state, the temperature of the system (Zeroth Law and Clausius form of the Second Law,
 `IsTemperatureOf`); at a non-equilibrium state no value is the temperature
-of the system. The hypothesis `hF` is the paper's Theorem 2(a) statement,
-verbatim: "the second law supplies no aggregation operator that maps the
-local temperature field to a temperature of S". A law-supplied aggregator
+of the system. The hypothesis `hF` says which aggregators are in `F`: those
+that return a temperature of S. The paper's Theorem 2(a) sentence, "the
+second law supplies no aggregation operator that maps the local temperature
+field to a temperature of S", is the conclusion `F = ∅`. A law-supplied aggregator
 for a temperature of S is one that returns a temperature of S; "temperature
 of S" has exactly one classical meaning, Maxwell's (`IsTemperatureOf`). -/
 theorem no_law_required_aggregator {S Ω Agg : Type*}

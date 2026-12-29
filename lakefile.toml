@@ -17,7 +17,7 @@ rev = "v4.35.0"
 [[require]]
 name = "ptt"
 git = "https://github.com/cohler/ptt-lean.git"
-rev = "235cd2e7cfb8139ab3973920d845323d438207c1"
+rev = "ce87ebbcfbfa8c9952e620af96994ae640ba1871"
 
 [[lean_lib]]
 name = "PttClassical"

@@ -10,7 +10,7 @@ Zeroth Law and the Clausius form of the Second Law.
 Companion to the Physical Tether Theorem paper
 ([papers.jcohler.com/ptt](https://papers.jcohler.com/ptt)) and its
 formalization [`ptt-lean`](https://github.com/cohler/ptt-lean), pinned here
-at commit `235cd2e` (paper version v1.1). Neither the paper nor `ptt-lean`
+at commit `ce87ebb` (paper version v1.2). Neither the paper nor `ptt-lean`
 is modified. This library imports `ptt-lean` and proves theorems about its
 definitions.
 

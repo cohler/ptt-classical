@@ -169,48 +169,37 @@ Theorem: `PttClassical.requiresGlobalScalar_iff_reports_temperature`
 proves it holds exactly when every admissible mapping reports the
 temperature of S in the sense of D6.
 
-**D9. Definition 3(ii): admissibility of an aggregator.**
-PTT paper, Definition 3(ii): "every aggregation operator (if any) required
-by the construction of A is thereby uniquely determined by those physical
-laws, up to empirical-content equivalence in the sense of representational
-measurement theory (Krantz, Luce, Suppes, and Tversky, 1971-1990)." And:
-"Human conventions or arbitrary choices of aggregator that are not
-dictated by the governing physical axioms do not satisfy the
-single-valuedness required by classical realism and therefore cannot yield
-a real physical quantity."
-Classical ground: Definition 3(ii) follows from three classical
-principles together, as the paper states them in Section 2 (Foundational
-Principle) and Definition 3(i). It does not follow from single-valuedness
-alone.
-* Classical realism (Section 2): "every objective physical quantity is
-  single-valued at every physical state, independent of human description
-  or choice."
-* Bridgman's operationalism in the language of representational
-  measurement theory (Section 2): "This principle is Bridgman's (1927)
-  operationalist demand transposed into the language of representational
-  measurement theory (Krantz, Luce, Suppes, and Tversky, 1971-1990): every
-  physical concept must be tied to a unique set of operations fixing one
-  objective value per state, up to empirical-content equivalence."
-* Bridgman's operationalism (Definition 3(i)): the mapping "is fully
-  specified by concrete physical operations permitted by the physical laws
-  governing S."
-Together: the operations must be physical operations the laws permit
-(Definition 3(i)); the set of operations must be unique (Bridgman with
-representational measurement theory); and it must fix one objective value,
-independent of human choice (classical realism). The aggregation step is
-one of those operations. So the aggregators permitted for one construct
-must all give one value per state, whichever one a person chooses. That is
-Definition 3(ii), derived below. The paper's word "dictated" means exactly
-this, permitted and unique up to empirical-content equivalence; no further
-premise is used.
-Lean, derivation: `P` is the set of aggregators the physical laws permit
-(Definition 3(i)). `PttClassical.IndependentOfChoice symA build P`: the
-value does not depend on which permitted aggregator (description) a person
-chooses (classical realism's clause). Theorem
-`PttClassical.admissibleDef3_iff_permitted_and_independent`: a mapping
-satisfies Definition 3(ii) exactly when it is built with a permitted
-aggregator and the value is independent of the choice. Definition 3(ii) is
-derived from Definition 3(i) and classical realism, not assumed.
+**D9. Definition 3(ii): Independence of Choice (Classical Realism).**
+PTT paper, Definition 3 (v31, "Law-permitted operational mapping and
+admissibility"): "Let P denote the set of concrete operational procedures
+(including any aggregation operators) permitted by the physical laws
+governing S for the construction of A, and for each F in P let phi_F : S
+-> R_A be the resulting mapping. (i) Law-permission (Bridgman
+operationalism): phi is law-permitted if phi = phi_F for some F in P.
+(ii) Independence of choice (Classical Realism): the family P satisfies
+independence of choice if the reported empirical content does not depend
+on which permitted procedure a person chooses: for all F, G in P and all
+s in S, q_A(phi_F(s)) = q_A(phi_G(s))." Admissibility: "phi is an
+admissible operational mapping for A (written phi in M_A) if and only if
+phi is law-permitted and P satisfies independence of choice."
+Classical ground: Def 3 names its two sources in (i) and (ii).
+Independence of Choice is the mathematical form of Classical Realism's
+"independent of human description or choice" (paper Section 2,
+Foundational Principle). No further premise is used. Classical realism
+alone, without Bridgman's operationalism in Def 3(i), does not give D9;
+single-valuedness alone does not give D9.
+Lean, Def 3(ii) word-for-word: `PttClassical.IndependentOfChoice symA
+build P := forall a in P, forall b in P, AggEquiv symA build a b`, where
+`AggEquiv symA build a b` unfolds to `equivMap symA (build a) (build b)`,
+which is pointwise `q_A(build a s) = q_A(build b s)` at every s.
+Lean, paper's Proposition 1: theorem
+`PttClassical.admissibleDef3_iff_permitted_and_independent` proves
+`AdmissibleDef3 symA build P phi <-> (exists a in P, phi = build a) /\
+IndependentOfChoice symA build P`. This is the paper's Proposition 1
+verbatim, and the paper's new Definition 3 is the right-hand side of this
+theorem. Axiom-free (`propext`, `Classical.choice`, `Quot.sound` only).
+Def 3(ii) is therefore not an additional postulate; it is Classical
+Realism applied to the family of law-permitted procedures.
 Lean, one quantity: `PttClassical.DescribesQuantity symA build P q`: every
 permitted aggregator is a description of the one quantity `q`, so it
 returns `q`'s single value at every state. Theorem

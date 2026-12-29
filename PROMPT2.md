@@ -14,7 +14,7 @@ Paper (two copies of the same PDF; use whichever opens):
 - https://papers.jcohler.com/physical-tether-theorem/physical-tether-theorem.pdf
 - https://raw.githubusercontent.com/cohler/ptt-lean/ce87ebbcfbfa8c9952e620af96994ae640ba1871/paper/physical-tether-theorem.pdf
 
-Audit (GitHub Actions run 49810032450): https://raw.githubusercontent.com/cohler/ptt-classical/5b6eb84b4c7b3405b1c3bd01ae60eb44f35e71c1/AUDIT.md
+Audit (GitHub Actions run 52436011372): https://raw.githubusercontent.com/cohler/ptt-classical/75d2e00493813b76b8b27f7ec109bef379ce51af/AUDIT.md
 
 Lean files:
 

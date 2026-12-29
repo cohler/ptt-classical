@@ -37,7 +37,7 @@ Checklist part 1: https://raw.githubusercontent.com/cohler/ptt-classical/9bf9d44
 
 Checklist part 2: https://raw.githubusercontent.com/cohler/ptt-classical/9bf9d44a4f9dea3e4af97a00d90ab74930819350/VERIFY-2.md
 
-Audit (GitHub Actions run 49810032450): https://raw.githubusercontent.com/cohler/ptt-classical/5b6eb84b4c7b3405b1c3bd01ae60eb44f35e71c1/AUDIT.md
+Audit (GitHub Actions run 52436011372): https://raw.githubusercontent.com/cohler/ptt-classical/75d2e00493813b76b8b27f7ec109bef379ce51af/AUDIT.md
 
 Lean files:
 
